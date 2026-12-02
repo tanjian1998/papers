@@ -17,8 +17,9 @@
 如果你是接入本目录执行编程、数据采样与统计分析的自动化 Agent（**WorkBuddy**），请按以下顺序读取文件：
 
 1. **目录与文件命名铁律**：[`FILE_CONVENTIONS.md`](./FILE_CONVENTIONS.md) —— 写任何脚本或导出任何 CSV/图片前必读。
-2. **第一阶段可执行任务工单**：[`tasks/WORKBUDDY_PHASE1_TASKS.md`](./tasks/WORKBUDDY_PHASE1_TASKS.md) —— 按 `WB-T01` → `WB-T06` 顺序执行程序检索、数据采样、清洗与统计验证。
-3. **机器可读标准配置**：
+2. **【当前活跃】第二轮（Round 2 / Phase 1.5）修正执行任务书**：[`tasks/WORKBUDDY_ROUND2_TASKS.md`](./tasks/WORKBUDDY_ROUND2_TASKS.md) —— 基于首轮审计定位的 6 处工程与几何根因，按 `WB-R2-T01` → `WB-R2-T05` 执行 `v2` 采样与中心化动力学建模（首轮基线工单归档于 [`tasks/WORKBUDDY_PHASE1_TASKS.md`](./tasks/WORKBUDDY_PHASE1_TASKS.md)）。
+3. **首轮法医级审计与数学升级规范**：[`docs/04_round1_forensic_audit_and_round2_redesign.md`](./docs/04_round1_forensic_audit_and_round2_redesign.md) —— 必读！详列首轮代码精确行号问题及原表复算已证实的 $r = 0.69 \sim 0.83$ 强信号。
+4. **机器可读标准配置（已升级至 `v1.1.0`）**：
    - [`configs/study_regions_and_solar_terms.json`](./configs/study_regions_and_solar_terms.json)：核心研究区（黄河关中洛阳、长江太湖天目、日本京都关西、西欧温带对照区）自然植被采样范围与 24 节气太阳黄经精确定义。
    - [`configs/chinese_color_lexicon_seed.json`](./configs/chinese_color_lexicon_seed.json)：古汉语实景色彩词种子表、标准色度先验及**隐喻噪音强过滤黑名单**（如“红尘”“白发”“青史”“青云”）。
    - [`configs/chinese_historical_geo_anchors.json`](./configs/chinese_historical_geo_anchors.json)：唐宋诗词黄河核心区 vs 江南核心区古今历史地名锚点词典（带同诗跨区冲突剔除规则）。

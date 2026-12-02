@@ -1,114 +1,154 @@
 {
   "metadata": {
-    "version": "1.0.0",
-    "description": "Seed lexicon for extracting real-scene seasonal color imagery from Classical Chinese poetry (Tang & Song) while aggressively filtering figurative/social/bodily metaphors and avoiding tautological solar-term name leakage."
+    "version": "1.1.0",
+    "description": "Round-2 upgraded lexicon for extracting real-scene seasonal color imagery from Classical Chinese poetry (Tang & Song). Fixes Round-1 audit leaks: (1) bare '金' Five-Elements/metal/currency false positives (16.5% of R1 sample), (2) bare '粉' Classical-Chinese white-powder vs modern-pink anachronism & '齑粉' idiom, (3) bare '素' adverbial ('素有/平素') leaks, (4) color-character toponyms ('黄河/白帝/紫塞'), (5) missing poem-title temporal anchors, and (6) substring order bug ('季冬月' -> '季冬'=12 before '冬月'=11)."
   },
   "critical_anti_leakage_rules": [
-    "RULE 1 (Tautology Prevention): NEVER count color characters inside temporal/solar-term names themselves! Mask out '白露', '清明', '小雪', '大雪', '霜降', '黄梅', '青春', '白日', '青天'(when idiomatic) BEFORE extracting color tokens.",
-    "RULE 2 (Metaphor Blacklist): Mask all multi-character social, bodily, bureaucratic, and Buddhist/Daoist color idioms in `metaphor_blacklist` BEFORE single-character matching.",
-    "RULE 3 (Phenological Co-occurrence Gate): Primary clean subset ('strict_phenological') ONLY retains color tokens that co-occur within the same couplet (7-char or 5-char pair) with at least one natural/phenological anchor noun from `natural_scene_anchors`.",
-    "RULE 4 (Traditional/Simplified Dual Matching): Normalize or match both Traditional and Simplified Chinese forms consistently."
+    "RULE 1 (Tautology Prevention): NEVER count color characters inside temporal/solar-term/festival names themselves! Mask out all tokens in `temporal_name_masks` (plus title-matched temporal anchors) BEFORE extracting color tokens.",
+    "RULE 2 (Metaphor, Toponym & Non-Color Compound Blacklist): Mask ALL multi-character social, bodily, bureaucratic, metal/currency, Five-Elements calendar, adverbial, and proper-noun toponym compounds in `metaphor_blacklist` and `toponym_and_noncolor_compound_masks` BEFORE matching any color token.",
+    "RULE 3 (Phenological Co-occurrence Gate): Primary clean subset ('strict_phenological') ONLY retains color tokens that co-occur within the same couplet (or poem title + couplet scene context) with at least one natural/phenological anchor noun from `natural_scene_anchors`.",
+    "RULE 4 (Traditional/Simplified Dual Matching): Normalize or match both Traditional and Simplified Chinese forms consistently.",
+    "RULE 5 (Poem Title + Preface + Couplet Temporal Anchoring): Extract temporal anchors (24 Solar Terms, festivals, and 12 Lunar Months) from BOTH `poem['title']` AND couplet text! Record `anchor_source` in {'couplet_explicit', 'title_explicit'} so ritual/propositional solar-term poems (e.g., 《咏廿四气诗》《立春日》) and observational seasonal poems (e.g., 《早春》《秋日村居》) can be cleanly stratified.",
+    "RULE 6 (Longest-Token-First Matching): Sort ALL mask lists, temporal alias lists, and color token lists by descending character length (`len(tok)` descending) before matching, preventing substring shadowing such as '季冬月' matching '冬月' (M11) instead of '季冬' (M12), or '粉壁' matchingpink."
   ],
   "metaphor_blacklist": [
-    "白发", "白髮", "白首", "白头", "白頭", "白衣", "白屋", "白丁", "白社", "白眉", "白眼", "白璧", "白刃", "白骨", "白昼", "白晝", "白日", "明白", "平白", "太白", "长庚", "元白",
-    "红尘", "紅塵", "红颜", "紅顏", "红妆", "紅妝", "红袖", "紅袖", "红粉", "紅粉", "红泪", "紅淚", "红烛", "紅燭", "红楼", "紅樓", "红闺", "紅閨", "猩红",
-    "青史", "青云", "青雲", "青眼", "青衫", "青衿", "青琐", "青瑣", "青宫", "青宮", "青楼", "青樓", "青春", "青年", "青州", "青帝", "青鸟", "青鳥", "丹青", "青铜", "青銅", "青钱", "青錢", "青丝", "青絲", "青鬓", "青鬢",
-    "黄泉", "黃泉", "黄金", "黃金", "黄门", "黃門", "黄阁", "黃閣", "黄纸", "黃紙", "黄麻", "黃麻", "黄卷", "黃卷", "黄口", "黄老", "黃老", "轩辕", "苍生", "蒼生", "苍头", "蒼頭", "苍天", "蒼天",
-    "丹心", "丹砂", "丹药", "丹藥", "丹田", "丹墀", "丹陛", "丹诏", "丹詔", "朱门", "朱門", "朱绂", "朱紱", "朱轮", "朱輪", "朱颜", "朱顏", "朱唇", "紫绶", "紫綬", "紫宸", "紫微", "紫禁", "紫袍", "紫衣",
-    "黑头", "黑頭", "黑白", "玄机", "玄機", "玄理", "玄言", "玄牝", "玄武", "赤子", "赤心", "赤手", "赤脚", "赤腳", "赤县", "赤縣", "绿鬓", "綠鬢", "绿窗", "綠窗", "绿酒", "綠酒", "绿蚁", "綠蟻", "金樽", "金杯", "玉颜", "玉顏", "玉手", "玉人", "玉堂", "玉阶", "玉階"
+    "白发", "白髮", "白首", "白头", "白頭", "白衣", "白屋", "白丁", "白社", "白眉", "白眼", "白璧", "白刃", "白骨", "白昼", "白晝", "白日", "明白", "平白", "太白", "长庚", "元白", "白驹", "白駒", "白雪阳春", "阳春白雪", "白面", "白手", "白身", "白话", "白話", "告白", "独白", "獨白", "清白", "空白", "坦白", "白费", "白費",
+    "红尘", "紅塵", "红颜", "紅顏", "红妆", "紅妝", "红袖", "紅袖", "红粉", "紅粉", "红泪", "紅淚", "红烛", "紅燭", "红楼", "紅樓", "红闺", "紅閨", "猩红", "红炉", "紅爐", "红旗", "紅旗", "红牙", "紅牙", "红笺", "紅箋", "红绫", "紅綾", "红罗", "紅羅",
+    "青史", "青云", "青雲", "青眼", "青衫", "青衿", "青琐", "青瑣", "青宫", "青宮", "青楼", "青樓", "青春", "青年", "青州", "青帝", "青鸟", "青鳥", "丹青", "青铜", "青銅", "青钱", "青錢", "青丝", "青絲", "青鬓", "青鬢", "青冥", "青天", "青霄", "青女", "青阳", "青陽", "青规", "青規", "青编", "青編", "青简", "青簡", "青萍", "青锋", "青鋒", "青骢", "青驄", "青牛", "青冢", "青塚", "踏青", "汗青", "青蝇", "青蠅",
+    "黄泉", "黃泉", "黄金", "黃金", "黄门", "黃門", "黄阁", "黃閣", "黄纸", "黃紙", "黄麻", "黃麻", "黄卷", "黃卷", "黄口", "黄老", "黃老", "轩辕", "黄帝", "黃帝", "黄冠", "黃冠", "黄庭", "黃庭", "黄钟", "黃鐘", "黄锺", "黃鍾", "黄道", "黃道", "黄图", "黃圖", "黄霸", "黃霸", "黄石", "黃石", "黄公", "黃公", "黄粱", "黃粱", "黄白", "黃白", "雌黄", "雌黃", "苍生", "蒼生", "苍头", "蒼頭", "苍天", "蒼天", "苍穹", "蒼穹", "苍茫", "蒼茫", "苍黄", "蒼黃", "苍皇", "蒼皇",
+    "丹心", "丹砂", "丹药", "丹藥", "丹田", "丹墀", "丹陛", "丹诏", "丹詔", "丹梯", "丹灶", "丹竈", "丹经", "丹經", "丹诀", "丹訣", "丹丘", "丹穴", "丹凤", "丹鳳", "丹鹤", "丹鶴", "牡丹", "灵丹", "靈丹", "还丹", "還丹", "金丹",
+    "朱门", "朱門", "朱绂", "朱紱", "朱轮", "朱輪", "朱颜", "朱顏", "朱唇", "朱弦", "朱絃", "朱丝", "朱絲", "朱户", "朱戶", "朱栏", "朱欄", "朱阑", "朱闌", "朱楼", "朱樓", "朱阁", "朱閣", "朱轩", "朱軒", "朱雀", "朱明", "朱夏", "朱鸟", "朱鳥", "朱衣", "朱紫",
+    "紫绶", "紫綬", "紫宸", "紫微", "紫禁", "紫袍", "紫衣", "紫阁", "紫閣", "紫殿", "紫泥", "紫诏", "紫詔", "紫书", "紫書", "紫府", "紫台", "紫臺", "紫气", "紫氣", "紫芝", "紫烟", "紫煙", "紫骝", "紫騮", "紫燕", "紫髯", "紫塞",
+    "黑头", "黑頭", "黑白", "玄机", "玄機", "玄理", "玄言", "玄牝", "玄武", "玄冥", "玄冬", "玄枵", "玄鸟", "玄鳥", "玄发", "玄髮", "玄鬓", "玄鬢", "玄冕", "玄圭", "玄度", "玄晖", "玄暉",
+    "赤子", "赤心", "赤手", "赤脚", "赤腳", "赤县", "赤縣", "赤帝", "赤松", "赤霄", "赤羽", "赤骥", "赤驥", "赤兔", "赤墀", "赤棒", "赤族", "赤地",
+    "绿鬓", "綠鬢", "绿窗", "綠窗", "绿酒", "綠酒", "绿蚁", "綠蟻", "绿绮", "綠綺", "绿珠", "綠珠", "绿林", "綠林", "绿衣", "綠衣", "绿沉", "綠沉", "绿章", "綠章",
+    "碧血", "碧落", "碧霄", "碧汉", "碧漢", "碧虚", "碧虛", "碧眼", "碧玉", "碧纱", "碧紗", "碧窗",
+    "玉颜", "玉顏", "玉手", "玉人", "玉堂", "玉阶", "玉階"
+  ],
+  "toponym_and_noncolor_compound_masks": [
+    "万金", "萬金", "千金", "百金", "兼金", "挥金", "揮金", "寸金", "散金", "赐金", "賜金", "买金", "買金", "炼金", "煉金", "点金", "點金",
+    "金数伏", "金數伏", "火伏金生", "金伏", "金气", "金氣", "金生", "金风", "金風", "金商", "金天", "金飙", "金飆", "金祇", "金精", "金枢", "金樞", "金虎", "金乌", "金烏", "金蟆", "金蟾", "金兔", "金波",
+    "金闺", "金閨", "金屋", "金门", "金門", "金殿", "金銮", "金鑾", "金阙", "金闕", "金谷", "金城", "金汤", "金湯", "金阶", "金階", "金铺", "金鋪", "金锁", "金鎖", "金钥", "金鑰",
+    "金樽", "金杯", "金盌", "金碗", "金瓯", "金甌", "金罍", "金壶", "金壺", "金炉", "金爐", "金鼎", "金盘", "金盤", "金镜", "金鏡", "金钗", "金釵", "金钿", "金鈿", "金钏", "金釧", "金缕", "金縷", "金针", "金針", "金刀", "金剪", "金梭",
+    "金鞍", "金羁", "金羈", "金勒", "金鞭", "金镫", "金鐙", "金戈", "金甲", "金鼓", "金钲", "金鉦", "金铎", "金鐸", "金镞", "金鏃", "金剑", "金劍",
+    "金印", "金章", "金榜", "金科", "金兰", "金蘭", "金石", "金声", "金聲", "金诺", "金諾", "金刚", "金剛", "金仙", "金粟如来", "金粟如來", "金吾", "金张", "金張", "金马", "金馬", "郁金", "鬱金",
+    "齑粉", "齏粉", "粉碎", "粉骨", "粉身", "粉黛", "粉泽", "粉澤", "脂粉", "铅粉", "鉛粉", "胡粉", "傅粉", "施粉", "粉署", "粉闱", "粉闈", "粉省", "粉壁", "粉墙", "粉牆", "米粉", "花粉",
+    "素有", "素知", "素来", "素來", "平素", "雅素", "朴素", "樸素", "寒素", "尸素", "素餐", "素王", "素臣", "素心", "素志", "素怀", "素懷", "素愿", "素願", "素交", "素友", "素书", "素書", "尺素", "素琴", "素丝", "素絲", "素女", "素问", "素問", "素衣", "素冠", "素服", "缟素", "縞素",
+    "黄河", "黃河", "黄山", "黃山", "黄鹤楼", "黃鶴樓", "黄州", "黃州", "黄冈", "黃岡", "黄陵", "黃陵", "黄龙", "黃龍", "黄浦", "黃浦",
+    "白帝城", "白帝", "白下", "白门", "白門", "白马寺", "白馬寺", "白鹿洞", "白鹿原", "白水县", "白水縣", "白沙", "白狼河", "白登山", "白登",
+    "金陵", "金华", "金華", "金山寺", "金山", "金水河", "金河", "金微山", "金微",
+    "青门", "青門", "青城山", "青城", "青海", "青溪", "青泥岭", "青泥嶺",
+    "赤壁", "赤城", "赤水", "赤岸", "丹阳", "丹陽", "丹徒", "丹水", "朱方", "朱崖",
+    "紫阳", "紫陽", "紫桑", "乌衣巷", "烏衣巷", "乌江", "烏江", "乌台", "烏臺", "乌蛮", "烏蠻", "玄武湖", "苍梧", "蒼梧", "沧浪", "滄浪"
   ],
   "temporal_name_masks": [
-    "立春", "雨水", "惊蛰", "驚蟄", "春分", "清明", "谷雨", "穀雨",
-    "立夏", "小满", "小滿", "芒种", "芒種", "夏至", "小暑", "大暑",
-    "立秋", "处暑", "處暑", "白露", "秋分", "寒露", "霜降",
-    "立冬", "小雪", "大雪", "冬至", "小寒", "大寒",
-    "寒食", "重阳", "重陽", "七夕", "中秋", "元宵", "上巳", "端午"
+    "立春日", "立春", "雨水", "惊蛰", "驚蟄", "春分", "清明节", "清明節", "清明", "谷雨", "穀雨",
+    "立夏日", "立夏", "小满", "小滿", "芒种", "芒種", "夏至日", "夏至", "小暑", "大暑",
+    "立秋日", "立秋", "处暑", "處暑", "白露", "秋分", "寒露", "霜降",
+    "立冬日", "立冬", "小雪", "大雪", "冬至日", "冬至", "小寒", "大寒",
+    "寒食", "重阳", "重陽", "七夕", "中秋", "元宵", "上巳", "端午", "除夕", "元日", "人日", "社日", "伏日", "腊日", "臘日",
+    "黄梅时节", "黃梅時節", "黄梅", "黃梅", "梅雨", "麦秋", "麥秋"
   ],
   "natural_scene_anchors": {
-    "flora": ["柳", "桃", "杏", "梅", "李", "梨", "荷", "莲", "蓮", "芰", "菊", "桂", "枫", "楓", "叶", "葉", "花", "草", "苔", "松", "竹", "柏", "篁", "芦", "蘆", "荻", "稻", "麦", "麥", "桑", "柘", "棠", "兰", "蘭", "薇", "蕨", "萍", "藻", "林", "树", "樹", "枝", "芽", "蕊", "萼", "实", "實", "芜", "蕪"],
-    "sky_weather_hydro": ["天", "云", "雲", "霞", "烟", "煙", "雾", "霧", "霭", "靄", "岚", "嵐", "雨", "雪", "霜", "露", "冰", "风", "風", "月", "日", "阳", "陽", "晖", "暉", "晴", "阴", "陰", "水", "江", "河", "湖", "溪", "涧", "澗", "波", "浪", "潭", "池", "泉", "浦", "洲", "汀", "山", "峰", "峦", "巒", "岭", "嶺", "崖", "石", "沙", "野", "原", "畴", "疇"],
-    "fauna": ["燕", "雁", "莺", "鶯", "鹂", "鸝", "鹭", "鷺", "鸥", "鷗", "鹤", "鶴", "鸦", "鴉", "蝉", "蟬", "蝶", "蜂", "蛙", "萤", "螢", "鱼", "魚"]
+    "flora": ["柳", "桃", "杏", "梅", "李", "梨", "荷", "莲", "蓮", "芰", "菊", "桂", "枫", "楓", "叶", "葉", "花", "草", "苔", "松", "竹", "柏", "篁", "芦", "蘆", "荻", "稻", "麦", "麥", "桑", "柘", "棠", "兰", "蘭", "薇", "蕨", "萍", "藻", "林", "树", "樹", "枝", "芽", "蕊", "萼", "实", "實", "芜", "蕪", "荑", "条", "條", "柯", "阴", "陰", "芳", "菲", "卉", "木", "果", "橘", "橙", "榴", "葵", "蒲", "荇", "蓼", "蘋", "苹"],
+    "sky_weather_hydro": ["天", "云", "雲", "霞", "烟", "煙", "雾", "霧", "霭", "靄", "岚", "嵐", "雨", "雪", "霜", "露", "冰", "风", "風", "月", "日", "阳", "陽", "晖", "暉", "晴", "水", "江", "河", "湖", "溪", "涧", "澗", "波", "浪", "潭", "池", "泉", "浦", "洲", "汀", "山", "峰", "峦", "巒", "岭", "嶺", "崖", "石", "沙", "野", "原", "畴", "疇", "岸", "堤", "桥", "橋", "村", "郊", "园", "園", "圃", "田", "径", "徑"],
+    "fauna": ["燕", "雁", "莺", "鶯", "鹂", "鸝", "鹭", "鷺", "鸥", "鷗", "鹤", "鶴", "鸦", "鴉", "蝉", "蟬", "蝶", "蜂", "蛙", "萤", "螢", "鱼", "魚", "鸟", "鳥", "禽", "凫", "鳧", "鸳", "鴛", "鸯", "鴦"]
   },
   "color_categories": [
     {
       "category_id": "tender_yellow_green",
-      "label_zh": "嫩黄绿/鹅黄/柳绿",
-      "tokens": ["鹅黄", "鵝黃", "嫩黄", "嫩黃", "浅绿", "淺綠", "新绿", "新綠", "嫩绿", "嫩綠", "缃", "緗"],
+      "macro_channel": "green_foliage",
+      "label_zh": "嫩黄绿/鹅黄/柳绿/新绿",
+      "tokens": ["鹅黄", "鵝黃", "嫩黄", "嫩黃", "柳黄", "柳黃", "浅绿", "淺綠", "新绿", "新綠", "嫩绿", "嫩綠", "柳绿", "柳綠", "草绿", "草綠", "缃", "緗"],
       "canonical_srgb_hex": "#C9D668",
-      "note": "Early spring leaf-out & willow catkins"
+      "note": "Early spring leaf-out & willow buds"
     },
     {
       "category_id": "vivid_green_emerald",
+      "macro_channel": "green_foliage",
       "label_zh": "绿/翠/碧",
-      "tokens": ["绿", "綠", "翠", "碧"],
+      "tokens": ["翠绿", "翠綠", "碧绿", "碧綠", "苍翠", "蒼翠", "青翠", "浓绿", "濃綠", "暗绿", "暗綠", "绿", "綠", "翠", "碧"],
       "canonical_srgb_hex": "#2E8B57",
-      "note": "Canopy foliage & clear water; run sensitivity separating 碧 (cyan-jade) from 绿/翠 (foliage green)"
+      "note": "Canopy foliage & clear water; keep sensitivity separating 碧 from 绿/翠"
     },
     {
       "category_id": "cyan_blue_indigo",
+      "macro_channel": "cyan_sky_water",
       "label_zh": "青/苍/黛/蓝/缥",
-      "tokens": ["青", "苍", "蒼", "黛", "蓝", "藍", "缥", "縹", "蔚"],
+      "tokens": ["青青", "郁青", "鬱青", "螺黛", "翠黛", "远黛", "遠黛", "蔚蓝", "蔚藍", "碧蓝", "碧藍", "青", "苍", "蒼", "黛", "蓝", "藍", "缥", "縹", "蔚"],
       "canonical_srgb_hex": "#3B6E8C",
-      "note": "Note polysemy of 青 (mountain blue-green / sky cyan / foliage); disambiguate via co-occurring anchor noun (山/天 vs 草/柳)"
+      "note": "In sensitivity check, 青 paired with 草/柳/苔/林/叶/树/麦/稻/桑 maps to foliage green; paired with 山/峰/天/云/烟/水 maps to cyan-blue."
     },
     {
       "category_id": "pink_peach_rouge",
-      "label_zh": "粉/桃红/嫣/夭",
-      "tokens": ["粉", "嫣", "浅红", "淺紅", "淡红", "淡紅", "绯", "緋"],
+      "macro_channel": "red_pink_floral",
+      "label_zh": "粉红/桃红/嫣/绯",
+      "tokens": ["粉红", "粉紅", "桃红", "桃紅", "杏红", "杏紅", "浅红", "淺紅", "淡红", "淡紅", "软红", "軟紅", "嫣红", "嫣紅", "绯红", "緋紅", "嫣", "绯", "緋"],
       "canonical_srgb_hex": "#F09199",
-      "note": "Spring blossoms & lotus"
+      "note": "CRITICAL R2 FIX: Removed bare '粉' (which means white powder/flour in Classical Chinese, e.g. 粉壁/齑粉); retain explicit pink compounds and 嫣/绯."
     },
     {
       "category_id": "red_vermilion_crimson",
+      "macro_channel": "red_pink_floral",
       "label_zh": "红/赤/朱/丹/绛/茜",
-      "tokens": ["红", "紅", "赤", "朱", "丹", "绛", "絳", "茜", "殷"],
+      "tokens": ["万红", "萬紅", "千红", "千紅", "乱红", "亂紅", "落红", "落紅", "残红", "殘紅", "深红", "深紅", "殷红", "殷紅", "朱红", "朱紅", "丹枫", "丹楓", "霜叶红", "霜葉紅", "红", "紅", "赤", "朱", "丹", "绛", "絳", "茜", "殷"],
       "canonical_srgb_hex": "#C83C23",
-      "note": "Blossoms, autumn maple leaves, sunset glow, winter plum"
+      "note": "Spring blossoms, summer lotus/pomegranate, autumn maple leaves, winter plum"
     },
     {
       "category_id": "yellow_gold_ochre",
-      "label_zh": "黄/金/赭/橙",
-      "tokens": ["黄", "黃", "金", "赭", "橙", "橘"],
+      "macro_channel": "yellow_autumn_ochre",
+      "label_zh": "黄/金色/橙/橘/赭",
+      "tokens": ["金黄", "金黃", "金色", "金菊", "金橘", "金橙", "金柳", "金穗", "碎金", "流金", "泥金", "缕金", "縷金", "嫩金", "浅金", "淺金", "蜡黄", "蠟黃", "霜黄", "霜黃", "枯黄", "枯黃", "苍黄", "橙黄", "橙黃", "橘绿", "橘綠", "黄", "黃", "赭", "橙"],
       "canonical_srgb_hex": "#D9A62E",
-      "note": "Ripening grain, chrysanthemum, senescing leaves, loess soil"
+      "note": "CRITICAL R2 FIX: Removed bare single-char '金' (metal/currency/Five-Elements in Classical Chinese) and bare '橘' (fruit noun unless color compound), keeping explicit golden visual compounds + 黄/赭/橙."
     },
     {
       "category_id": "purple_violet",
-      "label_zh": "紫/紫薇/暮紫",
-      "tokens": ["紫"],
+      "macro_channel": "purple_violet",
+      "label_zh": "紫/暮紫",
+      "tokens": ["紫薇", "紫藤", "紫兰", "紫蘭", "紫菊", "紫苔", "紫翠", "凝紫", "暮紫", "紫"],
       "canonical_srgb_hex": "#7A4988",
-      "note": "Dusk mountains, wisteria, autumn asters"
+      "note": "Dusk haze, wisteria, autumn asters"
     },
     {
       "category_id": "white_frost_snow",
-      "label_zh": "白/素/皓/皑",
-      "tokens": ["白", "素", "皓", "皑", "皚", "皎"],
+      "macro_channel": "white_snow_frost",
+      "label_zh": "白/皓/皑/素雪",
+      "tokens": ["雪白", "霜白", "洁白", "潔白", "皓白", "皑皑", "皚皚", "素雪", "素月", "素霜", "素梅", "素花", "素莲", "素蓮", "素波", "素浪", "素影", "素辉", "素輝", "粉白", "琼粉", "瓊粉", "玉粉", "白", "皓", "皑", "皚", "皎"],
       "canonical_srgb_hex": "#F2F2F0",
-      "note": "Snow, frost, pear/plum blossoms, reed catkins, mist"
+      "note": "CRITICAL R2 FIX: Replaced bare '素' (mostly adverbial '素有/平素' or plain silk) with explicit natural white compounds '素雪/素月/素梅/素波' + 白/皓/皑/皎."
     },
     {
       "category_id": "black_dark_ink",
-      "label_zh": "黑/玄/墨/缁/冥",
-      "tokens": ["黑", "玄", "墨", "缁", "緇", "黯"],
+      "macro_channel": "black_dark_ink",
+      "label_zh": "黑/墨/缁/黯",
+      "tokens": ["乌云", "烏雲", "墨云", "墨雲", "黛黑", "漆黑", "黯淡", "黯然", "黑", "墨", "缁", "緇", "黯"],
       "canonical_srgb_hex": "#2B2B2B",
-      "note": "Storm clouds, deep winter water, dusk"
+      "note": "Storm clouds, dusk, winter ink-wash tones (removed bare '玄' philosophical polysemy)"
     }
   ],
   "temporal_anchors_mapping": {
-    "explicit_solar_terms": "Direct match of 24 solar term names in poem title, preface, or text (highest temporal precision).",
+    "explicit_solar_terms_note": "Match 24 solar term names (plus traditional forms 驚蟄/穀雨/小滿/芒種/處暑) in BOTH poem title and couplet body. Also map unambiguous festival aliases: 寒食->ST05, 上巳->ST05, 端午/重午->ST09, 七夕->ST13, 中秋->ST16, 重阳/重陽/九日->ST17, 冬至/长至/長至->ST22, 除夕/除夜/岁除->ST24, 元日/新正->ST01.",
     "lunar_months_12": {
-      "1": ["正月", "孟春", "元月", "端月", "初春", "早春", "新正"],
-      "2": ["二月", "仲春", "杏月", "花朝"],
-      "3": ["三月", "暮春", "季春", "晚春", "桃月", "上巳", "寒食"],
-      "4": ["四月", "孟夏", "初夏", "槐月", "麦秋", "麥秋"],
-      "5": ["五月", "仲夏", "蒲月", "端午", "重午"],
-      "6": ["六月", "季夏", "晚夏", "盛夏", "荷月", "徂暑", "三伏"],
-      "7": ["七月", "孟秋", "初秋", "新秋", "巧月", "七夕"],
-      "8": ["八月", "仲秋", "中秋", "桂月"],
-      "9": ["九月", "季秋", "暮秋", "晚秋", "深秋", "菊月", "重阳", "重陽"],
-      "10": ["十月", "孟冬", "初冬", "良月", "小春"],
-      "11": ["十一月", "仲冬", "冬月", "葭月", "长至", "長至"],
-      "12": ["十二月", "季冬", "暮冬", "腊月", "臘月", "岁暮", "歲暮", "除夕"]
+      "1": ["正月", "孟春", "元月", "端月", "初春", "早春", "开春", "開春", "新春", "新正", "元日", "人日", "元宵", "上元"],
+      "2": ["二月", "仲春", "杏月", "花朝", "春半", "春中", "中和节", "中和節", "社日"],
+      "3": ["三月", "暮春", "季春", "晚春", "残春", "殘春", "春尽", "春盡", "春晚", "春归", "春歸", "桃月", "上巳", "寒食", "清明"],
+      "4": ["四月", "孟夏", "初夏", "首夏", "槐月", "麦秋", "麥秋", "清和"],
+      "5": ["五月", "仲夏", "蒲月", "端午", "重午", "端阳", "端陽"],
+      "6": ["六月", "季夏", "晚夏", "盛夏", "徂暑", "荷月", "三伏", "伏日", "苦热", "苦熱", "销夏", "銷夏"],
+      "7": ["七月", "孟秋", "初秋", "新秋", "早秋", "首秋", "巧月", "七夕", "中元"],
+      "8": ["八月", "仲秋", "中秋", "秋半", "秋中", "桂月"],
+      "9": ["九月", "季秋", "暮秋", "晚秋", "深秋", "残秋", "殘秋", "杪秋", "菊月", "重阳", "重陽", "九日"],
+      "10": ["十月", "孟冬", "初冬", "首冬", "良月", "小春"],
+      "11": ["十一月", "仲冬", "冬月", "葭月", "长至", "長至", "冬至"],
+      "12": ["十二月", "季冬", "暮冬", "晚冬", "残冬", "殘冬", "腊月", "臘月", "腊日", "臘日", "岁暮", "歲暮", "岁晚", "歲晚", "岁除", "歲除", "除夕", "除夜", "守岁", "守歲"]
+    },
+    "seasons_4_title_fallback": {
+      "spring": ["春日", "春游", "春遊", "春行", "春晴", "春雨", "春夜", "春晓", "春曉", "春思", "春望", "春景", "春山", "春水", "春江", "春郊", "春园", "春園"],
+      "summer": ["夏日", "夏夜", "夏晴", "夏雨", "夏景", "夏山", "夏木", "避暑", "纳凉", "納涼"],
+      "autumn": ["秋日", "秋夜", "秋晴", "秋雨", "秋思", "秋怀", "秋懷", "秋兴", "秋興", "秋望", "秋景", "秋山", "秋水", "秋江", "秋郊", "秋行"],
+      "winter": ["冬日", "冬夜", "冬晴", "冬景", "冬山", "冬郊", "苦寒", "咏雪", "詠雪", "对雪", "對雪"]
     }
   }
 }

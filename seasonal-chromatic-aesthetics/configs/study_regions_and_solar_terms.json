@@ -1,18 +1,24 @@
 {
   "metadata": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "project_id": "P01-SCA",
-    "description": "Core biogeographic regions, natural land-cover masks, and 24 Solar Terms ecliptic longitude definitions."
+    "description": "Core biogeographic regions, natural land-cover masks, 24 Solar Terms ecliptic longitude definitions, and Round-2 fixed-support remote-sensing invariants."
+  },
+  "sampling_invariants_v2": {
+    "invariant_1_fixed_spatial_support": "STRICTLY FORBIDDEN to rotate subzones or years by `solar_term_index`! Every solar term ST01..ST24 within a region MUST sample the EXACT SAME union of `natural_anchor_subzones` so temporal derivatives d(c)/dt and KL surprise D_KL(P_t || P_{t-1}) reflect pure temporal phenology with zero spatial soil/topography aliasing.",
+    "invariant_2_multitile_stac_mosaic": "Never slice `items[0]` alone when a subzone spans a MODIS Sinusoidal tile boundary (e.g., Qinling North Slope spans h26v05 and h27v05 around ~109.5°E). Group STAC items by acquisition date and merge/iterate across all intersecting tiles, skipping windows with negative/out-of-bounds coverage.",
+    "invariant_3_proper_crs_reprojection": "Reproject ESA WorldCover (EPSG:4326) onto each MODIS Sinusoidal raster window via `rasterio.warp.reproject(..., resampling=Resampling.nearest)` rather than resizing an axis-aligned lon/lat bounding box onto a sheared sinusoidal grid.",
+    "invariant_4_multidate_stratum_composite": "For each (region, era, solar_term), aggregate >= 6 cloud-screened dates across multiple years within the era (18+ dates for 2001_2025) to suppress single-day atmospheric haze and cloud-shadow blue shifts."
   },
   "land_cover_masks": {
     "modis_mcd12q1_igbp_allowed_classes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
     "modis_mcd12q1_igbp_excluded_classes": {
-      "12": "Croplands (exclude modern intensive agriculture in primary run; keep as sensitivity layer)",
+      "12": "Croplands (exclude modern intensive agriculture in primary run; keep as `all_vegetated_with_crops` sensitivity layer)",
       "13": "Urban and Built-up Lands (strictly exclude)",
       "14": "Cropland/Natural Vegetation Mosaics (exclude in strict natural mask)",
-      "15": "Permanent Snow and Ice (handle separately via snow flag)",
+      "15": "Permanent Snow and Ice (record snow fraction separately)",
       "16": "Barren",
-      "17": "Water Bodies (mask separately)"
+      "17": "Water Bodies (strictly exclude)"
     },
     "esa_worldcover_allowed_classes": [10, 20, 30, 90],
     "elevation_filter_m": {
@@ -24,15 +30,16 @@
   "study_regions": [
     {
       "region_id": "cn_yellow_river_core",
-      "name_zh": "黄河中下游核心区（关中—洛阳—太行南麓自然林带）",
+      "name_zh": "黄河中下游核心区（关中秦岭北麓—伏牛嵩山—太行南麓自然林带）",
       "name_en": "Yellow River Core (Guanzhong-Luoyang Cradle)",
       "cultural_role": "Origin of 24 Solar Terms & Tang Dynasty political/poetic center (Chang'an-Luoyang)",
       "koppen_climate": "Cwa / Dwa / BSk transition (Temperate monsoon deciduous broadleaf)",
-      "bbox_wgs84": [107.2, 33.6, 113.5, 36.2],
+      "bbox_wgs84": [107.4, 33.7, 113.5, 36.0],
+      "expected_modis_tiles": ["h26v05", "h27v05"],
       "natural_anchor_subzones": [
-        {"name": "Qinling North Slope", "bbox": [107.4, 33.7, 109.8, 34.3]},
-        {"name": "Funiu-Songshan-Mangshan", "bbox": [111.2, 33.8, 113.2, 34.8]},
-        {"name": "Southern Taihang-Zhongtiao", "bbox": [110.5, 34.8, 113.4, 35.9]}
+        {"name": "Qinling North Slope (Zhongnan-Taibai)", "bbox": [107.6, 33.8, 109.6, 34.25], "modis_tile_hint": "h26v05"},
+        {"name": "Funiu-Songshan-Mangshan", "bbox": [111.2, 33.8, 113.2, 34.8], "modis_tile_hint": "h27v05"},
+        {"name": "Southern Taihang-Zhongtiao", "bbox": [110.6, 34.9, 113.4, 35.9], "modis_tile_hint": "h27v05"}
       ]
     },
     {
@@ -42,10 +49,11 @@
       "cultural_role": "Southern Song & Ming-Qing poetic/artistic center (Lin'an/Hangzhou-Suzhou-Jinling)",
       "koppen_climate": "Cfa (Humid subtropical evergreen & mixed broadleaf)",
       "bbox_wgs84": [118.5, 29.8, 121.2, 32.2],
+      "expected_modis_tiles": ["h28v05", "h28v06"],
       "natural_anchor_subzones": [
-        {"name": "Tianmu Mountain Range", "bbox": [119.0, 30.1, 119.9, 30.7]},
-        {"name": "Taihu West & Moganshan Hills", "bbox": [119.5, 30.5, 120.5, 31.5]},
-        {"name": "Nanjing Zijin-Maoshan Hills", "bbox": [118.7, 31.6, 119.4, 32.2]}
+        {"name": "Tianmu Mountain Range", "bbox": [119.0, 30.1, 119.9, 30.7], "modis_tile_hint": "h28v05"},
+        {"name": "Taihu West & Moganshan Hills", "bbox": [119.5, 30.5, 120.5, 31.5], "modis_tile_hint": "h28v05"},
+        {"name": "Nanjing Zijin-Maoshan Hills", "bbox": [118.7, 31.6, 119.4, 32.2], "modis_tile_hint": "h28v05"}
       ]
     },
     {
@@ -55,8 +63,9 @@
       "cultural_role": "Origin of Heian court seasonal palette Kasane no Irome & Kokinshu poetry",
       "koppen_climate": "Cfa (Humid temperate/subtropical mixed forest with distinct Acer autumn coloration)",
       "bbox_wgs84": [135.4, 34.7, 136.1, 35.3],
+      "expected_modis_tiles": ["h28v05", "h29v05"],
       "natural_anchor_subzones": [
-        {"name": "Kitayama-Hiei-Arashiyama", "bbox": [135.6, 34.95, 135.9, 35.25]}
+        {"name": "Kitayama-Hiei-Arashiyama", "bbox": [135.6, 34.95, 135.9, 35.25], "modis_tile_hint": "h28v05"}
       ]
     },
     {
@@ -66,9 +75,10 @@
       "cultural_role": "Core habitat of Barbizon, Impressionist & British landscape painting traditions",
       "koppen_climate": "Cfb (Marine west coast temperate broadleaf)",
       "bbox_wgs84": [-1.8, 47.2, 3.5, 51.6],
+      "expected_modis_tiles": ["h17v03", "h17v04", "h18v04"],
       "natural_anchor_subzones": [
-        {"name": "Fontainebleau & Ile-de-France Forests", "bbox": [2.4, 48.2, 3.0, 48.6]},
-        {"name": "New Forest & Southern England Woodlands", "bbox": [-1.8, 50.7, -0.5, 51.3]}
+        {"name": "Fontainebleau & Ile-de-France Forests", "bbox": [2.4, 48.2, 3.0, 48.6], "modis_tile_hint": "h18v04"},
+        {"name": "New Forest & Southern England Woodlands", "bbox": [-1.8, 50.7, -0.5, 51.3], "modis_tile_hint": "h17v03"}
       ]
     }
   ],
@@ -84,7 +94,7 @@
     {"solar_term_index": 9,  "code": "ST09", "name_zh": "芒种", "name_en": "Grain in Ear",         "season": "summer", "lon_start_deg": 75,  "lon_end_deg": 90,  "approx_lunar_month": 5},
     {"solar_term_index": 10, "code": "ST10", "name_zh": "夏至", "name_en": "Summer Solstice",      "season": "summer", "lon_start_deg": 90,  "lon_end_deg": 105, "approx_lunar_month": 5},
     {"solar_term_index": 11, "code": "ST11", "name_zh": "小暑", "name_en": "Minor Heat",           "season": "summer", "lon_start_deg": 105, "lon_end_deg": 120, "approx_lunar_month": 6},
-    {"solar_term_index": 12, "code": "ST12", "name_zh": "大暑", "name_zh_alt": "大暑", "name_en": "Major Heat", "season": "summer", "lon_start_deg": 120, "lon_end_deg": 135, "approx_lunar_month": 6},
+    {"solar_term_index": 12, "code": "ST12", "name_zh": "大暑", "name_en": "Major Heat",           "season": "summer", "lon_start_deg": 120, "lon_end_deg": 135, "approx_lunar_month": 6},
     {"solar_term_index": 13, "code": "ST13", "name_zh": "立秋", "name_en": "Start of Autumn",      "season": "autumn", "lon_start_deg": 135, "lon_end_deg": 150, "approx_lunar_month": 7},
     {"solar_term_index": 14, "code": "ST14", "name_zh": "处暑", "name_en": "End of Heat",          "season": "autumn", "lon_start_deg": 150, "lon_end_deg": 165, "approx_lunar_month": 7},
     {"solar_term_index": 15, "code": "ST15", "name_zh": "白露", "name_en": "White Dew",            "season": "autumn", "lon_start_deg": 165, "lon_end_deg": 180, "approx_lunar_month": 8},
