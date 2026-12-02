@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Seed lexicon for extracting real-scene seasonal color imagery from Classical Chinese poetry (Tang & Song) while aggressively filtering figurative/social/bodily metaphors and avoiding tautological solar-term name leakage."
+  },
+  "critical_anti_leakage_rules": [
+    "RULE 1 (Tautology Prevention): NEVER count color characters inside temporal/solar-term names themselves! Mask out '白露', '清明', '小雪', '大雪', '霜降', '黄梅', '青春', '白日', '青天'(when idiomatic) BEFORE extracting color tokens.",
+    "RULE 2 (Metaphor Blacklist): Mask all multi-character social, bodily, bureaucratic, and Buddhist/Daoist color idioms in `metaphor_blacklist` BEFORE single-character matching.",
+    "RULE 3 (Phenological Co-occurrence Gate): Primary clean subset ('strict_phenological') ONLY retains color tokens that co-occur within the same couplet (7-char or 5-char pair) with at least one natural/phenological anchor noun from `natural_scene_anchors`.",
+    "RULE 4 (Traditional/Simplified Dual Matching): Normalize or match both Traditional and Simplified Chinese forms consistently."
+  ],
+  "metaphor_blacklist": [
+    "白发", "白髮", "白首", "白头", "白頭", "白衣", "白屋", "白丁", "白社", "白眉", "白眼", "白璧", "白刃", "白骨", "白昼", "白晝", "白日", "明白", "平白", "太白", "长庚", "元白",
+    "红尘", "紅塵", "红颜", "紅顏", "红妆", "紅妝", "红袖", "紅袖", "红粉", "紅粉", "红泪", "紅淚", "红烛", "紅燭", "红楼", "紅樓", "红闺", "紅閨", "猩红",
+    "青史", "青云", "青雲", "青眼", "青衫", "青衿", "青琐", "青瑣", "青宫", "青宮", "青楼", "青樓", "青春", "青年", "青州", "青帝", "青鸟", "青鳥", "丹青", "青铜", "青銅", "青钱", "青錢", "青丝", "青絲", "青鬓", "青鬢",
+    "黄泉", "黃泉", "黄金", "黃金", "黄门", "黃門", "黄阁", "黃閣", "黄纸", "黃紙", "黄麻", "黃麻", "黄卷", "黃卷", "黄口", "黄老", "黃老", "轩辕", "苍生", "蒼生", "苍头", "蒼頭", "苍天", "蒼天",
+    "丹心", "丹砂", "丹药", "丹藥", "丹田", "丹墀", "丹陛", "丹诏", "丹詔", "朱门", "朱門", "朱绂", "朱紱", "朱轮", "朱輪", "朱颜", "朱顏", "朱唇", "紫绶", "紫綬", "紫宸", "紫微", "紫禁", "紫袍", "紫衣",
+    "黑头", "黑頭", "黑白", "玄机", "玄機", "玄理", "玄言", "玄牝", "玄武", "赤子", "赤心", "赤手", "赤脚", "赤腳", "赤县", "赤縣", "绿鬓", "綠鬢", "绿窗", "綠窗", "绿酒", "綠酒", "绿蚁", "綠蟻", "金樽", "金杯", "玉颜", "玉顏", "玉手", "玉人", "玉堂", "玉阶", "玉階"
+  ],
+  "temporal_name_masks": [
+    "立春", "雨水", "惊蛰", "驚蟄", "春分", "清明", "谷雨", "穀雨",
+    "立夏", "小满", "小滿", "芒种", "芒種", "夏至", "小暑", "大暑",
+    "立秋", "处暑", "處暑", "白露", "秋分", "寒露", "霜降",
+    "立冬", "小雪", "大雪", "冬至", "小寒", "大寒",
+    "寒食", "重阳", "重陽", "七夕", "中秋", "元宵", "上巳", "端午"
+  ],
+  "natural_scene_anchors": {
+    "flora": ["柳", "桃", "杏", "梅", "李", "梨", "荷", "莲", "蓮", "芰", "菊", "桂", "枫", "楓", "叶", "葉", "花", "草", "苔", "松", "竹", "柏", "篁", "芦", "蘆", "荻", "稻", "麦", "麥", "桑", "柘", "棠", "兰", "蘭", "薇", "蕨", "萍", "藻", "林", "树", "樹", "枝", "芽", "蕊", "萼", "实", "實", "芜", "蕪"],
+    "sky_weather_hydro": ["天", "云", "雲", "霞", "烟", "煙", "雾", "霧", "霭", "靄", "岚", "嵐", "雨", "雪", "霜", "露", "冰", "风", "風", "月", "日", "阳", "陽", "晖", "暉", "晴", "阴", "陰", "水", "江", "河", "湖", "溪", "涧", "澗", "波", "浪", "潭", "池", "泉", "浦", "洲", "汀", "山", "峰", "峦", "巒", "岭", "嶺", "崖", "石", "沙", "野", "原", "畴", "疇"],
+    "fauna": ["燕", "雁", "莺", "鶯", "鹂", "鸝", "鹭", "鷺", "鸥", "鷗", "鹤", "鶴", "鸦", "鴉", "蝉", "蟬", "蝶", "蜂", "蛙", "萤", "螢", "鱼", "魚"]
+  },
+  "color_categories": [
+    {
+      "category_id": "tender_yellow_green",
+      "label_zh": "嫩黄绿/鹅黄/柳绿",
+      "tokens": ["鹅黄", "鵝黃", "嫩黄", "嫩黃", "浅绿", "淺綠", "新绿", "新綠", "嫩绿", "嫩綠", "缃", "緗"],
+      "canonical_srgb_hex": "#C9D668",
+      "note": "Early spring leaf-out & willow catkins"
+    },
+    {
+      "category_id": "vivid_green_emerald",
+      "label_zh": "绿/翠/碧",
+      "tokens": ["绿", "綠", "翠", "碧"],
+      "canonical_srgb_hex": "#2E8B57",
+      "note": "Canopy foliage & clear water; run sensitivity separating 碧 (cyan-jade) from 绿/翠 (foliage green)"
+    },
+    {
+      "category_id": "cyan_blue_indigo",
+      "label_zh": "青/苍/黛/蓝/缥",
+      "tokens": ["青", "苍", "蒼", "黛", "蓝", "藍", "缥", "縹", "蔚"],
+      "canonical_srgb_hex": "#3B6E8C",
+      "note": "Note polysemy of 青 (mountain blue-green / sky cyan / foliage); disambiguate via co-occurring anchor noun (山/天 vs 草/柳)"
+    },
+    {
+      "category_id": "pink_peach_rouge",
+      "label_zh": "粉/桃红/嫣/夭",
+      "tokens": ["粉", "嫣", "浅红", "淺紅", "淡红", "淡紅", "绯", "緋"],
+      "canonical_srgb_hex": "#F09199",
+      "note": "Spring blossoms & lotus"
+    },
+    {
+      "category_id": "red_vermilion_crimson",
+      "label_zh": "红/赤/朱/丹/绛/茜",
+      "tokens": ["红", "紅", "赤", "朱", "丹", "绛", "絳", "茜", "殷"],
+      "canonical_srgb_hex": "#C83C23",
+      "note": "Blossoms, autumn maple leaves, sunset glow, winter plum"
+    },
+    {
+      "category_id": "yellow_gold_ochre",
+      "label_zh": "黄/金/赭/橙",
+      "tokens": ["黄", "黃", "金", "赭", "橙", "橘"],
+      "canonical_srgb_hex": "#D9A62E",
+      "note": "Ripening grain, chrysanthemum, senescing leaves, loess soil"
+    },
+    {
+      "category_id": "purple_violet",
+      "label_zh": "紫/紫薇/暮紫",
+      "tokens": ["紫"],
+      "canonical_srgb_hex": "#7A4988",
+      "note": "Dusk mountains, wisteria, autumn asters"
+    },
+    {
+      "category_id": "white_frost_snow",
+      "label_zh": "白/素/皓/皑",
+      "tokens": ["白", "素", "皓", "皑", "皚", "皎"],
+      "canonical_srgb_hex": "#F2F2F0",
+      "note": "Snow, frost, pear/plum blossoms, reed catkins, mist"
+    },
+    {
+      "category_id": "black_dark_ink",
+      "label_zh": "黑/玄/墨/缁/冥",
+      "tokens": ["黑", "玄", "墨", "缁", "緇", "黯"],
+      "canonical_srgb_hex": "#2B2B2B",
+      "note": "Storm clouds, deep winter water, dusk"
+    }
+  ],
+  "temporal_anchors_mapping": {
+    "explicit_solar_terms": "Direct match of 24 solar term names in poem title, preface, or text (highest temporal precision).",
+    "lunar_months_12": {
+      "1": ["正月", "孟春", "元月", "端月", "初春", "早春", "新正"],
+      "2": ["二月", "仲春", "杏月", "花朝"],
+      "3": ["三月", "暮春", "季春", "晚春", "桃月", "上巳", "寒食"],
+      "4": ["四月", "孟夏", "初夏", "槐月", "麦秋", "麥秋"],
+      "5": ["五月", "仲夏", "蒲月", "端午", "重午"],
+      "6": ["六月", "季夏", "晚夏", "盛夏", "荷月", "徂暑", "三伏"],
+      "7": ["七月", "孟秋", "初秋", "新秋", "巧月", "七夕"],
+      "8": ["八月", "仲秋", "中秋", "桂月"],
+      "9": ["九月", "季秋", "暮秋", "晚秋", "深秋", "菊月", "重阳", "重陽"],
+      "10": ["十月", "孟冬", "初冬", "良月", "小春"],
+      "11": ["十一月", "仲冬", "冬月", "葭月", "长至", "長至"],
+      "12": ["十二月", "季冬", "暮冬", "腊月", "臘月", "岁暮", "歲暮", "除夕"]
+    }
+  }
+}

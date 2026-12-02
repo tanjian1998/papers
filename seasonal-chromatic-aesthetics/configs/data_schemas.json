@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Strict output column schemas for all Phase 1 standardized CSV tables in data/processed/."
+  },
+  "tables": {
+    "env_modis_mcd43a4_24st_by_region_v1.csv": {
+      "primary_key": ["region_id", "mask_type", "period_bin", "solar_term_index"],
+      "expected_rows_note": "4 regions x 2 mask_types (strict_natural, all_vegetated) x 2 period_bins (2001_2012, 2013_2025, plus full 2001_2025) x 24 solar_terms",
+      "columns": {
+        "region_id": "string (e.g., cn_yellow_river_core)",
+        "mask_type": "string (strict_natural | all_non_urban)",
+        "period_bin": "string (2001_2025 | 2001_2012 | 2013_2025)",
+        "solar_term_index": "int (1..24, 1=Start of Spring)",
+        "solar_term_code": "string (ST01..ST24)",
+        "solar_lon_center_deg": "float (e.g., 322.5 for ST01)",
+        "n_valid_pixel_obs": "int",
+        "snow_fraction": "float (0..1)",
+        "mean_refl_r": "float (linear surface reflectance Band 1)",
+        "mean_refl_g": "float (linear surface reflectance Band 4)",
+        "mean_refl_b": "float (linear surface reflectance Band 3)",
+        "mean_oklab_L": "float",
+        "mean_oklab_a": "float",
+        "mean_oklab_b": "float",
+        "mean_oklch_C": "float",
+        "mean_oklch_h_deg": "float (circular mean in [0, 360))",
+        "mean_cielab_L": "float",
+        "mean_cielab_a": "float",
+        "mean_cielab_b": "float",
+        "spatial_chroma_p95": "float (95th percentile of pixel OKLCh C within region)",
+        "spatial_entropy_bits": "float (2D histogram Shannon entropy in OKLab a-b plane)",
+        "temporal_delta_oklab_de": "float (Euclidean shift of mean OKLab from t-1 to t)",
+        "kl_surprise_bits": "float (KL divergence D_KL(P_t(a,b) || P_{t-1}(a,b)) in bits)",
+        "surprise_centroid_oklab_L": "float (OKLab L of top 5% positive pointwise surprise pixels: log(P_t/P_{t-1}))",
+        "surprise_centroid_oklab_a": "float (OKLab a of top 5% positive pointwise surprise pixels)",
+        "surprise_centroid_oklab_b": "float (OKLab b of top 5% positive pointwise surprise pixels)",
+        "surprise_centroid_oklch_C": "float",
+        "surprise_centroid_oklch_h_deg": "float ([0, 360))"
+      }
+    },
+    "env_phenocam_24st_calibration_v1.csv": {
+      "primary_key": ["region_group", "solar_term_index"],
+      "columns": {
+        "region_group": "string (east_asia_temperate | north_america_lat_matched | europe_temperate)",
+        "n_sites": "int",
+        "solar_term_index": "int (1..24)",
+        "mean_gcc": "float (G / (R+G+B))",
+        "mean_rcc": "float (R / (R+G+B))",
+        "mean_oklab_L": "float",
+        "mean_oklab_a": "float",
+        "mean_oklab_b": "float",
+        "surprise_centroid_oklab_a": "float",
+        "surprise_centroid_oklab_b": "float",
+        "surprise_centroid_oklch_h_deg": "float"
+      }
+    },
+    "cul_tang_song_poetry_seasonal_colors_v1.csv": {
+      "primary_key": ["dynasty", "geo_macro_region", "filter_mode", "time_bin_type", "time_bin_index"],
+      "columns": {
+        "dynasty": "string (Tang | Song | All)",
+        "geo_macro_region": "string (yellow_river_north | jiangnan_south | all_china | unlocated)",
+        "filter_mode": "string (strict_phenological | metaphor_removed_all)",
+        "time_bin_type": "string (solar_term_24 | lunar_month_12)",
+        "time_bin_index": "int (1..24 or 1..12)",
+        "n_poems_total": "int",
+        "n_color_mentions": "int",
+        "weighted_oklab_L": "float",
+        "weighted_oklab_a": "float",
+        "weighted_oklab_b": "float",
+        "weighted_oklch_C": "float",
+        "weighted_oklch_h_deg": "float",
+        "warm_color_share": "float (proportion of red/pink/yellow/orange mentions)",
+        "category_entropy_bits": "float",
+        "prop_tender_yellow_green": "float",
+        "prop_vivid_green_emerald": "float",
+        "prop_cyan_blue_indigo": "float",
+        "prop_pink_peach_rouge": "float",
+        "prop_red_vermilion_crimson": "float",
+        "prop_yellow_gold_ochre": "float",
+        "prop_purple_violet": "float",
+        "prop_white_frost_snow": "float",
+        "prop_black_dark_ink": "float"
+      }
+    },
+    "cul_kasane_irome_seasonal_palettes_v1.csv": {
+      "primary_key": ["kasane_id"],
+      "columns": {
+        "kasane_id": "int",
+        "name_ja": "string",
+        "reading_kana": "string",
+        "season_tag": "string (spring | summer | autumn | winter | all_year)",
+        "lunar_month_start": "int (1..12 or null)",
+        "lunar_month_end": "int (1..12 or null)",
+        "mapped_solar_term_center": "int (1..24 or null)",
+        "omote_color_name": "string (outer layer)",
+        "ura_color_name": "string (inner lining layer)",
+        "omote_hex": "string",
+        "ura_hex": "string",
+        "omote_oklab_L": "float",
+        "omote_oklab_a": "float",
+        "omote_oklab_b": "float",
+        "ura_oklab_L": "float",
+        "ura_oklab_a": "float",
+        "ura_oklab_b": "float",
+        "pair_contrast_oklab_de": "float (Euclidean distance between omote and ura in OKLab)",
+        "blended_oklab_a": "float",
+        "blended_oklab_b": "float",
+        "blended_oklch_C": "float",
+        "blended_oklch_h_deg": "float"
+      }
+    }
+  }
+}

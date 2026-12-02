@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Historical place-name anchors for stratifying Tang and Song poems into Yellow River Core (North) vs Jiangnan Core (Lower Yangtze South) in the natural biome-shift experiment (WB-T04 & WB-T06).",
+    "conflict_resolution_rule": "If a poem contains explicit nostalgia/contrast across both regions (both yellow_river_north and jiangnan_south matched in the same poem), classify as 'cross_regional_excluded' to keep regional environmental subsets pure."
+  },
+  "yellow_river_north": {
+    "description": "Guanzhong Basin, Luoyang Basin, Middle-Lower Yellow River & Southern Taihang/Qinling margins",
+    "toponyms": [
+      "长安", "長安", "洛阳", "洛陽", "洛城", "洛中", "洛水", "洛浦", "伊水", "伊洛", "伊川", "嵩山", "嵩高", "嵩少", "少室", "邙山", "北邙", "龙门", "龍門",
+      "秦中", "秦川", "关中", "關中", "关内", "關內", "终南", "終南", "南山", "太白山", "骊山", "驪山", "华山", "華山", "太华", "太華", "莲花峰",
+      "渭水", "渭川", "渭城", "渭北", "渭南", "灞桥", "灞橋", "灞水", "灞陵", "灞上", "浐水", "滻水", "沣水", "灃水", "曲江", "杏园", "杏園", "乐游原", "樂遊原", "咸阳", "咸陽", "蓝田", "藍田", "辋川", "輞川", "华清", "華清", "新丰", "新豐",
+      "潼关", "潼關", "函谷", "陕州", "陝州", "虢州", "河中", "蒲州", "中条", "中條", "汾水", "汾阳", "汾陽", "太行", "怀州", "懷州", "孟津", "汴州", "汴水", "汴梁", "汴京", "东京", "東京", "大梁", "夷门", "夷門", "郑州", "鄭州"
+    ]
+  },
+  "jiangnan_south": {
+    "description": "Lower Yangtze Delta, Taihu Basin, Hangzhou/Lin'an, Suzhou, Jinling & Northern Zhejiang hills",
+    "toponyms": [
+      "江南", "江东", "江東", "江左", "吴中", "吳中", "吴门", "吳門", "姑苏", "姑蘇", "苏州", "蘇州", "平江", "震泽", "震澤", "太湖", "洞庭山", "包山", "松陵", "吴江", "吳江", "松江", "华亭", "華亭",
+      "杭州", "临安", "臨安", "钱塘", "錢塘", "西湖", "孤山", "苏堤", "蘇堤", "灵隐", "靈隱", "天竺", "富春", "严陵", "嚴陵", "天目", "余杭", "餘杭",
+      "越州", "会稽", "會稽", "山阴", "山陰", "鉴湖", "鑑湖", "镜湖", "鏡湖", "剡溪", "若耶", "四明", "明州", "甬东", "浙东", "浙東", "浙西",
+      "湖州", "吴兴", "吳興", "霅溪", "苕溪", "嘉兴", "嘉興", "秀州", "鸳湖", "鴛湖",
+      "金陵", "建康", "建业", "建業", "白下", "秦淮", "钟山", "鍾山", "蒋山", "蔣山", "玄武湖", "莫愁湖", "石头城", "石頭城",
+      "扬州", "揚州", "广陵", "廣陵", "维扬", "維揚", "润州", "潤州", "京口", "北固", "金山", "焦山", "毗陵", "常州", "宣州", "宣城", "敬亭"
+    ]
+  }
+}
