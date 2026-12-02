@@ -1,0 +1,25 @@
+{
+  "source_url": "https://api.github.com/repos/daodaolee/china-color/contents/src/global/color.json",
+  "upstream_repo": "daodaolee/china-color",
+  "upstream_path": "src/global/color.json",
+  "upstream_sha": "33ce91f70b4712b66b9426756711c8e8529c8efe",
+  "upstream_size_bytes": 107177,
+  "cache_file": "data\\raw\\cn_384_traditional_colors.json",
+  "fetched_utc": "2026-12-02T03:01:14.278817+00:00",
+  "global_seed": 20261202,
+  "n_groups": 24,
+  "n_colors_per_group": 16,
+  "n_output_rows": 384,
+  "n_traditional_term_names_mapped": 5,
+  "traditional_term_map": {
+    "驚蟄": "惊蛰",
+    "穀雨": "谷雨",
+    "小滿": "小满",
+    "芒種": "芒种",
+    "處暑": "处暑"
+  },
+  "n_unmapped_categories": 0,
+  "unmapped_categories": [],
+  "column_note": "cul_cn_384_traditional_24st_bench_v1.csv is not in data_schemas.json; columns documented here.",
+  "output_sha256": "82f0545c02b63f26dc5d5df9e59d27366b8240f0a14a15f3d2ef3915e2e29e19"
+}

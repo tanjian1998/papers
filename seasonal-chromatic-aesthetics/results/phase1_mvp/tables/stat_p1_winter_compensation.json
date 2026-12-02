@@ -1,0 +1,119 @@
+{
+  "ticket": "WB-T06-s02",
+  "generated_utc": "2026-12-02T03:22:39.373048+00:00",
+  "seed": 20261202,
+  "n_boot": 1000,
+  "time_axis": "solar_term_24",
+  "n_common_bins": 14,
+  "common_bins": [
+    2,
+    3,
+    5,
+    6,
+    11,
+    12,
+    14,
+    15,
+    17,
+    18,
+    20,
+    21,
+    23,
+    24
+  ],
+  "growing_season_terms": "ST03-ST18 (16 terms)",
+  "dormant_season_terms": "ST19-ST02 (8 terms, circular wrap)",
+  "chow_entropy_vs_cultural_warm_share": {
+    "n_total": 14,
+    "status": "ok",
+    "growing_season": {
+      "slope": 0.21317350690016543,
+      "intercept": 0.2693856749214663,
+      "rss": 0.3649402405334232,
+      "n": 9,
+      "pearson_r": 0.49032183933584644
+    },
+    "dormant_season": {
+      "slope": 0.3186298685195458,
+      "intercept": 0.06687005306834487,
+      "rss": 0.0012446218215792914,
+      "n": 5,
+      "pearson_r": 0.9133870566903791
+    },
+    "pooled": {
+      "slope": 0.26877392494784474,
+      "intercept": 0.15292073482362423,
+      "rss": 0.38496170881225406,
+      "n": 14,
+      "pearson_r": 0.6716127494362093
+    },
+    "chow_F": 0.25638479887582133,
+    "chow_p": 0.778779064870211,
+    "slope_sign_flip": false
+  },
+  "chow_natural_a_vs_cultural_warm_share": {
+    "n_total": 14,
+    "status": "ok",
+    "growing_season": {
+      "slope": -20.920440665179378,
+      "intercept": 0.3557351075242328,
+      "rss": 0.2324301113366509,
+      "n": 9,
+      "pearson_r": -0.7184854335739823
+    },
+    "dormant_season": {
+      "slope": -4.050835880687916,
+      "intercept": 0.3775609490792799,
+      "rss": 0.007185406557895034,
+      "n": 5,
+      "pearson_r": -0.2079605540540834
+    },
+    "pooled": {
+      "slope": -20.047807869089976,
+      "intercept": 0.36896650142818554,
+      "rss": 0.24516997122918724,
+      "n": 14,
+      "pearson_r": -0.8064736658645683
+    },
+    "chow_F": 0.11590345615858234,
+    "chow_p": 0.8917401498113511,
+    "slope_sign_flip": false
+  },
+  "winter_antiphase_signal": {
+    "growing_slope": 0.21317350690016543,
+    "dormant_slope": 0.3186298685195458,
+    "slope_sign_flip": false,
+    "note": "Positive growing slope + negative/damped dormant slope is the predicted V-shaped antiphase."
+  },
+  "m3_gate_threshold": {
+    "tau_H_hat": 0.830992171,
+    "gamma_from_natural_entropy": 10.728417953174889,
+    "n_grid_points": 50,
+    "note": "tau_H grid-searched on cultural RMSE; gamma is derived from natural entropy only."
+  },
+  "alpha_results": {
+    "ritual_solar_term_poems": {
+      "alpha_hat": 1.0,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "n_paired_bins": 13,
+      "n_boot": 1000,
+      "time_axis": "solar_term_24",
+      "filter_mode": "metaphor_removed_all"
+    },
+    "observational_lunar_month_poems": {
+      "alpha_hat": 0.0,
+      "ci95": [
+        0.0,
+        0.535125
+      ],
+      "n_paired_bins": 12,
+      "n_boot": 1000,
+      "time_axis": "lunar_month_12",
+      "filter_mode": "strict_phenological"
+    }
+  },
+  "alpha_stratification_note": "节气命题诗 proxied by solar_term_24 bins; 一般时令写景诗 by lunar_month_12 bins (corpus has no explicit genre label)."
+}

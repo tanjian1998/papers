@@ -1,0 +1,11 @@
+analysis,poem_series,env_series,n_paired_bins,r_circ_hue,rmse_ab,alpha,ci_low,ci_high,stratum
+cross_region_alignment_matrix,tang_all_china,yellow_river_modis,12,-0.49474155,0.07383103,,,,primary_24st
+cross_region_alignment_matrix,tang_all_china,jiangnan_modis,16,-0.58733322,0.07823956,,,,primary_24st
+cross_region_alignment_matrix,song_all_china,yellow_river_modis,13,-0.06872798,0.07675165,,,,primary_24st
+cross_region_alignment_matrix,song_all_china,jiangnan_modis,20,0.40583066,0.07330525,,,,primary_24st
+cross_region_alignment_matrix,tang_yellow_river_north,yellow_river_modis,3,-0.01503502,0.05978744,,,,primary_24st
+cross_region_alignment_matrix,tang_yellow_river_north,jiangnan_modis,3,-0.85559895,0.06480734,,,,primary_24st
+cross_region_alignment_matrix,song_jiangnan_south,yellow_river_modis,8,0.42006668,0.07477703,,,,primary_24st
+cross_region_alignment_matrix,song_jiangnan_south,jiangnan_modis,10,0.17010923,0.07644886,,,,primary_24st
+alpha_convex_combination,song_all_china,JN_vs_YR,13,,,1.00000000,0.00000000,1.00000000,ritual_solar_term_poems
+alpha_convex_combination,song_all_china,JN_vs_YR,12,,,0.00000000,0.00000000,0.53512500,observational_lunar_month_poems
