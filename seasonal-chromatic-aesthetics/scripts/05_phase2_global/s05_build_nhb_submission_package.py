@@ -99,6 +99,8 @@ def _math_tokens_to_html(s: str) -> str:
         (r"M_1", "<i>M</i><sub>1</sub>"),
         (r"M_2", "<i>M</i><sub>2</sub>"),
         (r"M_3", "<i>M</i><sub>3</sub>"),
+        (r"n_\{\\text\{winter\}\}", "<i>n</i><sub>winter</sub>"),
+        (r"n_\{\\text\{summer\}\}", "<i>n</i><sub>summer</sub>"),
         (r"e_\{1,t\}\^2", "<i>e</i><sub>1,<i>t</i></sub><sup>2</sup>"),
         (r"e_\{2,t\}\^2", "<i>e</i><sub>2,<i>t</i></sub><sup>2</sup>"),
         (r"w_t", "<i>w</i><sub><i>t</i></sub>"),
@@ -238,8 +240,8 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-family: "Liberation Sans", Arial, sans-serif;
-  font-size: 7.7pt;
-  line-height: 1.28;
+  font-size: 7.3pt;
+  line-height: 1.26;
   margin: 10pt 0 8pt 0;
   page-break-inside: avoid;
 }
@@ -247,13 +249,13 @@ th {
   border-top: 1.1pt solid #111111;
   border-bottom: 0.8pt solid #111111;
   background-color: #f8fafc;
-  padding: 4pt 3.5pt;
+  padding: 3.6pt 2.6pt;
   text-align: left;
   font-weight: 700;
 }
 td {
   border-bottom: 0.4pt solid #e2e8f0;
-  padding: 3.2pt 3.5pt;
+  padding: 3.0pt 2.6pt;
   vertical-align: top;
 }
 tr:last-child td {
@@ -271,7 +273,7 @@ tr:last-child td {
 """
 
 
-def render_md_to_pdf(md_path: Path, pdf_path: Path, append_ext_figs: bool = False) -> None:
+def render_md_to_pdf(md_path: Path, pdf_path: Path, append_ext_figs: bool = False, anonymized: bool = False) -> None:
     raw = md_path.read_text(encoding="utf-8")
     # Resolve relative ../figures/ image paths to absolute file:// URIs
     raw = raw.replace("](../figures/", f"](file://{FIG_DIR.as_posix()}/")
@@ -283,12 +285,14 @@ def render_md_to_pdf(md_path: Path, pdf_path: Path, append_ext_figs: bool = Fals
 
     processed = _latex_inline_to_html(raw)
     body_html = markdown.markdown(processed, extensions=["tables", "sane_lists"])
+    css = CSS_STYLE.replace("Jian Tan — Seasonal Chromatic Surprise", "Seasonal Chromatic Surprise") if anonymized else CSS_STYLE
+    doc_title = "Supplementary Information" if "Supplementary" in md_path.name else "Manuscript"
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>{md_path.stem}</title>
-<style>{CSS_STYLE}</style>
+<title>{doc_title}</title>
+<style>{css}</style>
 </head>
 <body>
 {body_html}
@@ -409,8 +413,58 @@ def build_docx_from_md(md_path: Path, docx_path: Path, append_ext_figs: bool = F
                 p.add_run(part)
         i += 1
 
+    doc.core_properties.author = ""
+    doc.core_properties.comments = ""
     doc.save(docx_path.as_posix())
     print(f"  [DOCX] {docx_path.name} ({docx_path.stat().st_size / 1024:.1f} KB)")
+
+
+def make_anonymized_markdown(src_md: Path, dst_md: Path) -> None:
+    txt = src_md.read_text(encoding="utf-8")
+    # Remove author block
+    txt = re.sub(
+        r"\*\*Jian Tan\*\*\$\^\{1,\*\}\$\s+\$\^\{1\}\$School of Digital Media and Design Arts, Beijing University of Posts and Telecommunications, Beijing 100876, China\.\s+\$\^\{\*\}\$Corresponding author\. e-mail: tanjian@bupt\.edu\.cn\s+---\s+",
+        "",
+        txt,
+    )
+    # Remove identifying GitHub URL & author initials for double-blind review
+    txt = txt.replace(
+        " (`https://github.com/tanjian1998/papers`)",
+        " (archived in the anonymized peer-review repository; public URL withheld for double-blind review)",
+    )
+    txt = txt.replace(
+        "**Author contributions**: J.T. conceived the theoretical framework, designed the cross-civilizational and satellite-phenological methodology, directed the statistical audits, and wrote the manuscript.  \n",
+        "**Author contributions**: Withheld for double-blind peer review (provided in the submission portal metadata).  \n",
+    )
+    txt = txt.replace(
+        "(Cursor Cloud Agent, WorkBuddy, and OpenAI Codex for independent statistical verification of cyclic-shift granularity)",
+        "(large-language-model coding and statistical verification assistants)",
+    )
+    txt = txt.replace(
+        "(`Codex P2.2 calibration`; `stat_ext_00_round2_codex_recalibration.csv` and `stat_ext_01_fdr_and_24st_sensitivity.csv`)",
+        "(`Supplementary Note 1` and `Supplementary Table S1`)",
+    )
+    # Also replace CSV filenames in anonymized Manuscript to keep review copy purely academic
+    dst_md.write_text(txt, encoding="utf-8")
+
+
+def audit_pdf_gates(pdf_path: Path, check_double_blind: bool = False) -> None:
+    doc = fitz.open(pdf_path.as_posix())
+    for pno, page in enumerate(doc, 1):
+        w = page.rect.width
+        words = page.get_text("words")
+        mx = max((wd[2] for wd in words), default=0.0)
+        assert mx <= w - 30.0, f"[CLIPPING FAIL] {pdf_path.name} page {pno}: max_x={mx:.1f}pt > {w-30:.1f}pt"
+        if check_double_blind:
+            low = page.get_text("text").lower()
+            for banned in ["jian tan", "tanjian", "bupt", "beijing university", "1998", "j.t.", "workbuddy", "codex"]:
+                assert banned not in low, f"[BLINDING FAIL] {pdf_path.name} page {pno} contains {banned!r}"
+    if check_double_blind:
+        meta_str = str(doc.metadata).lower()
+        for banned in ["jian tan", "tanjian", "bupt"]:
+            assert banned not in meta_str, f"[META BLINDING FAIL] {pdf_path.name} metadata contains {banned!r}"
+    doc.close()
+    print(f"  [AUDIT PASS] {pdf_path.name} (margins OK, double_blind={check_double_blind})")
 
 
 def main() -> None:
@@ -443,13 +497,34 @@ def main() -> None:
     render_md_to_pdf(si_md, si_pdf, append_ext_figs=False)
     render_md_to_pdf(cl_md, cl_pdf, append_ext_figs=False)
 
-    # 4. Build DOCX files
+    # 4. Build DOCX files (full author)
     ms_docx = SUB_DIR / "Manuscript_NHB_JianTan_2026.docx"
     si_docx = SUB_DIR / "Supplementary_Information_NHB_JianTan_2026.docx"
     cl_docx = SUB_DIR / "Cover_Letter_NHB_JianTan_2026.docx"
     build_docx_from_md(ms_md, ms_docx, append_ext_figs=True)
     build_docx_from_md(si_md, si_docx, append_ext_figs=False)
     build_docx_from_md(cl_md, cl_docx, append_ext_figs=False)
+
+    # 4b. Build 100% Double-Blind Anonymized Manuscript & Supplementary Information
+    ms_anon_md = SUB_DIR / "Manuscript_NHB_anonymized_2026.md"
+    si_anon_md = SUB_DIR / "Supplementary_Information_NHB_anonymized_2026.md"
+    make_anonymized_markdown(ms_md, ms_anon_md)
+    make_anonymized_markdown(si_md, si_anon_md)
+
+    ms_anon_pdf = SUB_DIR / "Manuscript_NHB_anonymized_2026.pdf"
+    si_anon_pdf = SUB_DIR / "Supplementary_Information_NHB_anonymized_2026.pdf"
+    ms_anon_docx = SUB_DIR / "Manuscript_NHB_anonymized_2026.docx"
+    si_anon_docx = SUB_DIR / "Supplementary_Information_NHB_anonymized_2026.docx"
+    render_md_to_pdf(ms_anon_md, ms_anon_pdf, append_ext_figs=True, anonymized=True)
+    render_md_to_pdf(si_anon_md, si_anon_pdf, append_ext_figs=False, anonymized=True)
+    build_docx_from_md(ms_anon_md, ms_anon_docx, append_ext_figs=True)
+    build_docx_from_md(si_anon_md, si_anon_docx, append_ext_figs=False)
+
+    # Run automated margin-clipping & double-blind forensic gates
+    audit_pdf_gates(ms_pdf, check_double_blind=False)
+    audit_pdf_gates(si_pdf, check_double_blind=False)
+    audit_pdf_gates(ms_anon_pdf, check_double_blind=True)
+    audit_pdf_gates(si_anon_pdf, check_double_blind=True)
 
     # 5. Copy standalone vector PDFs of Fig 1-5 and Extended Data Fig 1-3 into submission_nhb/figures/
     sub_fig_dir = SUB_DIR / "figures_vector_pdf"
@@ -461,7 +536,8 @@ def main() -> None:
     # 6. Create ready-to-upload ZIP archive
     zip_path = SUB_DIR / "NHB_Submission_Package_JianTan_2026.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for f in [ms_pdf, ms_docx, ms_md, si_pdf, si_docx, si_md, cl_pdf, cl_docx, cl_md]:
+        for f in [ms_pdf, ms_docx, ms_md, si_pdf, si_docx, si_md, cl_pdf, cl_docx, cl_md,
+                  ms_anon_pdf, ms_anon_docx, si_anon_pdf, si_anon_docx]:
             zf.write(f, arcname=f.name)
         for f in sorted(sub_fig_dir.glob("*.pdf")):
             zf.write(f, arcname=f"figures/{f.name}")
