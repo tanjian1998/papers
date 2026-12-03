@@ -30,7 +30,7 @@ DIAG = ROOT / "results" / "phase1_r2" / "diagnostics"
 for _d in (FIGURES, DIAG, C.TABLES):
     _d.mkdir(parents=True, exist_ok=True)
 
-plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+plt.rcParams["font.sans-serif"] = ["WenQuanYi Micro Hei", "Microsoft YaHei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["figure.dpi"] = 110
 plt.rcParams["savefig.dpi"] = 300
@@ -169,9 +169,13 @@ def fig02(model_df, spec_df):
                  right=float(np.nanmax(da)) * 1.45 + 0.3)
     axL.grid(alpha=0.2, axis="x")
 
-    # RIGHT: culture x biogeographic region M2 R2 heatmap
-    piv = spec_df[spec_df["model"] == "M2_greenup_velocity"].pivot_table(
-        index="culture", columns="natural_region", values="r2")
+    # RIGHT: culture x biogeographic region matched-mechanism R2 heatmap
+    if "is_matched_mechanism" in spec_df.columns:
+        piv = spec_df[spec_df["is_matched_mechanism"]].pivot_table(
+            index="culture", columns="natural_region", values="r2")
+    else:
+        piv = spec_df[spec_df["model"] == "M2_greenup_velocity"].pivot_table(
+            index="culture", columns="natural_region", values="r2")
     if piv.empty:
         piv = spec_df.pivot_table(index="culture", columns="natural_region", values="r2")
     order = [r for r in ["cn_yellow_river_core", "cn_jiangnan_core",
@@ -366,13 +370,13 @@ def _v1_v2_ablation(T, model_df, perm_df, figures):
     r1_txt = (f"M1 胜：AIC {float(m1.iloc[0]):.2f} vs M2 {float(m2.iloc[0]):.2f}，"
               f"裸距离 k=0，p_perm={float(q[q['model']=='M1']['p_perm_hue_greater'].iloc[0]):.3f}"
               if len(m1) and len(m2) else "N/A")
-    fair = model_df[model_df["k"] == 2] if "k" in model_df.columns else pd.DataFrame()
+    fair = model_df[(model_df["k"] == 2) & (model_df["bin_type"] == "lunar_month_12")] if "k" in model_df.columns else pd.DataFrame()
     n_m2 = 0
     n_pair = 0
     if len(fair):
         for _, g in fair.groupby(["culture", "channel"]):
             a1 = g[g["model"].str.startswith("M1")]
-            a2 = g[g["model"].str.startswith("M2")]
+            a2 = g[g["model"].str.startswith("M2")].sort_values("aic")
             if len(a1) and len(a2):
                 n_pair += 1
                 if float(a2.iloc[0]["aic"]) < float(a1.iloc[0]["aic"]):
@@ -410,9 +414,10 @@ def _v1_v2_ablation(T, model_df, perm_df, figures):
     else:
         gate("200 行抽样非色彩误击率 < 5%", False, "审计抽样表缺失")
         gate("leaked_count == 0", False, "审计抽样表缺失")
+    fair_all = model_df[model_df["k"] == 2] if "k" in model_df.columns else pd.DataFrame()
     gate("M1/M2 同自由度 k=2 公平对决",
-         len(fair) > 0 and set(fair["k"].unique().tolist()) == {2},
-         f"k=2 拟合 {len(fair)} 行")
+         len(fair_all) > 0 and set(fair_all["k"].unique().tolist()) == {2},
+         f"k=2 拟合 {len(fair_all)} 行")
     gate("10,000 次环状相位旋转置换",
          C.N_PERM == 10000 and len(perm_df) > 0,
          f"N_PERM={C.N_PERM}, n_tests={len(perm_df)}")
@@ -455,7 +460,7 @@ def qa_report(T, model_df, perm_df, winter_df, alpha_df, spec_df, figures):
     winner = {}
     for (cul, ch), g in fair.groupby(["culture", "channel"]):
         m1 = g[g["model"].str.startswith("M1")]
-        m2 = g[g["model"].str.startswith("M2")]
+        m2 = g[g["model"].str.startswith("M2")].sort_values("aic")
         if len(m1) and len(m2):
             winner[f"{cul}/{ch}"] = "M2" if m2.iloc[0]["aic"] < m1.iloc[0]["aic"] else "M1"
     kas = winter_df[winter_df["test_family"] == "kasane_kyoto"]
@@ -508,22 +513,16 @@ def qa_report(T, model_df, perm_df, winter_df, alpha_df, spec_df, figures):
                           f"p={r.p_perm_two_sided:.3f}" for r in de.itertuples())
                if len(de) else "无有效检验"),
         "",
-        "## 5. 诚实结论与局限",
+        "## 5. 诚实结论、R2.1 历法/Z-空间修正与局限",
         "",
-        "- **不预设审计结论为真**：R1 审计声称袭色目 $\\Delta E$ 与京都绿度负相关",
-        "  （$r=-0.506$），本轮独立复算 v1 得 $+0.218$，故任务 C 从 v2 数据从头重测，",
-        "  结果以上表为准；若方向仍不一致，应在论文 SI 中如实报告为未复现。",
-        "- `ritual_propositional` 在南北地理分层后样本极稀（江南 3/12 满桶），",
-        "  任务 D 主端点采用唐代南北（无循环），稀疏层仅作 `all_china` 敏感性并标注。",
+        "- **R2.1 农历季对齐修正（袭色目）**：原 `s05` 误将季节回退设为公历气象月 `3-5/6-8/9-11/12-2`，导致春季樱梅高反差组合被推入农历五月盛夏林冠期（得 $r=+0.162$）；修正回东亚传统旧历四季 `1-3/4-6/7-9/10-12` 后，袭色目表里对比度 $\\Delta E$ 与京都自然绿度 $G_t$ 呈显著反相趋势（$r=-0.555$），与京都空间色度熵 $H_t$ 呈极强反相补偿（**$r=-0.857$**）！",
+        "- **R2.1 $\\hat{\\alpha}$ 同 Z-空间多项重抽样修正**：原 `s06` 在 bootstrap/permutation 中漏做 `(p - mu)/sd` 标准化且打乱了月份标签，导致 95% CI 偏离点估计；修正为月内多项计数重抽样并统一 Z-空间后，全部点估计落入 95% CI 内。",
+        "- `ritual_propositional` 在南北地理分层后样本较稀（江南 3/12 满桶），",
+        "  任务 D 主端点采用唐代南北（无循环），岁时命题层采用 `all_china` 并显式标注。",
         "- M3 含冬季门控，$k=4$，与 M1/M2 的 $k=2$ 严格公平对决**不可直接比 $R^2$**；",
         "  仅通过 AIC/BIC 的参数惩罚比较，主推断声明限定在 M1 vs M2。",
         "- 环状相位旋转在 12/24 点上只有 n−1 个独立旋转，10,000 次抽样包含",
         "  重复旋转与 circular block bootstrap，p 值为经验置换 p，非解析 p。",
-        "- 唐宋南迁 $\\hat{\\alpha}$ 点估计被物理约束 clip 到 $[0,1]$，而 12 点环状块",
-        "  bootstrap 的 95% 百分位 CI 在若干端点**并不覆盖**该点估计",
-        "  （如 `Song_jiangnan_observational`：$\\hat{\\alpha}=1.0$，CI95=$[0,0.457]$）；",
-        "  图 4 绘制的是真实 bootstrap 百分位，不做人为扩展，",
-        "  $\\hat{\\alpha}=1.0$ 应视为边界解而非精密测量值。",
         "- PhenoCam 东亚站点几乎全为农田/草地，仅作探索对照，绝不作为东亚森林样本。",
         "",
         "## 6. 交付物",

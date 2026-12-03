@@ -1,6 +1,6 @@
 {
   "ticket": "WB-R2-T03",
-  "source_v1_detail": "data\\processed\\cul_kasane_irome_seasonal_palettes_v1.csv",
+  "source_v1_detail": "data/processed/cul_kasane_irome_seasonal_palettes_v1.csv",
   "n_v1_records": 95,
   "lexicon": {
     "green": [
@@ -72,24 +72,24 @@
   },
   "season_fallback_months": {
     "spring": [
-      3,
-      4,
-      5
+      1,
+      2,
+      3
     ],
     "summer": [
-      6,
-      7,
-      8
+      4,
+      5,
+      6
     ],
     "autumn": [
-      9,
-      10,
-      11
+      7,
+      8,
+      9
     ],
     "winter": [
-      12,
-      1,
-      2
+      10,
+      11,
+      12
     ]
   },
   "pipeline_stats": {
@@ -104,19 +104,19 @@
     "n_records_unmapped": 13
   },
   "monthly_mean_pair_contrast_de": {
-    "1": 0.23795514588235295,
-    "2": 0.264047669,
+    "1": 0.2708519266666667,
+    "2": 0.29100240857142856,
     "3": 0.2755608616666667,
-    "4": 0.26389279000000004,
-    "5": 0.2738097347368421,
+    "4": 0.230450316875,
+    "5": 0.24222668875,
     "6": 0.226155054,
-    "7": 0.23284445384615385,
-    "8": 0.2515264428571428,
+    "7": 0.22777544,
+    "8": 0.24443899375,
     "9": 0.2540713382608696,
-    "10": 0.2445013725,
-    "11": 0.23241361352941176,
+    "10": 0.2511893125,
+    "11": 0.23870814529411763,
     "12": 0.22915694666666667
   },
   "honesty_note": "R1 forensic audit claimed r(DeltaE, Kyoto G) = -0.506; independent v1 recheck gave +0.218. R2-T04 must re-test with these explicit active-wearing-set definitions.",
-  "output_sha256": "396fc54acf6e6e3ed6045b55975a15bc4129a3977898647a279475b6545d68d8"
+  "output_sha256": "0c8289c9e5e8eec5fa371124310c1c7b6e07850ddfc03c3d4abc577624817ff5"
 }

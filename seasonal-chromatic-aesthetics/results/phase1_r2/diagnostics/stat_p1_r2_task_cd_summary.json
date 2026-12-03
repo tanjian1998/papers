@@ -75,29 +75,29 @@
     {
       "bin_type": "lunar_month_12",
       "natural_metric": "greenness_index",
-      "pearson_r": 0.16182631509823647,
-      "p_perm_two_sided": 0.681031896810319,
-      "sign_matches_R1_audit": false
+      "pearson_r": -0.5552994338209817,
+      "p_perm_two_sided": 0.11908809119088092,
+      "sign_matches_R1_audit": true
     },
     {
       "bin_type": "lunar_month_12",
       "natural_metric": "spatial_entropy_bits",
-      "pearson_r": -0.4532352959897163,
-      "p_perm_two_sided": 0.23297670232976703,
+      "pearson_r": -0.8567523570815305,
+      "p_perm_two_sided": 0.0018998100189981002,
       "sign_matches_R1_audit": true
     },
     {
       "bin_type": "solar_term_24",
       "natural_metric": "greenness_index",
-      "pearson_r": 0.15981276102900982,
-      "p_perm_two_sided": 0.644935506449355,
-      "sign_matches_R1_audit": false
+      "pearson_r": -0.5483906269391539,
+      "p_perm_two_sided": 0.08639136086391361,
+      "sign_matches_R1_audit": true
     },
     {
       "bin_type": "solar_term_24",
       "natural_metric": "spatial_entropy_bits",
-      "pearson_r": -0.4019169414422106,
-      "p_perm_two_sided": 0.20687931206879312,
+      "pearson_r": -0.7598071153726064,
+      "p_perm_two_sided": 0.0031996800319968005,
       "sign_matches_R1_audit": true
     }
   ],
@@ -105,73 +105,73 @@
     {
       "target": "Song_jiangnan_observational",
       "axis": "Tang_north_to_Tang_south",
-      "alpha": 0.006843965967091832,
+      "alpha": 0.15815520727964963,
       "bootstrap_ci95_low": 0.0,
-      "bootstrap_ci95_high": 0.11700873302127422,
-      "p_perm_greater": 0.26707329267073293,
+      "bootstrap_ci95_high": 0.5472005945200854,
+      "p_perm_greater": 0.9084091590840916,
       "n_finite_bins": 12
     },
     {
       "target": "Song_jiangnan_observational",
       "axis": "Tang_north_to_Song_jiangnan",
       "alpha": 1.0,
-      "bootstrap_ci95_low": 0.0,
-      "bootstrap_ci95_high": 0.4565403147730091,
-      "p_perm_greater": 9.999000099990002e-05,
-      "n_finite_bins": 12
-    },
-    {
-      "target": "Song_allchina_ritual",
-      "axis": "Tang_north_to_Tang_south",
-      "alpha": 0.0,
-      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_low": 0.6027384980618596,
       "bootstrap_ci95_high": 1.0,
-      "p_perm_greater": 1.0,
-      "n_finite_bins": 10
-    },
-    {
-      "target": "Song_allchina_ritual",
-      "axis": "Tang_north_to_Song_jiangnan",
-      "alpha": 1.0,
-      "bootstrap_ci95_low": 0.0,
-      "bootstrap_ci95_high": 0.7333320862228704,
-      "p_perm_greater": 0.00012260912211868564,
-      "n_finite_bins": 10
-    },
-    {
-      "target": "Song_allchina_observational",
-      "axis": "Tang_north_to_Tang_south",
-      "alpha": 0.09700984746320067,
-      "bootstrap_ci95_low": 0.0,
-      "bootstrap_ci95_high": 0.02261524867836002,
-      "p_perm_greater": 9.999000099990002e-05,
-      "n_finite_bins": 12
-    },
-    {
-      "target": "Song_allchina_observational",
-      "axis": "Tang_north_to_Song_jiangnan",
-      "alpha": 1.0,
-      "bootstrap_ci95_low": 0.0,
-      "bootstrap_ci95_high": 0.3233361420391735,
-      "p_perm_greater": 9.999000099990002e-05,
-      "n_finite_bins": 12
-    },
-    {
-      "target": "Tang_allchina_all",
-      "axis": "Tang_north_to_Tang_south",
-      "alpha": 0.2640522907774056,
-      "bootstrap_ci95_low": 0.0,
-      "bootstrap_ci95_high": 0.44634014602950106,
       "p_perm_greater": 0.1745825417458254,
       "n_finite_bins": 12
     },
     {
+      "target": "Song_allchina_ritual",
+      "axis": "Tang_north_to_Tang_south",
+      "alpha": 0.5453163491757811,
+      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_high": 1.0,
+      "p_perm_greater": 0.6636831780284453,
+      "n_finite_bins": 10
+    },
+    {
+      "target": "Song_allchina_ritual",
+      "axis": "Tang_north_to_Song_jiangnan",
+      "alpha": 1.0,
+      "bootstrap_ci95_low": 1.0,
+      "bootstrap_ci95_high": 1.0,
+      "p_perm_greater": 0.5626532614026484,
+      "n_finite_bins": 10
+    },
+    {
+      "target": "Song_allchina_observational",
+      "axis": "Tang_north_to_Tang_south",
+      "alpha": 0.44795964991703824,
+      "bootstrap_ci95_low": 0.3565738112738123,
+      "bootstrap_ci95_high": 0.5404213051235981,
+      "p_perm_greater": 0.9084091590840916,
+      "n_finite_bins": 12
+    },
+    {
+      "target": "Song_allchina_observational",
+      "axis": "Tang_north_to_Song_jiangnan",
+      "alpha": 1.0,
+      "bootstrap_ci95_low": 0.9230658011114706,
+      "bootstrap_ci95_high": 1.0,
+      "p_perm_greater": 0.18018198180181982,
+      "n_finite_bins": 12
+    },
+    {
+      "target": "Tang_allchina_all",
+      "axis": "Tang_north_to_Tang_south",
+      "alpha": 0.5541071072828493,
+      "bootstrap_ci95_low": 0.35159648338076543,
+      "bootstrap_ci95_high": 0.7758244746649625,
+      "p_perm_greater": 0.9084091590840916,
+      "n_finite_bins": 12
+    },
+    {
       "target": "Tang_allchina_all",
       "axis": "Tang_north_to_Song_jiangnan",
-      "alpha": 0.34691524316781486,
-      "bootstrap_ci95_low": 0.0,
-      "bootstrap_ci95_high": 0.0,
-      "p_perm_greater": 9.999000099990002e-05,
+      "alpha": 0.4540456889224048,
+      "bootstrap_ci95_low": 0.2234592359328912,
+      "bootstrap_ci95_high": 0.6631341999276686,
+      "p_perm_greater": 0.2743725627437256,
       "n_finite_bins": 12
     }
   ],

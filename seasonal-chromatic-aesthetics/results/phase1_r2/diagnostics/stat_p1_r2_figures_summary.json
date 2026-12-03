@@ -2,25 +2,25 @@
   "ticket": "WB-R2-T05",
   "figures": [
     {
-      "png": "D:\\2027 色彩24节气\\papers-cursor-solar-terms-chromatic-aesthetics-32d5\\seasonal-chromatic-aesthetics\\results\\phase1_r2\\figures\\fig_p1_r2_01_static_mean_vs_derivative_surprise.png",
-      "pdf": "D:\\2027 色彩24节气\\papers-cursor-solar-terms-chromatic-aesthetics-32d5\\seasonal-chromatic-aesthetics\\results\\phase1_r2\\figures\\fig_p1_r2_01_static_mean_vs_derivative_surprise.pdf"
+      "png": "/workspace/seasonal-chromatic-aesthetics/results/phase1_r2/figures/fig_p1_r2_01_static_mean_vs_derivative_surprise.png",
+      "pdf": "/workspace/seasonal-chromatic-aesthetics/results/phase1_r2/figures/fig_p1_r2_01_static_mean_vs_derivative_surprise.pdf"
     },
     {
-      "png": "D:\\2027 色彩24节气\\papers-cursor-solar-terms-chromatic-aesthetics-32d5\\seasonal-chromatic-aesthetics\\results\\phase1_r2\\figures\\fig_p1_r2_02_competing_models_and_biogeographic_matrix.png",
-      "pdf": "D:\\2027 色彩24节气\\papers-cursor-solar-terms-chromatic-aesthetics-32d5\\seasonal-chromatic-aesthetics\\results\\phase1_r2\\figures\\fig_p1_r2_02_competing_models_and_biogeographic_matrix.pdf"
+      "png": "/workspace/seasonal-chromatic-aesthetics/results/phase1_r2/figures/fig_p1_r2_02_competing_models_and_biogeographic_matrix.png",
+      "pdf": "/workspace/seasonal-chromatic-aesthetics/results/phase1_r2/figures/fig_p1_r2_02_competing_models_and_biogeographic_matrix.pdf"
     },
     {
-      "png": "D:\\2027 色彩24节气\\papers-cursor-solar-terms-chromatic-aesthetics-32d5\\seasonal-chromatic-aesthetics\\results\\phase1_r2\\figures\\fig_p1_r2_03_winter_compensation_poetry_and_kasane.png",
-      "pdf": "D:\\2027 色彩24节气\\papers-cursor-solar-terms-chromatic-aesthetics-32d5\\seasonal-chromatic-aesthetics\\results\\phase1_r2\\figures\\fig_p1_r2_03_winter_compensation_poetry_and_kasane.pdf"
+      "png": "/workspace/seasonal-chromatic-aesthetics/results/phase1_r2/figures/fig_p1_r2_03_winter_compensation_poetry_and_kasane.png",
+      "pdf": "/workspace/seasonal-chromatic-aesthetics/results/phase1_r2/figures/fig_p1_r2_03_winter_compensation_poetry_and_kasane.pdf"
     },
     {
-      "png": "D:\\2027 色彩24节气\\papers-cursor-solar-terms-chromatic-aesthetics-32d5\\seasonal-chromatic-aesthetics\\results\\phase1_r2\\figures\\fig_p1_r2_04_tang_song_southward_shift_v2.png",
-      "pdf": "D:\\2027 色彩24节气\\papers-cursor-solar-terms-chromatic-aesthetics-32d5\\seasonal-chromatic-aesthetics\\results\\phase1_r2\\figures\\fig_p1_r2_04_tang_song_southward_shift_v2.pdf"
+      "png": "/workspace/seasonal-chromatic-aesthetics/results/phase1_r2/figures/fig_p1_r2_04_tang_song_southward_shift_v2.png",
+      "pdf": "/workspace/seasonal-chromatic-aesthetics/results/phase1_r2/figures/fig_p1_r2_04_tang_song_southward_shift_v2.pdf"
     }
   ],
-  "qa_report": "D:\\2027 色彩24节气\\papers-cursor-solar-terms-chromatic-aesthetics-32d5\\seasonal-chromatic-aesthetics\\results\\phase1_r2\\diagnostics\\qa_p1_r2_audit_report.md",
-  "n_model_rows": 48,
-  "n_perm_tests": 32,
+  "qa_report": "/workspace/seasonal-chromatic-aesthetics/results/phase1_r2/diagnostics/qa_p1_r2_audit_report.md",
+  "n_model_rows": 84,
+  "n_perm_tests": 56,
   "n_winter_tests": 20,
   "n_alpha_rows": 8,
   "self_test": "PASS"

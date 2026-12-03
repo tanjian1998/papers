@@ -72,7 +72,7 @@ STEP_B2_MASKS = [
     "踏青", "踏靑", "牡丹", "丹桂", "朱槿", "黄粱", "黃粱", "黄梁", "黃梁",
     "青蚨", "白堕", "白墮", "青冢", "青塚", "丹井", "朱陈", "朱陳",
     "青囊", "白圭", "黄庭", "黃庭", "丹丘", "青丘", "白榆", "青琐", "青瑣",
-    "竹粉",  # non-color compound (bamboo powder), found by QA-04 case 8
+    "竹粉", "殷勤", "慇懃", "翰墨", "拾青", "寸心赤", "磷緇", "磷缁", "蒼蠅", "苍蝇",
 ]
 RULE1_EXTRA_MASKS = ["青天", "黃梅", "黄梅", "青春", "白日", "白晝"]
 
@@ -80,8 +80,9 @@ MACRO_CHANNELS = ["green_foliage", "red_pink_floral", "yellow_autumn_ochre",
                   "white_snow_frost", "cyan_sky_water", "purple_violet", "black_dark_ink"]
 GREEN_CTX = set("草柳苔林叶葉麦麥稻桑芜蕪荑竹松树木木芽蕊")
 BLUE_CTX = set("天霄云雲山峰峯峦巒黛烟煙水江河湖溪潭池")
-SEASON_MONTHS = {"spring": [2, 3, 4], "summer": [5, 6, 7],
-                 "autumn": [8, 9, 10], "winter": [11, 12, 1]}
+# Traditional East Asian lunar seasons (孟仲季: 春=1..3, 夏=4..6, 秋=7..9, 冬=10..12)
+SEASON_MONTHS = {"spring": [1, 2, 3], "summer": [4, 5, 6],
+                 "autumn": [7, 8, 9], "winter": [10, 11, 12]}
 
 DYNasties = ["Tang", "Song", "All"]
 GEO_REGIONS = ["yellow_river_north", "jiangnan_south", "all_china", "unlocated"]

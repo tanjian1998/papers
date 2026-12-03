@@ -125,6 +125,7 @@ def task_c_kasane(T):
                 r = C.corr_metric(x[ok], yy[ok])
                 perm = C.rotation_perm(x[ok], yy[ok], "corr", N_PERM, SEED,
                                        alternative="two_sided")
+                exp_neg = label in ("pair_contrast_dE", "white_snow_layer_share")
                 rows.append({
                     "culture": "Kasane_kyoto", "bin_type": bin_type,
                     "cultural_metric": label, "natural_metric": key,
@@ -133,8 +134,8 @@ def task_c_kasane(T):
                     "p_perm": perm.get("p_perm"),
                     "null_mean": perm.get("null_mean"),
                     "n_perm": N_PERM,
-                    "expected_sign_per_R1_audit": "negative" if label == "pair_contrast_dE" else "positive",
-                    "sign_matches_R1_audit": bool((r < 0) if label == "pair_contrast_dE" else (r > 0)),
+                    "expected_sign_per_R1_audit": "negative" if exp_neg else "positive",
+                    "sign_matches_R1_audit": bool((r < 0) if exp_neg else (r > 0)),
                 })
     return pd.DataFrame(rows)
 
@@ -146,10 +147,10 @@ def _profile(bins, M):
     """M: (n_bins, 4) = [green, yellow, white, red] shares. NaN-safe, no fill."""
     bins = np.asarray(bins, dtype=float)
     g, y, w, r = M[:, 0], M[:, 1], M[:, 2], M[:, 3]
-    spring = np.isin(bins, [2, 3, 4])
-    summer = np.isin(bins, [5, 6, 7])
-    autumn = np.isin(bins, [8, 9, 10])
-    winter = np.isin(bins, [11, 12, 1])
+    spring = np.isin(bins, [1, 2, 3])
+    summer = np.isin(bins, [4, 5, 6])
+    autumn = np.isin(bins, [7, 8, 9])
+    winter = np.isin(bins, [10, 11, 12])
     allb = np.ones_like(bins, dtype=bool)
 
     def nm(a, mask):
@@ -192,30 +193,40 @@ def _alpha(target, A, B):
     return float(np.clip(a, 0.0, 1.0))
 
 
-def _bootstrap_alpha(M, A, B, n_boot=N_BOOT):
+def _bootstrap_alpha(M, ns, mu, sd, A, B, n_boot=N_BOOT):
+    """Within-month multinomial count resampling in consistent Z-space."""
     rng = np.random.default_rng(SEED)
     n = M.shape[0]
     vals = []
     for _ in range(n_boot):
-        # circular block bootstrap of the 12-month ring (block length 2-3)
-        L = int(rng.integers(2, 4))
-        starts = rng.integers(0, n, size=int(np.ceil(n / L)))
-        idx = np.concatenate([np.arange(s, s + L) % n for s in starts])[:n]
-        p = _profile(np.arange(1, n + 1), M[idx])
-        vals.append(_alpha(p, A, B))
+        Mb = np.full_like(M, np.nan, dtype=float)
+        for m in range(n):
+            cnt = int(round(float(ns[m]))) if np.isfinite(ns[m]) else 0
+            if cnt <= 0 or not np.all(np.isfinite(M[m])):
+                continue
+            p4 = np.clip(M[m], 0.0, 1.0)
+            rem = max(0.0, 1.0 - float(np.sum(p4)))
+            probs = np.append(p4, rem)
+            probs = probs / np.sum(probs)
+            draws = rng.multinomial(cnt, probs)
+            Mb[m] = draws[:4] / cnt
+        p = _profile(np.arange(1, n + 1), Mb)
+        z = (p - mu) / sd
+        vals.append(_alpha(z, A, B))
     v = np.array([x for x in vals if np.isfinite(x)])
     return (float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5)),
             float(np.mean(v))) if v.size else (np.nan, np.nan, np.nan)
 
 
-def _perm_alpha(M, A, B, obs):
+def _perm_alpha(M, mu, sd, A, B, obs):
     rng = np.random.default_rng(SEED + 1)
     n = M.shape[0]
     nulls = []
     for _ in range(N_PERM):
         k = int(rng.integers(1, n))
         p = _profile(np.arange(1, n + 1), np.roll(M, k, axis=0))
-        nulls.append(_alpha(p, A, B))
+        z = (p - mu) / sd
+        nulls.append(_alpha(z, A, B))
     v = np.array([x for x in nulls if np.isfinite(x)])
     if v.size == 0:
         return np.nan, np.nan
@@ -248,11 +259,13 @@ def task_d(T):
     raw = [Pn, Ps, Pss]
     labels = ["EP_Tang_yellow_river", "EP_Tang_jiangnan", "EP_Song_jiangnan_all"]
     matrices = [Mn, Ms, Mss]
+    counts_list = [nn, ns, nss]
     for name, s in targets:
         _, M, n = _matrix(T, s)
         raw.append(_profile(np.arange(1, 13), M))
         labels.append(name)
         matrices.append(M)
+        counts_list.append(n)
     P = np.vstack(raw)
     mu = np.nanmean(P, axis=0)
     sd = np.nanstd(P, axis=0)
@@ -272,11 +285,12 @@ def task_d(T):
     for i in range(3, len(labels)):
         target = Z[i]
         M = matrices[i]
+        ns_i = counts_list[i]
         for axis_name, BB in [("Tang_north_to_Tang_south", B),
                               ("Tang_north_to_Song_jiangnan", B_song)]:
             a = _alpha(target, A, BB)
-            lo, hi, bmean = _bootstrap_alpha(M, A, BB)
-            p, nullmean = _perm_alpha(M, A, BB, a)
+            lo, hi, bmean = _bootstrap_alpha(M, ns_i, mu, sd, A, BB)
+            p, nullmean = _perm_alpha(M, mu, sd, A, BB, a)
             alpha_rows.append({
                 "target": labels[i], "axis": axis_name,
                 "alpha": a, "bootstrap_ci95_low": lo, "bootstrap_ci95_high": hi,

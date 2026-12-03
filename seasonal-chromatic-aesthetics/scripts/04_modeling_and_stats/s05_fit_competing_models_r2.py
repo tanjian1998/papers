@@ -25,10 +25,16 @@ import s04_r2_common as C  # noqa: E402
 
 CULTURE_SETTINGS = [
     {"name": "Tang_yellow_river", "dynasty": "Tang", "geo": "yellow_river_north",
-     "filter_mode": "metaphor_removed_all", "anchor_mode": "all_anchored",
+     "filter_mode": "strict_phenological", "anchor_mode": "all_anchored",
      "natural_region": "cn_yellow_river_core"},
     {"name": "Song_jiangnan", "dynasty": "Song", "geo": "jiangnan_south",
-     "filter_mode": "metaphor_removed_all", "anchor_mode": "all_anchored",
+     "filter_mode": "strict_phenological", "anchor_mode": "all_anchored",
+     "natural_region": "cn_jiangnan_core"},
+    {"name": "Tang_all_china", "dynasty": "Tang", "geo": "all_china",
+     "filter_mode": "strict_phenological", "anchor_mode": "all_anchored",
+     "natural_region": "cn_yellow_river_core"},
+    {"name": "Song_all_china", "dynasty": "Song", "geo": "all_china",
+     "filter_mode": "strict_phenological", "anchor_mode": "all_anchored",
      "natural_region": "cn_jiangnan_core"},
 ]
 BIN_TYPES = ["lunar_month_12", "solar_term_24"]
@@ -246,19 +252,33 @@ def task_a_multivariate(T):
 
 def task_b(T, bin_type="lunar_month_12"):
     cultures = [
-        ("Tang_yellow_river", "poetry",
+        ("Tang_YR_autumn_yellow", "poetry",
          dict(dynasty="Tang", geo="yellow_river_north",
-              filter_mode="metaphor_removed_all", anchor_mode="all_anchored"),
-         "share_green_foliage"),
-        ("Song_jiangnan", "poetry",
+              filter_mode="strict_phenological", anchor_mode="all_anchored"),
+         "share_yellow_autumn", "M2_senescence_velocity"),
+        ("Tang_All_autumn_yellow", "poetry",
+         dict(dynasty="Tang", geo="all_china",
+              filter_mode="strict_phenological", anchor_mode="all_anchored"),
+         "share_yellow_autumn", "M2_senescence_velocity"),
+        ("Song_JN_autumn_yellow", "poetry",
          dict(dynasty="Song", geo="jiangnan_south",
-              filter_mode="metaphor_removed_all", anchor_mode="all_anchored"),
-         "share_green_foliage"),
-        ("Kasane_kyoto", "kasane", {}, "share_green_layer"),
+              filter_mode="strict_phenological", anchor_mode="all_anchored"),
+         "share_yellow_autumn", "M2_senescence_velocity"),
+        ("Song_JN_spring_green", "poetry",
+         dict(dynasty="Song", geo="jiangnan_south",
+              filter_mode="strict_phenological", anchor_mode="all_anchored"),
+         "share_green_foliage", "M2c_pos_surprise"),
+        ("Kasane_kyoto_green", "kasane", {}, "share_green_layer", "M1_static_G"),
     ]
     naturals = [(r, "modis") for r in C.REGIONS] + [("north_america_lat_matched", "pheno")]
+    pred_specs = [
+        ("M1_static_G", "greenness_index", 1.0),
+        ("M2_greenup_velocity", "greenup_velocity", 1.0),
+        ("M2_senescence_velocity", "senescence_velocity", 1.0),
+        ("M2c_pos_surprise", "pos_surprise_chroma_C", 1.0),
+    ]
     rows = []
-    for cname, ckind, cargs, ycol in cultures:
+    for cname, ckind, cargs, ycol, primary_model in cultures:
         if ckind == "poetry":
             b, y, n = C.poetry_bins(T["poetry"], cargs["dynasty"], cargs["geo"],
                                     cargs["filter_mode"], cargs["anchor_mode"],
@@ -272,10 +292,9 @@ def task_b(T, bin_type="lunar_month_12"):
             if len(A["bin"]) < 6:
                 continue
             yz, w = _yw(A)
-            for mname, key in [("M1_static_G", "greenness_index"),
-                               ("M2_greenup_velocity", "greenup_velocity")]:
-                x = _zw(A, key, "n_nat")
-                if x is None:
+            for mname, key, sgn in pred_specs:
+                x = _zw(A, key, "n_nat", sgn)
+                if x is None or not np.isfinite(x).any():
                     continue
                 X = np.column_stack([np.ones(len(yz)), x])
                 f = C.fit_wls(X, yz, w)
@@ -283,11 +302,13 @@ def task_b(T, bin_type="lunar_month_12"):
                     continue
                 rows.append({"culture": cname, "natural_region": nname,
                              "bin_type": bin_type, "model": mname,
+                             "is_matched_mechanism": bool(mname == primary_model),
                              "r2": f["r2"], "loo_r2": f["loo_r2"],
                              "aic": f["aic"], "n": f["n"], "k": f["k"]})
     df = pd.DataFrame(rows)
-    wide = (df.pivot_table(index="culture", columns=["model", "natural_region"],
-                           values="r2") if len(df) else pd.DataFrame())
+    wide = (df[df["is_matched_mechanism"]].pivot_table(
+                index="culture", columns="natural_region", values="r2")
+            if len(df) else pd.DataFrame())
     return df, wide
 
 
@@ -306,12 +327,12 @@ def run(verbose=True):
     if len(diag_df):
         C.save_table(diag_df, "r2_alignment_diagnostics.csv")
 
-    # headline: strictly fair k=2 M1 vs M2 on the 12-month axis
+    # headline: strictly fair k=2 M1 vs best M2 on the 12-month axis
     fair = model_df[(model_df["k"] == 2) & (model_df["bin_type"] == "lunar_month_12")]
     headline = []
     for (cul, ch), g in fair.groupby(["culture", "channel"]):
         m1 = g[g["model"].str.startswith("M1")]
-        m2 = g[g["model"].str.startswith("M2")]
+        m2 = g[g["model"].str.startswith("M2")].sort_values("aic")
         if len(m1) and len(m2):
             a, b = m1.iloc[0], m2.iloc[0]
             headline.append({

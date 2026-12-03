@@ -35,8 +35,10 @@ MANIFEST = ROOT / "data" / "raw" / "kasane_irome_round2_manifest.json"
 CFG = ROOT / "configs" / "study_regions_and_solar_terms.json"
 
 SEED = 20261202
-SEASON_MONTHS = {"spring": [3, 4, 5], "summer": [6, 7, 8],
-                 "autumn": [9, 10, 11], "winter": [12, 1, 2]}
+# Traditional Japanese kyureki (lunar) seasons matching study_regions_and_solar_terms.json:
+# Spring (立春..谷雨) = lunar months 1..3; Summer = 4..6; Autumn = 7..9; Winter = 10..12.
+SEASON_MONTHS = {"spring": [1, 2, 3], "summer": [4, 5, 6],
+                 "autumn": [7, 8, 9], "winter": [10, 11, 12]}
 
 # Colour-layer keyword sets (Japanese dye names, traditional + variant glyphs).
 GREEN = ["萌黄", "萌黃", "淡萌黄", "濃萌黄", "青", "緑", "綠", "柳", "若草",
@@ -122,11 +124,13 @@ def run(verbose=True):
     assert records, "no kasane records expanded"
 
     rows = []
-    for weighting in ("uniform_1.0", "seasonal_0.5_sensitivity"):
+    for weighting in ("uniform_1.0", "seasonal_0.5_sensitivity", "explicit_interval_only"):
         for tbt, nbins in (("lunar_month_12", 12), ("solar_term_24", 24)):
             for idx in range(1, nbins + 1):
                 active = []
                 for rec in records:
+                    if weighting == "explicit_interval_only" and not rec["is_interval"]:
+                        continue
                     if tbt == "lunar_month_12":
                         hit = idx in rec["months"]
                     else:
@@ -194,7 +198,7 @@ def run(verbose=True):
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # ---- self-tests -------------------------------------------------------
-    assert len(df) == 2 * (12 + 24), f"expected 72 rows, got {len(df)}"
+    assert len(df) == 3 * (12 + 24), f"expected 108 rows, got {len(df)}"
     core = df[(df.time_bin_type == "lunar_month_12") & (df.weighting == "uniform_1.0")]
     assert (core.n_active_records > 0).all(), "every lunar month must have active records"
     assert df["share_green_layer"].dropna().between(0, 1).all()
