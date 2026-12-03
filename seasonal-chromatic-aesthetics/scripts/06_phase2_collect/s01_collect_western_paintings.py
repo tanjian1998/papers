@@ -94,6 +94,8 @@ SEASON_EXTRA = {           # unambiguous season nouns / snow-frost proxies
 # False-positive guards explicitly named in the task book.
 BAD_PATTERNS = [
     r"\boffspring\b", r"\bspring\s*street\b", r"\bmarch\s+of\b", r"\bmarching\b",
+    r"\bon\s+the\s+march\b", r"\bmarch\s+across\b", r"\bmarch\s+to\b", r"\bmarch\s+from\b",
+    r"\bfall\s+of\b",
     r"\bmay\s+be\b", r"\bmay\s+have\b", r"\bmay\s+not\b", r"\bthe\s+may\b",
     r"\bsummer\s+street\b", r"\bwinter\s+palace\b",
 ]
@@ -202,7 +204,14 @@ def parse_anchor(title: str, tags: list[str]) -> tuple[list[int], str, str]:
             if w == "may" and not re.search(r"\bmay\b", t):
                 continue
             return [m], "explicit_month", w
-    # 2) season-level
+    # 2) season-level: check explicit four-season nouns FIRST so titles like
+    #    "Spring Evening During the Break-Up of the Ice" anchor to spring, not ice->winter.
+    for w in ("spring", "printemps", "springtime", "springlike",
+              "summer", "ete", "été", "summertime", "summery",
+              "autumn", "fall", "automne", "autumnal", "harvest",
+              "winter", "hiver", "wintery", "wintry", "wintertime"):
+        if w in btokens:
+            return list(SEASON_MONTHS[SEASON_EXTRA[w]]), "season_level", w
     for w, s in SEASON_EXTRA.items():
         if w in btokens:
             return list(SEASON_MONTHS[s]), "season_level", w
@@ -532,8 +541,9 @@ def solar_term_bins(month: int) -> list[int]:
     term index follows the project convention 1=立春(Feb), 2=雨水 ... 24=大寒.
     """
     # (month -> [first_term, second_term]) in the 1..24 solar_term_index space
+    # Jan: 小寒(23, ~Jan 5), 大寒(24, ~Jan 20); Feb: 立春(1, ~Feb 4), 雨水(2, ~Feb 19); ...
     table = {
-        1: [24, 1], 2: [1, 2], 3: [3, 4], 4: [5, 6], 5: [7, 8], 6: [9, 10],
+        1: [23, 24], 2: [1, 2], 3: [3, 4], 4: [5, 6], 5: [7, 8], 6: [9, 10],
         7: [11, 12], 8: [13, 14], 9: [15, 16], 10: [17, 18], 11: [19, 20],
         12: [21, 22],
     }

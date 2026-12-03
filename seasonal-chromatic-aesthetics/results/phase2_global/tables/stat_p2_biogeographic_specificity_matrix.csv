@@ -1,51 +1,71 @@
-culture,channel,baseline,baseline_label,is_home,r2_M2,n_bins
-Tang_YR,share_green_foliage,cn_yellow_river_core,Yellow River (YR),True,0.02055899,12
-Tang_YR,share_green_foliage,cn_jiangnan_core,Jiangnan (JN),False,0.02653142,12
-Tang_YR,share_green_foliage,jp_kyoto_kansai,Kyoto (JP),False,0.00197051,12
-Tang_YR,share_green_foliage,eu_western_temperate,W. Europe (EU),False,0.09018593,12
-Tang_YR,share_green_foliage,phenocam_na,N. America PhenoCam,False,0.06489667,12
-Tang_YR,share_yellow_autumn,cn_yellow_river_core,Yellow River (YR),True,0.33084043,12
-Tang_YR,share_yellow_autumn,cn_jiangnan_core,Jiangnan (JN),False,0.42902549,12
-Tang_YR,share_yellow_autumn,jp_kyoto_kansai,Kyoto (JP),False,0.45338456,12
-Tang_YR,share_yellow_autumn,eu_western_temperate,W. Europe (EU),False,0.04355050,12
-Tang_YR,share_yellow_autumn,phenocam_na,N. America PhenoCam,False,0.13693910,12
-Song_JN,share_green_foliage,cn_yellow_river_core,Yellow River (YR),False,0.14361984,12
-Song_JN,share_green_foliage,cn_jiangnan_core,Jiangnan (JN),True,0.32895283,12
-Song_JN,share_green_foliage,jp_kyoto_kansai,Kyoto (JP),False,0.23883716,12
-Song_JN,share_green_foliage,eu_western_temperate,W. Europe (EU),False,0.00023681,12
-Song_JN,share_green_foliage,phenocam_na,N. America PhenoCam,False,0.03565786,12
-Song_JN,share_yellow_autumn,cn_yellow_river_core,Yellow River (YR),False,0.36262130,12
-Song_JN,share_yellow_autumn,cn_jiangnan_core,Jiangnan (JN),True,0.36804711,12
-Song_JN,share_yellow_autumn,jp_kyoto_kansai,Kyoto (JP),False,0.48343064,12
-Song_JN,share_yellow_autumn,eu_western_temperate,W. Europe (EU),False,0.04222722,12
-Song_JN,share_yellow_autumn,phenocam_na,N. America PhenoCam,False,0.33481152,12
-Tang_All,share_green_foliage,cn_yellow_river_core,Yellow River (YR),True,0.25154064,12
-Tang_All,share_green_foliage,cn_jiangnan_core,Jiangnan (JN),False,0.39452290,12
-Tang_All,share_green_foliage,jp_kyoto_kansai,Kyoto (JP),False,0.45830583,12
-Tang_All,share_green_foliage,eu_western_temperate,W. Europe (EU),False,0.00087037,12
-Tang_All,share_green_foliage,phenocam_na,N. America PhenoCam,False,0.08299155,12
-Song_All,share_yellow_autumn,cn_yellow_river_core,Yellow River (YR),False,0.81324369,12
-Song_All,share_yellow_autumn,cn_jiangnan_core,Jiangnan (JN),True,0.74450601,12
-Song_All,share_yellow_autumn,jp_kyoto_kansai,Kyoto (JP),False,0.70597179,12
-Song_All,share_yellow_autumn,eu_western_temperate,W. Europe (EU),False,0.02337208,12
-Song_All,share_yellow_autumn,phenocam_na,N. America PhenoCam,False,0.58501278,12
-Heian_Kasane,share_green_layer,cn_yellow_river_core,Yellow River (YR),False,0.01911155,12
-Heian_Kasane,share_green_layer,cn_jiangnan_core,Jiangnan (JN),False,0.04010263,12
-Heian_Kasane,share_green_layer,jp_kyoto_kansai,Kyoto (JP),True,0.00426536,12
-Heian_Kasane,share_green_layer,eu_western_temperate,W. Europe (EU),False,0.00608610,12
-Heian_Kasane,share_green_layer,phenocam_na,N. America PhenoCam,False,0.05392024,12
-Western_Painting,lower_mean_chroma_C,cn_yellow_river_core,Yellow River (YR),False,0.26814311,12
-Western_Painting,lower_mean_chroma_C,cn_jiangnan_core,Jiangnan (JN),False,0.41003701,12
-Western_Painting,lower_mean_chroma_C,jp_kyoto_kansai,Kyoto (JP),False,0.30022895,12
-Western_Painting,lower_mean_chroma_C,eu_western_temperate,W. Europe (EU),True,0.00012952,12
-Western_Painting,lower_mean_chroma_C,phenocam_na,N. America PhenoCam,False,0.17978703,12
-Western_Painting,lower_q90_chroma_C,cn_yellow_river_core,Yellow River (YR),False,0.21929593,12
-Western_Painting,lower_q90_chroma_C,cn_jiangnan_core,Jiangnan (JN),False,0.32597927,12
-Western_Painting,lower_q90_chroma_C,jp_kyoto_kansai,Kyoto (JP),False,0.23184972,12
-Western_Painting,lower_q90_chroma_C,eu_western_temperate,W. Europe (EU),True,0.00007782,12
-Western_Painting,lower_q90_chroma_C,phenocam_na,N. America PhenoCam,False,0.16452458,12
-Western_Painting,lower_share_green_foliage,cn_yellow_river_core,Yellow River (YR),False,0.09410786,12
-Western_Painting,lower_share_green_foliage,cn_jiangnan_core,Jiangnan (JN),False,0.14354046,12
-Western_Painting,lower_share_green_foliage,jp_kyoto_kansai,Kyoto (JP),False,0.06665642,12
-Western_Painting,lower_share_green_foliage,eu_western_temperate,W. Europe (EU),True,0.00140684,12
-Western_Painting,lower_share_green_foliage,phenocam_na,N. America PhenoCam,False,0.11019914,12
+culture,channel,role,baseline,baseline_label,is_home,r2_M1,r2_M2,dominant_regime,r2_native_regime,n_bins
+Tang_YR,share_green_foliage,spring_green,cn_yellow_river_core,Yellow River (YR),True,0.02101242,0.31523746,M2_derivative,0.31523746,12
+Tang_YR,share_green_foliage,spring_green,cn_jiangnan_core,Jiangnan (JN),False,0.04020282,0.41204771,M2_derivative,0.41204771,12
+Tang_YR,share_green_foliage,spring_green,jp_kyoto_kansai,Kyoto (JP),False,0.00550509,0.37677765,M2_derivative,0.37677765,12
+Tang_YR,share_green_foliage,spring_green,eu_western_temperate,W. Europe (EU),False,0.02327685,0.40703698,M2_derivative,0.40703698,12
+Tang_YR,share_green_foliage,spring_green,phenocam_na,N. America PhenoCam,False,0.12909380,0.23777050,M2_derivative,0.23777050,12
+Tang_YR,share_yellow_autumn,autumn_yellow,cn_yellow_river_core,Yellow River (YR),True,0.01310463,0.58404764,M2_derivative,0.58404764,12
+Tang_YR,share_yellow_autumn,autumn_yellow,cn_jiangnan_core,Jiangnan (JN),False,0.00322368,0.64716663,M2_derivative,0.64716663,12
+Tang_YR,share_yellow_autumn,autumn_yellow,jp_kyoto_kansai,Kyoto (JP),False,0.03611705,0.76640613,M2_derivative,0.76640613,12
+Tang_YR,share_yellow_autumn,autumn_yellow,eu_western_temperate,W. Europe (EU),False,0.08833051,0.04571133,M2_derivative,0.04571133,12
+Tang_YR,share_yellow_autumn,autumn_yellow,phenocam_na,N. America PhenoCam,False,0.01729710,0.32474102,M2_derivative,0.32474102,12
+Song_JN,share_green_foliage,spring_green,cn_yellow_river_core,Yellow River (YR),False,0.00820245,0.21374689,M2_derivative,0.21374689,12
+Song_JN,share_green_foliage,spring_green,cn_jiangnan_core,Jiangnan (JN),True,0.02036937,0.40186655,M2_derivative,0.40186655,12
+Song_JN,share_green_foliage,spring_green,jp_kyoto_kansai,Kyoto (JP),False,0.00083100,0.33095873,M2_derivative,0.33095873,12
+Song_JN,share_green_foliage,spring_green,eu_western_temperate,W. Europe (EU),False,0.00614142,0.21906470,M2_derivative,0.21906470,12
+Song_JN,share_green_foliage,spring_green,phenocam_na,N. America PhenoCam,False,0.09644176,0.16502869,M2_derivative,0.16502869,12
+Song_JN,share_yellow_autumn,autumn_yellow,cn_yellow_river_core,Yellow River (YR),False,0.08988251,0.74085690,M2_derivative,0.74085690,12
+Song_JN,share_yellow_autumn,autumn_yellow,cn_jiangnan_core,Jiangnan (JN),True,0.07255257,0.66906995,M2_derivative,0.66906995,12
+Song_JN,share_yellow_autumn,autumn_yellow,jp_kyoto_kansai,Kyoto (JP),False,0.14467995,0.66393288,M2_derivative,0.66393288,12
+Song_JN,share_yellow_autumn,autumn_yellow,eu_western_temperate,W. Europe (EU),False,0.10724764,0.06079016,M2_derivative,0.06079016,12
+Song_JN,share_yellow_autumn,autumn_yellow,phenocam_na,N. America PhenoCam,False,0.00013489,0.55382050,M2_derivative,0.55382050,12
+Tang_All,share_green_foliage,spring_green,cn_yellow_river_core,Yellow River (YR),True,0.10767351,0.47033337,M2_derivative,0.47033337,12
+Tang_All,share_green_foliage,spring_green,cn_jiangnan_core,Jiangnan (JN),False,0.13905057,0.63223461,M2_derivative,0.63223461,12
+Tang_All,share_green_foliage,spring_green,jp_kyoto_kansai,Kyoto (JP),False,0.06497833,0.52797803,M2_derivative,0.52797803,12
+Tang_All,share_green_foliage,spring_green,eu_western_temperate,W. Europe (EU),False,0.08692925,0.43450554,M2_derivative,0.43450554,12
+Tang_All,share_green_foliage,spring_green,phenocam_na,N. America PhenoCam,False,0.30035202,0.21379559,M2_derivative,0.21379559,12
+Tang_All,share_yellow_autumn,autumn_yellow,cn_yellow_river_core,Yellow River (YR),True,0.01174533,0.41252527,M2_derivative,0.41252527,12
+Tang_All,share_yellow_autumn,autumn_yellow,cn_jiangnan_core,Jiangnan (JN),False,0.00476856,0.23304926,M2_derivative,0.23304926,12
+Tang_All,share_yellow_autumn,autumn_yellow,jp_kyoto_kansai,Kyoto (JP),False,0.01178973,0.15706235,M2_derivative,0.15706235,12
+Tang_All,share_yellow_autumn,autumn_yellow,eu_western_temperate,W. Europe (EU),False,0.04032141,0.20431741,M2_derivative,0.20431741,12
+Tang_All,share_yellow_autumn,autumn_yellow,phenocam_na,N. America PhenoCam,False,0.05952495,0.26982139,M2_derivative,0.26982139,12
+Song_All,share_green_foliage,spring_green,cn_yellow_river_core,Yellow River (YR),False,0.08365373,0.38820377,M2_derivative,0.38820377,12
+Song_All,share_green_foliage,spring_green,cn_jiangnan_core,Jiangnan (JN),True,0.12243147,0.58288745,M2_derivative,0.58288745,12
+Song_All,share_green_foliage,spring_green,jp_kyoto_kansai,Kyoto (JP),False,0.04825805,0.48548129,M2_derivative,0.48548129,12
+Song_All,share_green_foliage,spring_green,eu_western_temperate,W. Europe (EU),False,0.06342321,0.34479438,M2_derivative,0.34479438,12
+Song_All,share_green_foliage,spring_green,phenocam_na,N. America PhenoCam,False,0.25798499,0.27368983,M2_derivative,0.27368983,12
+Song_All,share_yellow_autumn,autumn_yellow,cn_yellow_river_core,Yellow River (YR),False,0.01442072,0.81598502,M2_derivative,0.81598502,12
+Song_All,share_yellow_autumn,autumn_yellow,cn_jiangnan_core,Jiangnan (JN),True,0.00650026,0.74948849,M2_derivative,0.74948849,12
+Song_All,share_yellow_autumn,autumn_yellow,jp_kyoto_kansai,Kyoto (JP),False,0.04703231,0.71570948,M2_derivative,0.71570948,12
+Song_All,share_yellow_autumn,autumn_yellow,eu_western_temperate,W. Europe (EU),False,0.04583116,0.02422612,M2_derivative,0.02422612,12
+Song_All,share_yellow_autumn,autumn_yellow,phenocam_na,N. America PhenoCam,False,0.03632049,0.60122600,M2_derivative,0.60122600,12
+Song_Exact,share_green_foliage,spring_green,cn_yellow_river_core,Yellow River (YR),False,0.09387176,0.46363832,M2_derivative,0.46363832,12
+Song_Exact,share_green_foliage,spring_green,cn_jiangnan_core,Jiangnan (JN),True,0.12769245,0.63499091,M2_derivative,0.63499091,12
+Song_Exact,share_green_foliage,spring_green,jp_kyoto_kansai,Kyoto (JP),False,0.04542186,0.45808622,M2_derivative,0.45808622,12
+Song_Exact,share_green_foliage,spring_green,eu_western_temperate,W. Europe (EU),False,0.15319472,0.55139191,M2_derivative,0.55139191,12
+Song_Exact,share_green_foliage,spring_green,phenocam_na,N. America PhenoCam,False,0.32598390,0.53887025,M2_derivative,0.53887025,12
+Song_Exact,share_yellow_autumn,autumn_yellow,cn_yellow_river_core,Yellow River (YR),False,0.02773121,0.75517801,M2_derivative,0.75517801,12
+Song_Exact,share_yellow_autumn,autumn_yellow,cn_jiangnan_core,Jiangnan (JN),True,0.03380342,0.61406181,M2_derivative,0.61406181,12
+Song_Exact,share_yellow_autumn,autumn_yellow,jp_kyoto_kansai,Kyoto (JP),False,0.00084430,0.51901794,M2_derivative,0.51901794,12
+Song_Exact,share_yellow_autumn,autumn_yellow,eu_western_temperate,W. Europe (EU),False,0.01324329,0.00381886,M2_derivative,0.00381886,12
+Song_Exact,share_yellow_autumn,autumn_yellow,phenocam_na,N. America PhenoCam,False,0.18058002,0.68665458,M2_derivative,0.68665458,12
+Heian_Kasane,share_green_layer,spring_green,cn_yellow_river_core,Yellow River (YR),False,0.63171025,0.17326441,M1_envelope,0.63171025,12
+Heian_Kasane,share_green_layer,spring_green,cn_jiangnan_core,Jiangnan (JN),False,0.66816954,0.15245312,M1_envelope,0.66816954,12
+Heian_Kasane,share_green_layer,spring_green,jp_kyoto_kansai,Kyoto (JP),True,0.60638842,0.23823272,M1_envelope,0.60638842,12
+Heian_Kasane,share_green_layer,spring_green,eu_western_temperate,W. Europe (EU),False,0.54842201,0.12830562,M1_envelope,0.54842201,12
+Heian_Kasane,share_green_layer,spring_green,phenocam_na,N. America PhenoCam,False,0.69925573,0.05059187,M1_envelope,0.69925573,12
+Western_Painting,lower_share_green_foliage,spring_green,cn_yellow_river_core,Yellow River (YR),False,0.47212357,0.08763165,M1_state,0.47212357,12
+Western_Painting,lower_share_green_foliage,spring_green,cn_jiangnan_core,Jiangnan (JN),False,0.56526912,0.08900867,M1_state,0.56526912,12
+Western_Painting,lower_share_green_foliage,spring_green,jp_kyoto_kansai,Kyoto (JP),False,0.49755233,0.09227892,M1_state,0.49755233,12
+Western_Painting,lower_share_green_foliage,spring_green,eu_western_temperate,W. Europe (EU),True,0.36931889,0.08498444,M1_state,0.36931889,12
+Western_Painting,lower_share_green_foliage,spring_green,phenocam_na,N. America PhenoCam,False,0.35677731,0.05731283,M1_state,0.35677731,12
+Western_Painting,lower_share_white_snow,winter_snow,cn_yellow_river_core,Yellow River (YR),False,0.20128453,0.02225253,M1_state,0.20128453,12
+Western_Painting,lower_share_white_snow,winter_snow,cn_jiangnan_core,Jiangnan (JN),False,0.27824534,0.08805361,M1_state,0.27824534,12
+Western_Painting,lower_share_white_snow,winter_snow,jp_kyoto_kansai,Kyoto (JP),False,0.29972080,0.00021633,M1_state,0.29972080,12
+Western_Painting,lower_share_white_snow,winter_snow,eu_western_temperate,W. Europe (EU),True,0.55454577,0.00914205,M1_state,0.55454577,12
+Western_Painting,lower_share_white_snow,winter_snow,phenocam_na,N. America PhenoCam,False,0.16836035,0.06408280,M1_state,0.16836035,12
+Western_Painting,lower_share_yellow_autumn,autumn_yellow,cn_yellow_river_core,Yellow River (YR),False,0.28712358,0.43037900,M1_state,0.28712358,12
+Western_Painting,lower_share_yellow_autumn,autumn_yellow,cn_jiangnan_core,Jiangnan (JN),False,0.31311371,0.49090014,M1_state,0.31311371,12
+Western_Painting,lower_share_yellow_autumn,autumn_yellow,jp_kyoto_kansai,Kyoto (JP),False,0.37752096,0.44915235,M1_state,0.37752096,12
+Western_Painting,lower_share_yellow_autumn,autumn_yellow,eu_western_temperate,W. Europe (EU),True,0.14221426,0.07504930,M1_state,0.14221426,12
+Western_Painting,lower_share_yellow_autumn,autumn_yellow,phenocam_na,N. America PhenoCam,False,0.05770770,0.42520483,M1_state,0.05770770,12

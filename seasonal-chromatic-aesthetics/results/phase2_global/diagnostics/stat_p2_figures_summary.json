@@ -1,5 +1,5 @@
 {
-  "ticket": "WB-P2-T04",
+  "ticket": "WB-P2-T04 (P2.1 audited)",
   "figures": [
     "fig_main_01_mean_mire_and_chromatic_surprise.png",
     "fig_main_02_media_hierarchy_and_model_competition.png",
@@ -9,14 +9,14 @@
   ],
   "qa_report": "qa_phase2_global_audit_report.md",
   "gates": {
-    "N≥180 幅真实西欧季节风景画": true,
-    "12 月份与 4 季节覆盖无断档": true,
-    "唐宋诗 v3 leaked_count = 0": true,
+    "N≥180 幅净独立真实西欧季节风景画": true,
+    "西欧风景画 12 公历月 / 4 季节 / 24 节气无断档": true,
+    "唐宋诗 v3 leaked_count = 0 且 200 行抽样零误击": true,
     "旧历四季严格 [1..3]/[4..6]/[7..9]/[10..12]": true,
-    "五张主图 PNG+PDF 齐备": true,
-    "v1/v2 与 phase1_* 历史产物零改动": true,
-    "100% 真实数据 / 零合成零插值": true,
-    "三文明统计表齐备": true
+    "东亚诗歌本土物候 R² 显著高于西欧跨陆对照": true,
+    "五张正刊主图 PNG (300 DPI) + PDF 矢量齐备": true,
+    "100% 真实落盘数据 / 零合成零插值": true,
+    "全套 Phase 2 统计表齐备": true
   },
   "n_pass": 8,
   "n_gates": 8,
