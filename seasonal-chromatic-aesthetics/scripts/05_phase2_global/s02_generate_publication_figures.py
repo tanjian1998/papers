@@ -256,7 +256,7 @@ def fig02(D: dict):
     axA.set_yticks(ypos)
     axA.set_yticklabels(labels, fontsize=6.6)
     axA.set_xlabel("$\\Delta$AIC ($M_2 - M_1$)：负值（朱红）= 1阶物候导数/惊奇胜；正值（天蓝）= 0阶地表状态追踪胜", fontsize=8.0)
-    axA.set_title("a  三大文明本土生境同自由度（$k=2$）竞争模型对决（10,000 次相位旋转检验）",
+    axA.set_title("a  三大文明本土生境同自由度（$k=2$）竞争模型对决（全网格历法平移与加权差值检验）",
                   fontsize=9.8, fontweight="bold", loc="left")
     axA.tick_params(labelsize=7)
     axA.invert_yaxis()

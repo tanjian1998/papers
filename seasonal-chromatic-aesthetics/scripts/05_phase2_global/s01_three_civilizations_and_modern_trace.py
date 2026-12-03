@@ -27,6 +27,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "00_utils"))
@@ -188,35 +189,111 @@ def painting_curve(pa: pd.DataFrame, bin_type: str, col: str) -> pd.DataFrame:
 
 def duel(nat: pd.DataFrame, cul: pd.DataFrame, xcol_m1: str, xcol_m2: str,
          label: str, culture: str, region: str, bin_type: str, n_perm: int = N_PERM):
-    """Fair k=2 WLS duel (intercept + ONE predictor) with 10,000 phase rotations."""
-    j = nat[["bin", xcol_m1, xcol_m2]].merge(cul[["bin", "y", "n"]], on="bin", how="inner")
-    j = j.replace([np.inf, -np.inf], np.nan)
-    w = np.log1p(pd.to_numeric(j["n"], errors="coerce").fillna(0.0).to_numpy(dtype=float))
-    out = []
-    for model, xc in (("M1_static", xcol_m1), ("M2_derivative", xcol_m2)):
-        zx, _, _ = C.weighted_z(pd.to_numeric(j[xc], errors="coerce").to_numpy(float), w)
-        zy, _, _ = C.weighted_z(pd.to_numeric(j["y"], errors="coerce").to_numpy(float), w)
-        ok = np.isfinite(zx) & np.isfinite(zy) & np.isfinite(w) & (w > 0)
-        if ok.sum() < 5:
-            out.append({
+    """Equal-df (k=2) WLS duel with exact full-grid calendar-shift ranks & paired weighted loss tests.
+
+    Per Codex statistical audit:
+      1. Shifts physical predictors on the COMPLETE regular calendar ring (T=12 or T=24)
+         BEFORE applying the fixed cultural missingness mask & log(1+n) weights.
+      2. Reports exact uninflated cyclic-shift ranks (1..T, floor p = 1/T) for BOTH
+         weighted single-model R^2_w AND pre-specified weighted model difference
+         Delta R^2_w = R^2_w(M2) - R^2_w(M1) (no reflections, no block bootstrap).
+      3. Directly tests the weighted model difference M2 vs M1 via pointwise weighted
+         squared-error differences d_t = w_t[(z_y - yhat_1)^2 - (z_y - yhat_2)^2]
+         using Newey-West lag-1 HAC (Diebold-Mariano / Vuong) and paired Wilcoxon tests.
+    """
+    T = 24 if bin_type == "solar_term_24" else 12
+    min_n = 5.0 if (bin_type == "solar_term_24" and culture not in ("Heian_Kasane", "Western_Painting")) else 1e-9
+    grid = pd.DataFrame({"bin": np.arange(1, T + 1)})
+    ng = grid.merge(nat[["bin", xcol_m1, xcol_m2]], on="bin", how="left").sort_values("bin")
+    cg = grid.merge(cul[["bin", "y", "n"]], on="bin", how="left").sort_values("bin")
+
+    x1_full = pd.to_numeric(ng[xcol_m1], errors="coerce").to_numpy(float)
+    x2_full = pd.to_numeric(ng[xcol_m2], errors="coerce").to_numpy(float)
+    y_full = pd.to_numeric(cg["y"], errors="coerce").to_numpy(float)
+    n_full = pd.to_numeric(cg["n"], errors="coerce").fillna(0.0).to_numpy(float)
+
+    mask = np.isfinite(y_full) & (n_full >= min_n) & np.isfinite(x1_full) & np.isfinite(x2_full)
+    w_full = np.where(mask, np.log1p(n_full), 0.0)
+    zy_full, _, _ = C.weighted_z(y_full, w_full)
+
+    def _fit_shifted(x_vec: np.ndarray, shift: int):
+        xs = np.roll(x_vec, shift)
+        zx, _, _ = C.weighted_z(xs, w_full)
+        ok = mask & np.isfinite(zx) & np.isfinite(zy_full) & (w_full > 0)
+        if int(ok.sum()) < 5:
+            return None
+        X = np.column_stack([np.ones(int(ok.sum())), zx[ok]])
+        f = C.fit_wls(X, zy_full[ok], w_full[ok])
+        if not f:
+            return None
+        yhat = X @ np.asarray(f["beta"], dtype=float)
+        f["err2"] = w_full[ok] * (zy_full[ok] - yhat) ** 2
+        return f
+
+    f1_0 = _fit_shifted(x1_full, 0)
+    f2_0 = _fit_shifted(x2_full, 0)
+    if f1_0 is None or f2_0 is None:
+        return [
+            {
                 "culture": culture, "region": region, "bin_type": bin_type,
-                "channel": label, "model": model, "n": int(ok.sum()),
+                "channel": label, "model": mname, "n": int(mask.sum()),
                 "r2": np.nan, "loo_r2": np.nan, "aic": np.nan, "bic": np.nan,
-                "beta1": np.nan, "p_perm": np.nan, "p_two_sided": np.nan,
-                "perm_true_effect": np.nan, "note": "insufficient_aligned_bins",
-            })
-            continue
-        X = np.column_stack([np.ones(ok.sum()), zx[ok]])
-        fit = C.fit_wls(X, zy[ok], w[ok])
-        pr = C.rotation_perm(zx[ok], zy[ok], metric="r2", n_perm=n_perm, seed=SEED)
+                "beta1": np.nan, "shift_rank_wR2": np.nan, "n_shifts": T,
+                "p_shift_exact": np.nan, "delta_wR2_M2_minus_M1": np.nan,
+                "shift_rank_diff_wR2": np.nan, "p_shift_diff_exact": np.nan,
+                "p_diff_hac": np.nan, "p_diff_wilcoxon": np.nan,
+                "note": "insufficient_aligned_bins",
+            }
+            for mname in ("M1_static", "M2_derivative")
+        ]
+
+    r1_shifts, r2_shifts = [], []
+    for s in range(T):
+        fs1 = _fit_shifted(x1_full, s)
+        fs2 = _fit_shifted(x2_full, s)
+        r1_shifts.append(fs1["r2"] if fs1 else np.nan)
+        r2_shifts.append(fs2["r2"] if fs2 else np.nan)
+
+    rk1 = int(sum(1 for v in r1_shifts if np.isfinite(v) and v >= f1_0["r2"] - 1e-12))
+    rk2 = int(sum(1 for v in r2_shifts if np.isfinite(v) and v >= f2_0["r2"] - 1e-12))
+    dr2_0 = float(f2_0["r2"] - f1_0["r2"])
+    diff_shifts = [r2_shifts[s] - r1_shifts[s] for s in range(T)]
+    if dr2_0 >= 0:
+        rk_diff = int(sum(1 for v in diff_shifts if np.isfinite(v) and v >= dr2_0 - 1e-12))
+    else:
+        rk_diff = int(sum(1 for v in diff_shifts if np.isfinite(v) and v <= dr2_0 + 1e-12))
+
+    # Paired weighted loss difference test: d_t = w_t[(z_y - yhat_M1)^2 - (z_y - yhat_M2)^2]
+    d_t = f1_0["err2"] - f2_0["err2"]
+    n_ok = len(d_t)
+    dbar = float(np.mean(d_t))
+    dc = d_t - dbar
+    gamma0 = float(np.mean(dc * dc))
+    gamma1 = float(np.mean(dc[1:] * dc[:-1])) if n_ok > 2 else 0.0
+    lrv = max(gamma0 + gamma1, 0.25 * gamma0, 1e-15)
+    dm_z = dbar / np.sqrt(lrv / n_ok)
+    p_diff_hac = float(2.0 * stats.norm.sf(abs(dm_z)))
+    try:
+        _, p_wilcox = stats.wilcoxon(d_t, alternative="two-sided")
+        p_wilcox = float(p_wilcox)
+    except Exception:
+        p_wilcox = np.nan
+
+    out = []
+    for model, f0, rk in (("M1_static", f1_0, rk1), ("M2_derivative", f2_0, rk2)):
         out.append({
             "culture": culture, "region": region, "bin_type": bin_type,
-            "channel": label, "model": model, "n": int(ok.sum()),
-            "r2": fit["r2"], "loo_r2": fit["loo_r2"], "aic": fit["aic"],
-            "bic": fit["bic"], "beta1": fit["beta"][1],
-            "p_perm": pr.get("p_perm"), "p_two_sided": pr.get("p_two_sided"),
-            "perm_true_effect": pr.get("true_effect"),
-            "note": "" if fit else "fit_failed",
+            "channel": label, "model": model, "n": int(f0["n"]),
+            "r2": f0["r2"], "loo_r2": f0["loo_r2"], "aic": f0["aic"],
+            "bic": f0["bic"], "beta1": f0["beta"][1],
+            "shift_rank_wR2": rk, "n_shifts": T,
+            "p_shift_exact": float(rk / T),
+            "delta_wR2_M2_minus_M1": dr2_0,
+            "shift_rank_diff_wR2": rk_diff,
+            "p_shift_diff_exact": float(rk_diff / T),
+            "p_diff_hac": p_diff_hac,
+            "p_diff_wilcoxon": p_wilcox,
+            "note": "",
         })
     return out
 
@@ -622,14 +699,22 @@ def module_c(D: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
             Xr = np.column_stack([np.ones(len(df))] + [Z_all[c] for c in red_cols])
             fr = C.fit_wls(Xr, zy, w)
             partial = max(0.0, float(full_r2 - fr["r2"])) if (full and fr) else np.nan
-            pr = C.rotation_perm(df[bcols[0]].to_numpy(float), y, metric="r2", n_perm=N_PERM, seed=SEED)
+            # Exact 24-solar-term cyclic shift rank of the multi-column block R^2 (s = 0..23)
+            blk_shifts = []
+            for s_idx in range(len(df)):
+                Xs = np.column_stack([np.ones(len(df))] + [np.roll(Z_all[c], s_idx) for c in bcols])
+                fs = C.fit_wls(Xs, zy, w)
+                blk_shifts.append(fs["r2"] if fs else np.nan)
+            b_r2 = fi["r2"] if fi else np.nan
+            rk_blk = int(sum(1 for v in blk_shifts if np.isfinite(v) and v >= b_r2 - 1e-12)) if np.isfinite(b_r2) else 24
             rows.append({
                 "target": tgt, "block": bname, "n_predictors": len(bcols),
-                "block_r2": fi["r2"] if fi else np.nan,
+                "block_r2": b_r2,
                 "block_loo_r2": fi["loo_r2"] if fi else np.nan,
                 "full_model_r2": full_r2,
                 "partial_r2_drop_block": partial,
-                "p_perm_lead_predictor": pr.get("p_perm"),
+                "shift_rank_block_r2": rk_blk,
+                "p_shift_block_exact": float(rk_blk / len(df)),
                 "n_bins": int(len(df)),
             })
     return df, pd.DataFrame(rows)
