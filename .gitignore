@@ -27,6 +27,8 @@ seasonal-chromatic-aesthetics/data/raw/*
 seasonal-chromatic-aesthetics/data/interim/*
 !seasonal-chromatic-aesthetics/data/interim/.gitkeep
 !seasonal-chromatic-aesthetics/data/interim/*_sample*.csv
+!seasonal-chromatic-aesthetics/data/interim/*_audit*.csv
+!seasonal-chromatic-aesthetics/data/interim/*_artwork_level*.csv
 !seasonal-chromatic-aesthetics/data/interim/*_summary*.json
 
 # Allow processed standardized tables (<10MB) & all results/diagnostics to be tracked

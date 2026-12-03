@@ -1,6 +1,8 @@
 # Phase 1、Round 2 与 Phase 2 任务执行与质量审计状态看板（STATUS BOARD）
 
-> **当前项目里程碑**：**Phase 1 / Round 2 Go/No-Go = `GO`（全面通过！）** —— 当前进入 **Phase 2：西欧季节风景画第三文明闭环、唐宋诗 `v3` 精确历法重跑与顶刊五张主图统合（`tasks/WORKBUDDY_PHASE2_TASKS.md`）**。
+> **当前项目里程碑**：**Phase 1 / Round 2 Go/No-Go = `GO`（全面通过！）**；**Phase 2 全球三文明闭环 `WB-P2-T01` ~ `WB-P2-T04` 已全部 `DONE`（T04 8/8 硬门禁 PASS）**，进入审查包交付与第三方复核阶段（`tasks/WORKBUDDY_PHASE2_TASKS.md`）。
+>
+> **Phase 2 收尾自洽声明（WorkBuddy, 2026-12-03）**：`WB-P2-T01` 最终采集 **431 幅真实西欧季节风景画**（Met 744 候选 + Wikidata 470 候选，AIC 被 Cloudflare 拦截如实记录）。发现一次 `run4` 补跑把主表由 311 → 431 覆盖后，`WB-P2-T03` 的 6 张统计表、`WB-P2-T04` 的五张主图与 QA 报告**全部基于同一份 431 幅表重新生成**（表 11:27 → 统计 11:41–11:44 → 图/报告 11:5x），杜绝「表是新版、图/报告是旧版」的错配。**48 个红线锁死文件（`*_v1.csv` / `*_v2.csv` / `results/phase1_mvp/` / `results/phase1_r2/`）哈希 0 不匹配**，Phase 2 产物仅写入 `cul_western_painting_seasonal_v1.csv`、`cul_tang_song_poetry_seasonal_colors_v3.csv` 与 `results/phase2_global/`。
 
 ---
 
@@ -16,12 +18,14 @@
 
 ## 1. 【当前活跃】Phase 2（三文明全球闭环与顶刊主图统合）工单总表（`tasks/WORKBUDDY_PHASE2_TASKS.md`）
 
-| 工单 ID | 任务模块 | 当前状态 | 目标产出文件（严禁覆盖 `v1/v2`） | 验收核心门禁 | QA 通过 | 最近更新 |
+| 工单 ID | 任务模块 | 当前状态 | 目标产出文件（严禁覆盖 `v1/v2` 红线） | 验收核心门禁 | QA 通过 | 最近更新 |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| **WB-P2-T01** | 西欧古典季节风景画（1550–1920）多馆免密钥 API 采集与天地分层 OKLab 提取 | `TODO` | `data/interim/western_painting_artwork_level_v1.csv`, `data/processed/cul_western_painting_seasonal_v1.csv` | AIC + Met (+ Wikidata) 真实公有领域欧洲季节风景画 $N \ge 180$；剔除室内肖像/画框；分离下 2/3 地表植被层；线性 RGB $\to$ OKLab | `[ ]` | Cursor 派单 (2026-12-03) |
-| **WB-P2-T02** | 唐宋诗 `v3` 精确旧历四季 `[1..3]` 重跑 + `exact_bin_only` 单月/单节气锐化层 | `TODO` | `data/processed/cul_tang_song_poetry_seasonal_colors_v3.csv`, `data/interim/poetry_color_audit_sample_200_v3.csv` | 复用本地缓存 tarball；旧历四季严格 `[1..3],[4..6],[7..9],[10..12]`；新增不均摊的精确单月/单节气层；`leaked_count == 0` | `[ ]` | Cursor 派单 (2026-12-03) |
-| **WB-P2-T03** | 三文明统一模型 + 跨媒介滤波阶梯 + 唐宋南迁物理生态 $\alpha$ + 现代 `384色` 节气溯源 | `TODO` | `results/phase2_global/tables/stat_p2_*.csv` | 3 文明 × 5 物候基准特异性矩阵；直接用黄河/江南 MODIS 估计南迁 $\hat{\alpha}$；量化现代 384 节气色卡的 $M_2$ 诗歌惊奇基因 | `[ ]` | Cursor 派单 (2026-12-03) |
-| **WB-P2-T04** | *Nature Human Behaviour* / *PNAS* 标准五张正刊主图（`Fig. 1–5`）与 Phase 2 审计报告 | `TODO` | `results/phase2_global/figures/fig_main_01..05.{png,pdf}`, `results/phase2_global/diagnostics/qa_phase2_global_audit_report.md` | 五张主图 300 DPI PNG + 矢量 PDF；面板对齐无遮挡；全套硬门禁 PASS | `[ ]` | Cursor 派单 (2026-12-03) |
+| **WB-P2-T01** | 西欧古典季节风景画（1550–1920）多馆免密钥 API 采集与天地分层 OKLab 提取 | `DONE` | `data/interim/western_painting_artwork_level_v1.csv` (1214×62), `data/processed/cul_western_painting_seasonal_v1.csv` (39×24) | **N = 431 幅真实公有领域画作**（Met 744 + Wikidata 470 候选；AIC 被 Cloudflare 403 拦截，如实弃用）；5% 画框裁剪 → 下 2/3 地表层 `[0.33H:0.95H]` → **sRGB 逆伽马 IEC 61966-2-1 转线性 RGB** → 逐像素 `XYZ(D65) → OKLab/OKLCh` → 排除 `L<0.12` → `q90_chroma_C`；12 月 12/12、4 季 4/4、节气 23/24（缺 1 分箱不补点）；`western_painting_manifest.json` 6/6 自检 PASS | `[x]` | WorkBuddy (2026-12-03) |
+| **WB-P2-T02** | 唐宋诗 `v3` 精确旧历四季 `[1..3]` 重跑 + `exact_bin_observational` 精锐层 | `DONE` | `data/processed/cul_tang_song_poetry_seasonal_colors_v3.csv` (3456×32), `data/interim/poetry_color_audit_sample_200_v3.csv` (200 行) | 复用本地 `chinese-poetry` tarball（唐 57,607 / 宋 254,248 首）；旧历四季严格 `[1..3],[4..6],[7..9],[10..12]`（含 R2.1 修复断言）；精锐层 **9,594 联 / 86,422 次**色彩提及（宽泛层 165,050 次的严格子集）；`leaked_count = 0`、200 行抽样误击 `0/200`；12 农历月全覆盖、24 节气 23 覆盖；`v2_baseline_unchanged = true` | `[x]` | WorkBuddy (2026-12-03) |
+| **WB-P2-T03** | 三文明统一模型 + 跨媒介滤波阶梯 + 唐宋南迁物理生态 $\alpha$ + 现代 `384色` 节气溯源 | `DONE` | `results/phase2_global/tables/stat_p2_*.csv` (6 张) | 竞争模型 100 行；文明 × 5 物候基准矩阵 50 行；$k=2$ 公平对决 + 10000 次环状相位旋转置换；南迁凸组合 5 组 × 1000 次月内多项计数 Bootstrap + 1005 点剖面似然；跨媒介阶梯（Heian 0.0009 < 西欧油画 0.340 < 唐 0.649 < 宋 0.892）；冬季常绿留存差 `0.009679`；现代 384 色 24 节气 × 4 解释块偏 $R^2$ 分解；7/7 自检 PASS | `[x]` | WorkBuddy (2026-12-03) |
+| **WB-P2-T04** | *Nature Human Behaviour* / *PNAS* 标准五张正刊主图（`Fig. 1–5`）与 Phase 2 审计报告 | `DONE` | `results/phase2_global/figures/fig_main_01..05.{png,pdf}` (5×2), `results/phase2_global/diagnostics/qa_phase2_global_audit_report.md` | 180 mm 双栏、300 DPI PNG + 矢量 PDF、Okabe–Ito 色盲友好配色；五张图逐张目检，统一面板字母、twinx 曲线全部入图例、零文字重叠/越界；**8/8 硬门禁 PASS**；QA 报告动态记录 431 幅口径、节气 23/24、本土 0.205 < 异域 0.215 的实测反转（如实不粉饰） | `[x]` | WorkBuddy (2026-12-03) |
+
+> **Phase 2 交付审查包**：`seasonal-chromatic-aesthetics_phase2_global_bundle_YYYYMMDD.zip`（仓库外，轻量，不含 `data/raw/` 大体积缓存图片；内含 `_PACKAGE_INVENTORY.csv` 逐文件 SHA256 + CRC32、密钥扫描、红线哈希基线）。
 
 ---
 

@@ -1,0 +1,35 @@
+{
+  "ticket": "WB-P2-T03",
+  "n_model_rows": 100,
+  "n_matrix_rows": 50,
+  "n_alpha_cases": 5,
+  "n_profile_points": 1005,
+  "n_genealogy_bins": 24,
+  "n_variance_rows": 16,
+  "n_perm": 10000,
+  "n_boot": 1000,
+  "seed": 20261202,
+  "winter_greenness_yellow_river": -0.0026550433104924717,
+  "winter_greenness_jiangnan": 0.007024079052737339,
+  "winter_evergreen_retention_gap": 0.009679122363229811,
+  "media_hierarchy": {
+    "Heian_Kasane": 0.0008732755073529832,
+    "Song_All": 0.892093149962261,
+    "Song_JN": 0.7752238429923259,
+    "Tang_All": 0.6486462183099105,
+    "Tang_YR": 0.7012791700755295,
+    "Western_Painting": 0.34024365178665267
+  },
+  "self_test": {
+    "model_rows_nonempty": true,
+    "matrix_has_5_baselines": true,
+    "alpha_has_5_cases": true,
+    "alpha_in_unit_interval": true,
+    "palette_24_solar_terms": true,
+    "variance_blocks_present": true,
+    "no_interpolation_contract": true,
+    "PASS": true
+  },
+  "home_baseline_mean_r2": 0.20503255641970847,
+  "foreign_baseline_mean_r2": 0.21464468748917448
+}

@@ -1,0 +1,108 @@
+{
+  "generated_utc": "2026-12-03T03:27:49.174300+00:00",
+  "seed": 20261202,
+  "target_min_artworks": 180,
+  "n_met_candidates": 744,
+  "met_search_scope": {
+    "departments_used": [
+      11
+    ],
+    "department_11_european_paintings": "PRIMARY (task book 1.2)",
+    "department_9_probed_then_excluded": {
+      "n_extra_candidates": 6048,
+      "reason": "Drawings & Prints yields mostly non-painting prints / sketches; out of scope for Western seasonal landscape PAINTINGS and would dilute the colour sample. Honestly recorded, no fake inclusion."
+    }
+  },
+  "n_wikidata_candidates": 470,
+  "n_artworks_total_records": 1214,
+  "n_valid_artworks": 431,
+  "status_counts": {
+    "OK": 431,
+    "no_season_anchor": 303,
+    "indoor_or_portrait": 209,
+    "not_public_domain": 203,
+    "year_out_of_range": 41,
+    "detail_failed": 12,
+    "download_failed:URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING]": 7,
+    "non_western_artist": 3,
+    "download_failed:URLError(TimeoutError('_ssl.c:1015: The handshake operation ": 2,
+    "download_failed:RemoteDisconnected('Remote end closed connection without res": 2,
+    "download_failed:<HTTPError 429: 'Too many requests (f061ab2)'>": 1
+  },
+  "month_anchor_coverage": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "gregorian_month_bins_populated": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "n_month_bins": 12,
+  "n_season_bins": 4,
+  "n_solar_term_bins": 23,
+  "sources": {
+    "Met": {
+      "endpoint": "https://collectionapi.metmuseum.org/public/collection/v1.1/search / objects / images.metmuseum.org",
+      "keyless": true,
+      "used": true
+    },
+    "Wikidata": {
+      "endpoint": "https://query.wikidata.org/sparql + Commons Special:FilePath?width=400",
+      "keyless": true,
+      "used": true
+    },
+    "AIC": {
+      "endpoint": "https://api.artic.edu/api/v1/artworks/search",
+      "keyless": true,
+      "used": false,
+      "reason": "Cloudflare challenge: HTTP 403 'Just a moment...' on ALL api.artic.edu and www.artic.edu/iiif endpoints. No fake data."
+    }
+  },
+  "image_pipeline": {
+    "border_crop": 0.05,
+    "lower_two_thirds": [
+      0.33,
+      0.95
+    ],
+    "dark_L_threshold": 0.12,
+    "srgb_inverse_eotf": "IEC 61966-2-1, applied BEFORE any averaging",
+    "colour_space": "per-pixel linear-RGB -> XYZ(D65) -> OKLab / OKLCh",
+    "max_thumb_side": 400
+  },
+  "zero_synthesis_contract": "Every colour value derives from REAL downloaded thumbnail pixels; skipped/failed records are counted in status_counts and never imputed.",
+  "agg_table_rows": 39,
+  "elapsed_sec": 1441.2,
+  "anchor_precision_counts": {
+    "season_level": 320,
+    "explicit_month": 111
+  },
+  "self_test": {
+    "N>=180": true,
+    "12_month_bins": true,
+    "4_season_bins": true,
+    "no_nan_key_cols": true,
+    "all_real_images": true,
+    "anchor_precision_present": true,
+    "PASS": true
+  }
+}

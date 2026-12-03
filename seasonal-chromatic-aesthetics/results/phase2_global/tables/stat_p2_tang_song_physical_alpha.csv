@@ -1,0 +1,6 @@
+case,dynasty,geo,anchor_mode,alpha,profile_ci_lo,profile_ci_hi,boot_ci_lo,boot_ci_hi,r2,loo_r2,n_bins,n_boot,rss_min
+Tang_YR_obs,Tang,yellow_river_north,exact_bin_observational,1.00000000,0.00000000,1.00000000,0.00000000,1.00000000,0.45772071,0.18719964,12,1000,14.13584723
+Song_JN_obs,Song,jiangnan_south,exact_bin_observational,0.45500000,0.00000000,1.00000000,0.00000000,1.00000000,0.38180535,0.09524564,12,1000,25.11648644
+Song_ritual,Song,all_china,ritual_propositional,0.00000000,0.00000000,0.69000000,0.00000000,1.00000000,0.69876927,0.32962790,10,1000,6.04831557
+Tang_ritual,Tang,all_china,ritual_propositional,0.00000000,0.00000000,0.62000000,0.00000000,0.55000000,0.83494533,-0.86706240,6,1000,1.30038882
+Song_JN_obs_wide,Song,all_china,observational_scene,0.27500000,0.00000000,0.94000000,0.00000000,1.00000000,0.82710265,0.76248739,12,1000,14.33187713
