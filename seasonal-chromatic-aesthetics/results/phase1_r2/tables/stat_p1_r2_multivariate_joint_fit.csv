@@ -1,0 +1,13 @@
+culture,natural_region,bin_type,model,n_responses,n_bins,k_per_response,total_loglik,total_aic,total_bic,mean_loo_r2,mean_r2,delta_total_aic,delta_total_bic
+Tang_yellow_river,cn_yellow_river_core,lunar_month_12,M1_static_2d,5,12,3,-18.16882064,66.33764129,73.61124103,0.15873414,0.51472770,0.00000000,0.00000000
+Tang_yellow_river,cn_yellow_river_core,lunar_month_12,M2_velocity_2d,5,12,3,-25.82196175,81.64392351,88.91752325,-0.08327777,0.31405007,15.30628222,15.30628222
+Tang_yellow_river,cn_yellow_river_core,lunar_month_12,M3_winter_gated_3d,5,12,4,-14.79531586,69.59063172,79.28876472,-0.00882229,0.53334534,3.25299044,5.67752369
+Tang_yellow_river,cn_yellow_river_core,solar_term_24,M1_static_2d,5,6,3,-7.42896373,44.85792747,41.73431951,-1.47007643,0.36449747,3.34262072,3.34262072
+Tang_yellow_river,cn_yellow_river_core,solar_term_24,M2_velocity_2d,5,6,3,-5.75765337,41.51530674,38.39169878,-0.62059881,0.41638973,0.00000000,0.00000000
+Tang_yellow_river,cn_yellow_river_core,solar_term_24,M3_winter_gated_3d,5,6,4,-2.74605814,45.49211628,41.32730566,-8.78813384,0.50993119,3.97680953,2.93560688
+Song_jiangnan,cn_jiangnan_core,lunar_month_12,M1_static_2d,5,12,3,-26.12948398,82.25896795,89.53256770,-0.01209427,0.42314475,0.00000000,0.00000000
+Song_jiangnan,cn_jiangnan_core,lunar_month_12,M2_velocity_2d,5,12,3,-31.49610879,92.99221758,100.26581733,-0.78579063,0.28962403,10.73324963,10.73324963
+Song_jiangnan,cn_jiangnan_core,lunar_month_12,M3_winter_gated_3d,5,12,4,-25.67810035,91.35620071,101.05433370,-0.78991162,0.41539059,9.09723276,11.52176601
+Song_jiangnan,cn_jiangnan_core,solar_term_24,M1_static_2d,5,11,3,-23.03419364,76.06838729,82.03681638,-0.32446911,0.23248603,1.75055132,0.00000000
+Song_jiangnan,cn_jiangnan_core,solar_term_24,M2_velocity_2d,5,11,3,-24.49958674,78.99917347,84.96760256,-0.73865837,0.18650834,4.68133750,2.93078618
+Song_jiangnan,cn_jiangnan_core,solar_term_24,M3_winter_gated_3d,5,11,4,-17.15891799,74.31783597,82.27574143,-1.26063564,0.33548219,0.00000000,0.23892505

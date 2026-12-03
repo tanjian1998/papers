@@ -1,0 +1,184 @@
+{
+  "ticket": "WB-R2-T04-C-D",
+  "seed": 20261202,
+  "n_perm": 10000,
+  "n_boot": 1000,
+  "zero_imputation": true,
+  "n_winter_tests": 20,
+  "poetry_winter_boosts": [
+    {
+      "culture": "Tang_yellow_river",
+      "bin_type": "lunar_month_12",
+      "winter_boost_observed": 0.2382173233333333,
+      "n_finite_bins": 12,
+      "p_perm": 0.08399160083991601,
+      "status": "tested"
+    },
+    {
+      "culture": "Tang_yellow_river",
+      "bin_type": "solar_term_24",
+      "winter_boost_observed": 0.0,
+      "n_finite_bins": 8,
+      "p_perm": NaN,
+      "status": "insufficient_bins_perm_skipped"
+    },
+    {
+      "culture": "Song_jiangnan",
+      "bin_type": "lunar_month_12",
+      "winter_boost_observed": 0.14306670999999999,
+      "n_finite_bins": 12,
+      "p_perm": 0.16668333166683333,
+      "status": "tested"
+    },
+    {
+      "culture": "Song_jiangnan",
+      "bin_type": "solar_term_24",
+      "winter_boost_observed": -0.027793065999999977,
+      "n_finite_bins": 17,
+      "p_perm": NaN,
+      "status": "insufficient_bins_perm_skipped"
+    },
+    {
+      "culture": "Tang_all_china",
+      "bin_type": "lunar_month_12",
+      "winter_boost_observed": 0.0763543166666667,
+      "n_finite_bins": 12,
+      "p_perm": 0.041495850414958506,
+      "status": "tested"
+    },
+    {
+      "culture": "Tang_all_china",
+      "bin_type": "solar_term_24",
+      "winter_boost_observed": 0.12604622000000004,
+      "n_finite_bins": 20,
+      "p_perm": NaN,
+      "status": "insufficient_bins_perm_skipped"
+    },
+    {
+      "culture": "Song_all_china",
+      "bin_type": "lunar_month_12",
+      "winter_boost_observed": 0.07425218111111115,
+      "n_finite_bins": 12,
+      "p_perm": 0.16668333166683333,
+      "status": "tested"
+    },
+    {
+      "culture": "Song_all_china",
+      "bin_type": "solar_term_24",
+      "winter_boost_observed": 0.005567109583333285,
+      "n_finite_bins": 22,
+      "p_perm": NaN,
+      "status": "insufficient_bins_perm_skipped"
+    }
+  ],
+  "kasane_deltaE_vs_kyoto_G": [
+    {
+      "bin_type": "lunar_month_12",
+      "natural_metric": "greenness_index",
+      "pearson_r": 0.16182631509823647,
+      "p_perm_two_sided": 0.681031896810319,
+      "sign_matches_R1_audit": false
+    },
+    {
+      "bin_type": "lunar_month_12",
+      "natural_metric": "spatial_entropy_bits",
+      "pearson_r": -0.4532352959897163,
+      "p_perm_two_sided": 0.23297670232976703,
+      "sign_matches_R1_audit": true
+    },
+    {
+      "bin_type": "solar_term_24",
+      "natural_metric": "greenness_index",
+      "pearson_r": 0.15981276102900982,
+      "p_perm_two_sided": 0.644935506449355,
+      "sign_matches_R1_audit": false
+    },
+    {
+      "bin_type": "solar_term_24",
+      "natural_metric": "spatial_entropy_bits",
+      "pearson_r": -0.4019169414422106,
+      "p_perm_two_sided": 0.20687931206879312,
+      "sign_matches_R1_audit": true
+    }
+  ],
+  "alpha_estimates": [
+    {
+      "target": "Song_jiangnan_observational",
+      "axis": "Tang_north_to_Tang_south",
+      "alpha": 0.006843965967091832,
+      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_high": 0.11700873302127422,
+      "p_perm_greater": 0.26707329267073293,
+      "n_finite_bins": 12
+    },
+    {
+      "target": "Song_jiangnan_observational",
+      "axis": "Tang_north_to_Song_jiangnan",
+      "alpha": 1.0,
+      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_high": 0.4565403147730091,
+      "p_perm_greater": 9.999000099990002e-05,
+      "n_finite_bins": 12
+    },
+    {
+      "target": "Song_allchina_ritual",
+      "axis": "Tang_north_to_Tang_south",
+      "alpha": 0.0,
+      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_high": 1.0,
+      "p_perm_greater": 1.0,
+      "n_finite_bins": 10
+    },
+    {
+      "target": "Song_allchina_ritual",
+      "axis": "Tang_north_to_Song_jiangnan",
+      "alpha": 1.0,
+      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_high": 0.7333320862228704,
+      "p_perm_greater": 0.00012260912211868564,
+      "n_finite_bins": 10
+    },
+    {
+      "target": "Song_allchina_observational",
+      "axis": "Tang_north_to_Tang_south",
+      "alpha": 0.09700984746320067,
+      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_high": 0.02261524867836002,
+      "p_perm_greater": 9.999000099990002e-05,
+      "n_finite_bins": 12
+    },
+    {
+      "target": "Song_allchina_observational",
+      "axis": "Tang_north_to_Song_jiangnan",
+      "alpha": 1.0,
+      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_high": 0.3233361420391735,
+      "p_perm_greater": 9.999000099990002e-05,
+      "n_finite_bins": 12
+    },
+    {
+      "target": "Tang_allchina_all",
+      "axis": "Tang_north_to_Tang_south",
+      "alpha": 0.2640522907774056,
+      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_high": 0.44634014602950106,
+      "p_perm_greater": 0.1745825417458254,
+      "n_finite_bins": 12
+    },
+    {
+      "target": "Tang_allchina_all",
+      "axis": "Tang_north_to_Song_jiangnan",
+      "alpha": 0.34691524316781486,
+      "bootstrap_ci95_low": 0.0,
+      "bootstrap_ci95_high": 0.0,
+      "p_perm_greater": 9.999000099990002e-05,
+      "n_finite_bins": 12
+    }
+  ],
+  "outputs": [
+    "stat_p1_r2_winter_compensation_tests.csv",
+    "stat_p1_r2_tang_song_profiles.csv",
+    "stat_p1_r2_tang_song_alpha_estimates.csv"
+  ],
+  "honesty_note": "R1 audit claimed Kasane DeltaE anti-phase with Kyoto G (r=-0.506); our independent v1 recheck gave +0.218. Task C is re-tested here from v2 data without assuming the audit's sign. No NaN bucket was filled; winter boost permutation tests are skipped when bins are incomplete."
+}

@@ -1,0 +1,9 @@
+target,axis,alpha,bootstrap_ci95_low,bootstrap_ci95_high,bootstrap_mean,n_boot,p_perm_greater,perm_null_mean,n_perm,n_finite_bins,caveat
+Song_jiangnan_observational,Tang_north_to_Tang_south,0.00684397,0.00000000,0.11700873,0.01415874,1000,0.26707329,0.01178136,10000,12,Tang-only endpoints avoid circularity; Song-axis is sensitivity
+Song_jiangnan_observational,Tang_north_to_Song_jiangnan,1.00000000,0.00000000,0.45654031,0.09294284,1000,0.00009999,0.08747456,10000,12,Tang-only endpoints avoid circularity; Song-axis is sensitivity
+Song_allchina_ritual,Tang_north_to_Tang_south,0.00000000,0.00000000,1.00000000,0.10343920,1000,1.00000000,0.14105637,10000,10,ritual_propositional is sparse after geo stratification; all_china layer used (10/12 finite bins)
+Song_allchina_ritual,Tang_north_to_Song_jiangnan,1.00000000,0.00000000,0.73333209,0.37204684,1000,0.00012261,0.34273864,10000,10,ritual_propositional is sparse after geo stratification; all_china layer used (10/12 finite bins)
+Song_allchina_observational,Tang_north_to_Tang_south,0.09700985,0.00000000,0.02261525,0.00144029,1000,0.00009999,0.00000000,10000,12,Tang-only endpoints avoid circularity; Song-axis is sensitivity
+Song_allchina_observational,Tang_north_to_Song_jiangnan,1.00000000,0.00000000,0.32333614,0.08092236,1000,0.00009999,0.07049178,10000,12,Tang-only endpoints avoid circularity; Song-axis is sensitivity
+Tang_allchina_all,Tang_north_to_Tang_south,0.26405229,0.00000000,0.44634015,0.12099944,1000,0.17458254,0.12703695,10000,12,Tang-only endpoints avoid circularity; Song-axis is sensitivity
+Tang_allchina_all,Tang_north_to_Song_jiangnan,0.34691524,0.00000000,0.00000000,0.00030518,1000,0.00009999,0.00000000,10000,12,Tang-only endpoints avoid circularity; Song-axis is sensitivity

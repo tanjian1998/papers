@@ -1,0 +1,61 @@
+{
+  "ticket": "WB-R2-T01",
+  "source": "MODIS MCD43A4 v061 via Planetary Computer STAC REST + SAS token",
+  "invariants": {
+    "invariant_1_fixed_spatial_support": "STRICTLY FORBIDDEN to rotate subzones or years by `solar_term_index`! Every solar term ST01..ST24 within a region MUST sample the EXACT SAME union of `natural_anchor_subzones` so temporal derivatives d(c)/dt and KL surprise D_KL(P_t || P_{t-1}) reflect pure temporal phenology with zero spatial soil/topography aliasing.",
+    "invariant_2_multitile_stac_mosaic": "Never slice `items[0]` alone when a subzone spans a MODIS Sinusoidal tile boundary (e.g., Qinling North Slope spans h26v05 and h27v05 around ~109.5°E). Group STAC items by acquisition date and merge/iterate across all intersecting tiles, skipping windows with negative/out-of-bounds coverage.",
+    "invariant_3_proper_crs_reprojection": "Reproject ESA WorldCover (EPSG:4326) onto each MODIS Sinusoidal raster window via `rasterio.warp.reproject(..., resampling=Resampling.nearest)` rather than resizing an axis-aligned lon/lat bounding box onto a sheared sinusoidal grid.",
+    "invariant_4_multidate_stratum_composite": "For each (region, era, solar_term), aggregate >= 6 cloud-screened dates across multiple years within the era (18+ dates for 2001_2025) to suppress single-day atmospheric haze and cloud-shadow blue shifts."
+  },
+  "n_region_term_year_jobs": 1152,
+  "n_intersecting_tile_windows": 3168,
+  "n_jobs_without_stac_date": 0,
+  "n_fixed_support_grids": 3168,
+  "worldcover_reproject_ok": 3168,
+  "worldcover_reproject_degraded": 0,
+  "worldcover_sheets_used": 5760,
+  "n_low_quality_scenes_skipped": 0,
+  "n_band_read_failures": 0,
+  "era_strata": {
+    "2001_2008": [
+      2001,
+      2003,
+      2005,
+      2007
+    ],
+    "2009_2016": [
+      2009,
+      2011,
+      2013,
+      2015
+    ],
+    "2017_2025": [
+      2017,
+      2019,
+      2021,
+      2023
+    ]
+  },
+  "all_years": [
+    2001,
+    2003,
+    2005,
+    2007,
+    2009,
+    2011,
+    2013,
+    2015,
+    2017,
+    2019,
+    2021,
+    2023
+  ],
+  "n_rows": 384,
+  "coverage_24_24": {
+    "cn_yellow_river_core": 24,
+    "cn_jiangnan_core": 24,
+    "jp_kyoto_kansai": 24,
+    "eu_western_temperate": 24
+  },
+  "output_sha256": "1dd6ed46cffb5a96c6bbdba1944304a0131557430f2c53aa1b8d702e13b87743"
+}

@@ -1,0 +1,6 @@
+model,M1_static_G,M1_static_G,M1_static_G,M1_static_G,M1_static_G,M2_greenup_velocity,M2_greenup_velocity,M2_greenup_velocity,M2_greenup_velocity,M2_greenup_velocity
+natural_region,cn_jiangnan_core,cn_yellow_river_core,eu_western_temperate,jp_kyoto_kansai,north_america_lat_matched,cn_jiangnan_core,cn_yellow_river_core,eu_western_temperate,jp_kyoto_kansai,north_america_lat_matched
+culture,,,,,,,,,,
+Kasane_kyoto,0.90080383,0.89794787,0.61092429,0.87120153,0.72012687,0.01498158,0.06280231,0.02793656,0.05631645,0.00911562
+Song_jiangnan,0.18109168,0.13846532,0.13148094,0.09642382,0.30282094,0.32389922,0.27530317,0.34500589,0.39816898,0.20150810
+Tang_yellow_river,0.23497456,0.18219767,0.13435426,0.12757838,0.30961531,0.25319515,0.25927917,0.34607205,0.34375883,0.22363894
