@@ -1,0 +1,127 @@
+{
+  "ticket": "WB-R2-T04-A-B",
+  "seed": 20261202,
+  "n_perm": 10000,
+  "weighting": "w_t = log(1 + n_t); weighted Z-score centering/scaling; WLS with sqrt(w); 24-term axis drops buckets with n < 5",
+  "bin_types": [
+    "lunar_month_12",
+    "solar_term_24"
+  ],
+  "n_model_rows": 84,
+  "n_perm_tests": 56,
+  "n_multivariate_rows": 23,
+  "n_specificity_rows": 95,
+  "headline_fair_k2_12month": [
+    {
+      "culture": "Song_all_china",
+      "channel": "green_share",
+      "M1_model": "M1_static_G",
+      "M1_r2": 0.3768206644634642,
+      "M1_loo_r2": 0.14669461997404643,
+      "M2_model": "M2c_pos_surprise",
+      "M2_r2": 0.7116447663347005,
+      "M2_loo_r2": 0.5757057172933271,
+      "delta_aic_M2_minus_M1": -9.24769398096555,
+      "M2_p_perm": 0.0108989101089891,
+      "winner_by_aic": "M2"
+    },
+    {
+      "culture": "Song_all_china",
+      "channel": "yellow_share",
+      "M1_model": "M1_static_minusG",
+      "M1_r2": 0.05015181937749391,
+      "M1_loo_r2": -0.2532202581572587,
+      "M2_model": "M2_senescence_velocity",
+      "M2_r2": 0.827557087938831,
+      "M2_loo_r2": 0.7363676124381713,
+      "delta_aic_M2_minus_M1": -20.474831097940093,
+      "M2_p_perm": 0.0017998200179982,
+      "winner_by_aic": "M2"
+    },
+    {
+      "culture": "Song_jiangnan",
+      "channel": "green_share",
+      "M1_model": "M1_static_G",
+      "M1_r2": 0.20893026632288925,
+      "M1_loo_r2": -0.10559455792557038,
+      "M2_model": "M2c_pos_surprise",
+      "M2_r2": 0.6317726598248588,
+      "M2_loo_r2": 0.48489473606522826,
+      "delta_aic_M2_minus_M1": -9.176227237493189,
+      "M2_p_perm": 0.019098090190980903,
+      "winner_by_aic": "M2"
+    },
+    {
+      "culture": "Song_jiangnan",
+      "channel": "yellow_share",
+      "M1_model": "M1_static_minusG",
+      "M1_r2": 0.005748900441067684,
+      "M1_loo_r2": -0.3612181092907538,
+      "M2_model": "M2_senescence_velocity",
+      "M2_r2": 0.800762887338206,
+      "M2_loo_r2": 0.7093051545509197,
+      "delta_aic_M2_minus_M1": -19.289929843977475,
+      "M2_p_perm": 0.0023997600239976003,
+      "winner_by_aic": "M2"
+    },
+    {
+      "culture": "Tang_all_china",
+      "channel": "green_share",
+      "M1_model": "M1_static_G",
+      "M1_r2": 0.28672629003803807,
+      "M1_loo_r2": -0.011060099999146367,
+      "M2_model": "M2c_pos_surprise",
+      "M2_r2": 0.6339290326596264,
+      "M2_loo_r2": 0.4949946858026695,
+      "delta_aic_M2_minus_M1": -8.004456206959844,
+      "M2_p_perm": 0.0163983601639836,
+      "winner_by_aic": "M2"
+    },
+    {
+      "culture": "Tang_all_china",
+      "channel": "yellow_share",
+      "M1_model": "M1_static_minusG",
+      "M1_r2": 0.054775845627335173,
+      "M1_loo_r2": -0.3059986254693432,
+      "M2_model": "M2_senescence_velocity",
+      "M2_r2": 0.5149811182871253,
+      "M2_loo_r2": 0.37788689995332325,
+      "delta_aic_M2_minus_M1": -8.006811338569225,
+      "M2_p_perm": 0.019098090190980903,
+      "winner_by_aic": "M2"
+    },
+    {
+      "culture": "Tang_yellow_river",
+      "channel": "green_share",
+      "M1_model": "M1_static_G",
+      "M1_r2": 0.13958689955996884,
+      "M1_loo_r2": -0.23703366210298338,
+      "M2_model": "M2c_pos_surprise",
+      "M2_r2": 0.4482445225091719,
+      "M2_loo_r2": 0.2683602534637859,
+      "delta_aic_M2_minus_M1": -5.331691808295194,
+      "M2_p_perm": 0.043495650434956505,
+      "winner_by_aic": "M2"
+    },
+    {
+      "culture": "Tang_yellow_river",
+      "channel": "yellow_share",
+      "M1_model": "M1_static_minusG",
+      "M1_r2": 0.012154365613267326,
+      "M1_loo_r2": -0.3849900913171973,
+      "M2_model": "M2_senescence_velocity",
+      "M2_r2": 0.7814928637905807,
+      "M2_loo_r2": 0.3451914404045954,
+      "delta_aic_M2_minus_M1": -18.10449325250556,
+      "M2_p_perm": 0.0033996600339966003,
+      "winner_by_aic": "M2"
+    }
+  ],
+  "outputs": [
+    "stat_p1_r2_model_comparison_aic_bic.csv",
+    "stat_p1_r2_phase_rotation_permtest.csv",
+    "stat_p1_r2_multivariate_joint_fit.csv",
+    "stat_p1_r2_biogeographic_specificity_matrix.csv"
+  ],
+  "honesty_note": "All numbers are recomputed from *_v2.csv with zero data editing. M3 has k=4 (extra winter gate) and is compared via AIC/BIC penalties, NOT via the strict k=2 fair duel; the M1-vs-M2 k=2 comparison is the primary inferential claim."
+}

@@ -1,0 +1,122 @@
+{
+  "ticket": "WB-R2-T03",
+  "source_v1_detail": "data/processed/cul_kasane_irome_seasonal_palettes_v1.csv",
+  "n_v1_records": 95,
+  "lexicon": {
+    "green": [
+      "萌黄",
+      "萌黃",
+      "淡萌黄",
+      "濃萌黄",
+      "青",
+      "緑",
+      "綠",
+      "柳",
+      "若草",
+      "松葉",
+      "木賊",
+      "若緑",
+      "青緑",
+      "常磐",
+      "深緑",
+      "浅葱",
+      "浅蔥",
+      "薄青"
+    ],
+    "red": [
+      "紅",
+      "红",
+      "梅",
+      "桜",
+      "櫻",
+      "桃",
+      "蘇芳",
+      "苏芳",
+      "茜",
+      "緋",
+      "绯",
+      "赤",
+      "朱",
+      "躑躅",
+      "紅梅",
+      "濃紅",
+      "淡紅",
+      "薄紅"
+    ],
+    "yellow": [
+      "黄",
+      "黃",
+      "朽葉",
+      "朽叶",
+      "山吹",
+      "女郎花",
+      "櫨",
+      "栌",
+      "香",
+      "金",
+      "鬱金",
+      "黄櫨",
+      "梔子",
+      "支子"
+    ],
+    "white": [
+      "白",
+      "雪",
+      "氷",
+      "冰",
+      "卯の花",
+      "卯花",
+      "白練",
+      "練"
+    ]
+  },
+  "season_fallback_months": {
+    "spring": [
+      1,
+      2,
+      3
+    ],
+    "summer": [
+      4,
+      5,
+      6
+    ],
+    "autumn": [
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      10,
+      11,
+      12
+    ]
+  },
+  "pipeline_stats": {
+    "n_records_with_explicit_interval": 35,
+    "n_records_multi_month": 61,
+    "n_records_season_fallback": 60,
+    "n_season_fallback_spring": 13,
+    "n_season_fallback_summer": 10,
+    "n_season_fallback_autumn": 12,
+    "n_season_fallback_winter": 12,
+    "n_season_fallback_all_year": 13,
+    "n_records_unmapped": 13
+  },
+  "monthly_mean_pair_contrast_de": {
+    "1": 0.2708519266666667,
+    "2": 0.29100240857142856,
+    "3": 0.2755608616666667,
+    "4": 0.230450316875,
+    "5": 0.24222668875,
+    "6": 0.226155054,
+    "7": 0.22777544,
+    "8": 0.24443899375,
+    "9": 0.2540713382608696,
+    "10": 0.2511893125,
+    "11": 0.23870814529411763,
+    "12": 0.22915694666666667
+  },
+  "honesty_note": "R1 forensic audit claimed r(DeltaE, Kyoto G) = -0.506; independent v1 recheck gave +0.218. R2-T04 must re-test with these explicit active-wearing-set definitions.",
+  "output_sha256": "0c8289c9e5e8eec5fa371124310c1c7b6e07850ddfc03c3d4abc577624817ff5"
+}

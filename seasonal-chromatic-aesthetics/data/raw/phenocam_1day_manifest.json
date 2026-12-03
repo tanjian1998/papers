@@ -1,0 +1,380 @@
+{
+  "source": "PhenoCam v3.0 public API (phenocam.nau.edu)",
+  "metadata_endpoints": [
+    "https://phenocam.nau.edu/api/cameras/?format=json&limit=2000",
+    "https://phenocam.nau.edu/api/roilists/?format=json&limit=2000"
+  ],
+  "fetch_started_utc": "2026-12-02T02:52:27.802266+00:00",
+  "global_seed": 20261202,
+  "selection_audit": {
+    "n_rois_total": 1657,
+    "per_group_candidates": {
+      "east_asia_temperate": 14,
+      "north_america_lat_matched": 53,
+      "europe_temperate": 65
+    },
+    "per_group_selected": {
+      "east_asia_temperate": 14,
+      "north_america_lat_matched": 18,
+      "europe_temperate": 18
+    }
+  },
+  "east_asia_honesty_note": "Only 14 AG/GR ROIs at 8 sites exist in East Asia in PhenoCam v3.0; no DB/EB forest ROI. Retained as exploratory control, flagged in QA.",
+  "gamma_handling": "camera DN treated as gamma-encoded sRGB; inverse EOTF applied",
+  "n_rois_planned": 50,
+  "n_rois_downloaded_ok": 50,
+  "n_daily_observations": 151377,
+  "n_solar_term_cache_entries": 6637,
+  "files": [
+    {
+      "roi_name": "NEON.D02.SCBI.DP1.00033_DB_1000",
+      "status": "downloaded",
+      "bytes": 923281,
+      "sha256": "a82759de8115223a5fb95db4c11d2c60ea49286bbabfdeff0b3a8ac8cbd4ff0a",
+      "url": "https://phenocam.nau.edu/data/archive/NEON.D02.SCBI.DP1.00033/ROI/NEON.D02.SCBI.DP1.00033_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "NEON.D02.SERC.DP1.00033_DB_1000",
+      "status": "downloaded",
+      "bytes": 934965,
+      "sha256": "9d762090ba97c7b63887e34c7d959301010bf0a9f3d5b0052ba6870aa47cf4d8",
+      "url": "https://phenocam.nau.edu/data/archive/NEON.D02.SERC.DP1.00033/ROI/NEON.D02.SERC.DP1.00033_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "NEON.D07.GRSM.DP1.00033_DB_1000",
+      "status": "downloaded",
+      "bytes": 924984,
+      "sha256": "fe5a79ec911f50a736a009f97bebc1204d251adda449611deecec71027e659bf",
+      "url": "https://phenocam.nau.edu/data/archive/NEON.D07.GRSM.DP1.00033/ROI/NEON.D07.GRSM.DP1.00033_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "NEON.D07.ORNL.DP1.00033_DB_1000",
+      "status": "downloaded",
+      "bytes": 927009,
+      "sha256": "6ee30ac2a91752caac6492c43d44c650cc05b64cd775fe33430fbd8a49ad8bb4",
+      "url": "https://phenocam.nau.edu/data/archive/NEON.D07.ORNL.DP1.00033/ROI/NEON.D07.ORNL.DP1.00033_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "asuhighlands_DB_1000",
+      "status": "downloaded",
+      "bytes": 929615,
+      "sha256": "75c4ec1ec2119fd1cd319ab6b6f021dee7aef157480f1591f7fa92072c6a389c",
+      "url": "https://phenocam.nau.edu/data/archive/asuhighlands/ROI/asuhighlands_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "asuhighlands_DB_1001",
+      "status": "downloaded",
+      "bytes": 926756,
+      "sha256": "65c2b4417d31ea10b57489c1384730a8dcf97d3357f81ee4184901e406bd4206",
+      "url": "https://phenocam.nau.edu/data/archive/asuhighlands/ROI/asuhighlands_DB_1001_1day.csv"
+    },
+    {
+      "roi_name": "bullshoals_DB_1000",
+      "status": "downloaded",
+      "bytes": 1126815,
+      "sha256": "3f9d6fb4d7fe399bcb1f737172850645099c2721cdb4e11d81aea7aa85b5324c",
+      "url": "https://phenocam.nau.edu/data/archive/bullshoals/ROI/bullshoals_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "caes_AG_1000",
+      "status": "downloaded",
+      "bytes": 289460,
+      "sha256": "bdeaeb438db1e09695e1751077d59a58e9f5353e80eac7c57d00342013bd5b6b",
+      "url": "https://phenocam.nau.edu/data/archive/caes/ROI/caes_AG_1000_1day.csv"
+    },
+    {
+      "roi_name": "caes_AG_1001",
+      "status": "downloaded",
+      "bytes": 290694,
+      "sha256": "5a1e4f2ecc36596f9f2a8627db94574425c4a6c983aac6e3dbb1ec579bd1285b",
+      "url": "https://phenocam.nau.edu/data/archive/caes/ROI/caes_AG_1001_1day.csv"
+    },
+    {
+      "roi_name": "coweeta_DB_2000",
+      "status": "downloaded",
+      "bytes": 928089,
+      "sha256": "b68acee0b349b53f7eed6a4709f92e25993dd7b03e847a79fbf29b60f922f156",
+      "url": "https://phenocam.nau.edu/data/archive/coweeta/ROI/coweeta_DB_2000_1day.csv"
+    },
+    {
+      "roi_name": "dukehw_DB_1000",
+      "status": "downloaded",
+      "bytes": 1155541,
+      "sha256": "31b2fe5534f6f7671d01b0abe08ccebae0f69145021e44e6858cbd860d44077e",
+      "url": "https://phenocam.nau.edu/data/archive/dukehw/ROI/dukehw_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1000",
+      "status": "downloaded",
+      "bytes": 1091198,
+      "sha256": "b40c7960d24011c94cc6c6b94505f3dff4fee2fe12ac6aa226fe17f29786f575",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1000_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1001",
+      "status": "downloaded",
+      "bytes": 1090698,
+      "sha256": "dbc8b8fa5be3371af66e3747610bf9d37f1e72ecd4a93341ca3bd21c7be42c16",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1001_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1002",
+      "status": "downloaded",
+      "bytes": 1089883,
+      "sha256": "89b460553e82369bea016b6f369d45a61870f0734b324df97431efef6112e015",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1002_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1003",
+      "status": "downloaded",
+      "bytes": 1091151,
+      "sha256": "7fc2144e2dd2ff02245eeba66eaae3f25d9b5724a4160495b6682facfb5ee6f1",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1003_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1004",
+      "status": "downloaded",
+      "bytes": 1097830,
+      "sha256": "edb59f2d226c8f4e19e2291505f224cc5f99ff04a86aa2064b2177add3b5530c",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1004_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1005",
+      "status": "downloaded",
+      "bytes": 1093585,
+      "sha256": "67bf24307b095f51b435248c75df5ef2eda33f73ece3a1478abc1f6b46db8ce0",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1005_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1006",
+      "status": "downloaded",
+      "bytes": 1098021,
+      "sha256": "90359e80b16cafd1c3c386a721c35869c10f93213dfd25c2df40d126516db691",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1006_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1007",
+      "status": "downloaded",
+      "bytes": 1097560,
+      "sha256": "295ecc03066aec6f5a12e98a64b41cbf24a5226cac436cdcc191ebc8b00df863",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1007_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1008",
+      "status": "downloaded",
+      "bytes": 1096347,
+      "sha256": "9e991398dc6f1d13f4b1103b5284e927f35cc04420478862b158c810a4be0bb4",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1008_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1009",
+      "status": "downloaded",
+      "bytes": 1067426,
+      "sha256": "fde4f0657d57b342831dabea3f7f196005ef67b4048d58fdfbae501ffb1c7a9d",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1009_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1010",
+      "status": "downloaded",
+      "bytes": 1099205,
+      "sha256": "a48f655194729f76eaf6208325326e3d0dad5edde100f8fb574b70abd64f3165",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1010_1day.csv"
+    },
+    {
+      "roi_name": "eslm1_EB_1011",
+      "status": "downloaded",
+      "bytes": 1103823,
+      "sha256": "f1e3a65622cecbdf712a8646a647614b71f6ca6a5afcf935c5f9d6edfdc1a1bf",
+      "url": "https://phenocam.nau.edu/data/archive/eslm1/ROI/eslm1_EB_1011_1day.csv"
+    },
+    {
+      "roi_name": "eslm2_EB_1000",
+      "status": "downloaded",
+      "bytes": 1019156,
+      "sha256": "30fe331d1ff0abaa7a54930b9a0a597896c16b209d1621142094bfbf65740480",
+      "url": "https://phenocam.nau.edu/data/archive/eslm2/ROI/eslm2_EB_1000_1day.csv"
+    },
+    {
+      "roi_name": "eslm2_EB_1001",
+      "status": "downloaded",
+      "bytes": 983608,
+      "sha256": "0b878ee017cb97dfac93ebe852781900af0a02fd5fabfded5c7e6e1af5fa50f3",
+      "url": "https://phenocam.nau.edu/data/archive/eslm2/ROI/eslm2_EB_1001_1day.csv"
+    },
+    {
+      "roi_name": "eslm2_EB_1002",
+      "status": "downloaded",
+      "bytes": 981599,
+      "sha256": "c908362d78e1de8d40aea0431c796f850c64b0b14885b028c0d2b731a247432f",
+      "url": "https://phenocam.nau.edu/data/archive/eslm2/ROI/eslm2_EB_1002_1day.csv"
+    },
+    {
+      "roi_name": "eslm2_EB_1003",
+      "status": "downloaded",
+      "bytes": 982935,
+      "sha256": "1e52039c6552cd41072e2c86a108f73ec4a48d6afa84ac87cce15bb4aebf226c",
+      "url": "https://phenocam.nau.edu/data/archive/eslm2/ROI/eslm2_EB_1003_1day.csv"
+    },
+    {
+      "roi_name": "eslma_EB_1000",
+      "status": "downloaded",
+      "bytes": 998766,
+      "sha256": "e990a6d5796ed4635492d808a4c2803f58724c8a999ab738989f2c68d0f62d0f",
+      "url": "https://phenocam.nau.edu/data/archive/eslma/ROI/eslma_EB_1000_1day.csv"
+    },
+    {
+      "roi_name": "hengchun_AG_1000",
+      "status": "downloaded",
+      "bytes": 47281,
+      "sha256": "94643d9df6719913c97254e10b6961653506ac0a804a260665104794b5264395",
+      "url": "https://phenocam.nau.edu/data/archive/hengchun/ROI/hengchun_AG_1000_1day.csv"
+    },
+    {
+      "roi_name": "jurong_AG_1000",
+      "status": "downloaded",
+      "bytes": 806911,
+      "sha256": "d8d930bff6b5f5d86098e203ab203655fd4d15208b03e407ed3ad71c64ed59ec",
+      "url": "https://phenocam.nau.edu/data/archive/jurong/ROI/jurong_AG_1000_1day.csv"
+    },
+    {
+      "roi_name": "kdais_AG_1000",
+      "status": "downloaded",
+      "bytes": 7608,
+      "sha256": "c6392705667de5ddfd00d6b3e4fbd9b03f1e69545bf32efa6d5191594d728483",
+      "url": "https://phenocam.nau.edu/data/archive/kdais/ROI/kdais_AG_1000_1day.csv"
+    },
+    {
+      "roi_name": "kdais_GR_1000",
+      "status": "downloaded",
+      "bytes": 15519,
+      "sha256": "e5068b2a754765b19b41fc73761b85c94674c3d8ac1a9feed0915c9083c24485",
+      "url": "https://phenocam.nau.edu/data/archive/kdais/ROI/kdais_GR_1000_1day.csv"
+    },
+    {
+      "roi_name": "litchidashu_AG_1000",
+      "status": "downloaded",
+      "bytes": 264546,
+      "sha256": "2a43c32c8ce64dce1f1f13f3bcc3d7cd0ba364acdbc9c6130d2200ad64726830",
+      "url": "https://phenocam.nau.edu/data/archive/litchidashu/ROI/litchidashu_AG_1000_1day.csv"
+    },
+    {
+      "roi_name": "litchihengchun2_AG_1000",
+      "status": "downloaded",
+      "bytes": 107073,
+      "sha256": "932ac4cca9ed56c8365364b6af971096ad7049db3522c563b42b26e6398db539",
+      "url": "https://phenocam.nau.edu/data/archive/litchihengchun2/ROI/litchihengchun2_AG_1000_1day.csv"
+    },
+    {
+      "roi_name": "litchihengchun_AG_1000",
+      "status": "downloaded",
+      "bytes": 217840,
+      "sha256": "f1269e8d6c2a162d38ad0c83fbeac06d75db3168f74f4348a6b68f85f66f86c5",
+      "url": "https://phenocam.nau.edu/data/archive/litchihengchun/ROI/litchihengchun_AG_1000_1day.csv"
+    },
+    {
+      "roi_name": "mammothcave_DB_4000",
+      "status": "downloaded",
+      "bytes": 909323,
+      "sha256": "545155a4e6907c0c9bdf0953325ecc82ccd3ced4bde8e4c1e38242cc6cbc538b",
+      "url": "https://phenocam.nau.edu/data/archive/mammothcave/ROI/mammothcave_DB_4000_1day.csv"
+    },
+    {
+      "roi_name": "millhaft_DB_1000",
+      "status": "downloaded",
+      "bytes": 960014,
+      "sha256": "20cec53686bbc488e5ff0ec58eaf6cea55ad4a5969709c6e5e08c3259d3a3f47",
+      "url": "https://phenocam.nau.edu/data/archive/millhaft/ROI/millhaft_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "missouriozarks_DB_1000",
+      "status": "downloaded",
+      "bytes": 1378718,
+      "sha256": "6c33c479b266842248f9c4ca89ae3c92436f4aab5f2ca955aeadb30ec52a8ff3",
+      "url": "https://phenocam.nau.edu/data/archive/missouriozarks/ROI/missouriozarks_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "morganmonroe_DB_1000",
+      "status": "downloaded",
+      "bytes": 1612985,
+      "sha256": "42e9c2115635467bcdcc5f38721d05a45391c2cce9c68541e66f55fcd91cc196",
+      "url": "https://phenocam.nau.edu/data/archive/morganmonroe/ROI/morganmonroe_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "ncssm_DB_2000",
+      "status": "downloaded",
+      "bytes": 995141,
+      "sha256": "207d58812de16bfbe286545b104612e09a56828d380d5e00d1b48eb8149df546",
+      "url": "https://phenocam.nau.edu/data/archive/ncssm/ROI/ncssm_DB_2000_1day.csv"
+    },
+    {
+      "roi_name": "russellsage_DB_1000",
+      "status": "downloaded",
+      "bytes": 1047627,
+      "sha256": "21046e1c371ef7d51f2d7df2f1e5e8aa74aa50fababeb88349472d3a2714fe2d",
+      "url": "https://phenocam.nau.edu/data/archive/russellsage/ROI/russellsage_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "shangqiu_AG_1000",
+      "status": "downloaded",
+      "bytes": 93304,
+      "sha256": "7cddba6b80c42e42f82f444459859d0ace247e410aab4d75e0f4933271a78913",
+      "url": "https://phenocam.nau.edu/data/archive/shangqiu/ROI/shangqiu_AG_1000_1day.csv"
+    },
+    {
+      "roi_name": "shangqiu_AG_2000",
+      "status": "downloaded",
+      "bytes": 74841,
+      "sha256": "dcff56b8beea63d1348f897b3866a5ba9a74adf7dc5dfc3adc34f6f11becfc2e",
+      "url": "https://phenocam.nau.edu/data/archive/shangqiu/ROI/shangqiu_AG_2000_1day.csv"
+    },
+    {
+      "roi_name": "shangqiu_AG_3000",
+      "status": "downloaded",
+      "bytes": 122395,
+      "sha256": "b813d8ffefde9fde68578b225976460718f433d9f040dba7efbb5ffc1f7650f6",
+      "url": "https://phenocam.nau.edu/data/archive/shangqiu/ROI/shangqiu_AG_3000_1day.csv"
+    },
+    {
+      "roi_name": "shangqiu_AG_4000",
+      "status": "downloaded",
+      "bytes": 90709,
+      "sha256": "55f6e62921588da21648579dbe835626396c3fa0a988d1ac6dd03dcd29cecd88",
+      "url": "https://phenocam.nau.edu/data/archive/shangqiu/ROI/shangqiu_AG_4000_1day.csv"
+    },
+    {
+      "roi_name": "shangqiu_AG_5000",
+      "status": "downloaded",
+      "bytes": 43298,
+      "sha256": "12465ac1136752f1d7bcf3bd0217dd55f7aa4a79a94366be78471f49dadcf8f8",
+      "url": "https://phenocam.nau.edu/data/archive/shangqiu/ROI/shangqiu_AG_5000_1day.csv"
+    },
+    {
+      "roi_name": "shenandoah_DB_1000",
+      "status": "downloaded",
+      "bytes": 1487241,
+      "sha256": "ad40dbc5eec7bcc69828992a6c12349b62b670905b15c9def1f2f97e26f595f9",
+      "url": "https://phenocam.nau.edu/data/archive/shenandoah/ROI/shenandoah_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "smokylook_DB_2000",
+      "status": "downloaded",
+      "bytes": 1194186,
+      "sha256": "bf22280ebb368d2f96159f0165292fc965b4a3b7720802ac70b2f4a50247bc61",
+      "url": "https://phenocam.nau.edu/data/archive/smokylook/ROI/smokylook_DB_2000_1day.csv"
+    },
+    {
+      "roi_name": "sweetbriar_DB_1000",
+      "status": "downloaded",
+      "bytes": 913616,
+      "sha256": "19722ee807c7ee99a4652d1afaf6af8be803ac9a009b8767ef3a523b48302402",
+      "url": "https://phenocam.nau.edu/data/archive/sweetbriar/ROI/sweetbriar_DB_1000_1day.csv"
+    },
+    {
+      "roi_name": "tonzi_DB_1000",
+      "status": "downloaded",
+      "bytes": 1285905,
+      "sha256": "6befd2edf66cdd9cc4d695e8702aaaa6577116e9e4d2ec31bb33c466b76d6ea0",
+      "url": "https://phenocam.nau.edu/data/archive/tonzi/ROI/tonzi_DB_1000_1day.csv"
+    }
+  ]
+}

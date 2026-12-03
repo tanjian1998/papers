@@ -1,0 +1,6 @@
+case,dynasty,geo,anchor_mode,alpha,profile_ci_lo,profile_ci_hi,boot_ci_lo,boot_ci_hi,r2,loo_r2,n_bins,n_mentions_total,n_boot,rss_min
+Song_ritual (宋·岁时节令命题),Song,all_china,ritual_propositional,0.00000000,0.00000000,0.92500000,0.00000000,1.00000000,0.37591106,0.37591106,10,79,1000,37.59264680
+Tang_All_obs (唐·全域实景),Tang,all_china,observational_scene,0.06500000,0.00000000,0.99500000,0.00000000,0.71025000,0.31054255,0.31054255,12,3925,1000,139.81655740
+Song_JN_obs (宋·江南实景),Song,jiangnan_south,observational_scene,0.60500000,0.00000000,0.97000000,0.00000000,0.99000000,0.48576056,0.48576056,12,859,1000,77.05440153
+Song_All_obs (宋·全域实景),Song,all_china,observational_scene,0.66000000,0.00000000,1.00000000,0.42000000,0.83000000,0.49683884,0.49683884,12,13683,1000,125.12471537
+Song_JN_exact (宋·江南单月精锐),Song,jiangnan_south,exact_bin_observational,0.71000000,0.00000000,1.00000000,0.00000000,1.00000000,0.21885402,0.21885402,12,389,1000,95.21099398

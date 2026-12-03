@@ -1,0 +1,32 @@
+{
+  "source_url": "http://linkdata.org/download/rdf1s7188i/link/kasaneirome.txt",
+  "dye_map_config": "configs/jp_traditional_dye_hex_map.json",
+  "fetched_utc": "2026-12-02T02:57:13.275468+00:00",
+  "global_seed": 20261202,
+  "n_source_records": 95,
+  "n_source_lines_total": 104,
+  "n_output_rows": 95,
+  "n_dye_names_in_config": 45,
+  "n_unresolved_color_tokens": 0,
+  "unresolved_color_tokens": [],
+  "derived_color_rules": {
+    "薄紫": "薄-form: 45% 紫 + 55% white (linear light)",
+    "青×黄": "woven 50:50 linear mix of 青(#3A6958) + 黄(#F5C842)",
+    "紅×黄": "woven 50:50 linear mix of 紅(#D7003A) + 黄(#F5C842)",
+    "青黒味": "黒味-form: 75% 青 + 25% ink black (linear light)"
+  },
+  "silk_blend_weights": {
+    "omote": 0.65,
+    "ura": 0.35,
+    "space": "linear light (inverse EOTF applied first)"
+  },
+  "season_distribution": {
+    "spring": 26,
+    "autumn": 19,
+    "winter": 19,
+    "summer": 18,
+    "all_year": 13
+  },
+  "month_parsed_count": 35,
+  "output_sha256": "af513730393c4227fbc2d69a6010a2c745c7cde331b828c3674f5d1c8e85fc95"
+}

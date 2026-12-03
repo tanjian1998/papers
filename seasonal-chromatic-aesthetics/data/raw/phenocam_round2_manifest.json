@@ -1,0 +1,25 @@
+{
+  "ticket": "WB-R2-T01-annex",
+  "source": "env_phenocam_24st_calibration_v1.csv (aggregated from 50 cached official PhenoCam v3.0 *_1day.csv ROI summaries)",
+  "network_access": false,
+  "method": "circular wrap-around forward and central differences on the 24-solar-term ring, per region_group",
+  "n_rows": 72,
+  "region_groups": [
+    "east_asia_temperate",
+    "europe_temperate",
+    "north_america_lat_matched"
+  ],
+  "n_solar_terms_per_group": 24,
+  "derivative_columns": [
+    "greenness_index_gcc",
+    "d_gcc_dt",
+    "delta_gcc_fwd",
+    "greenup_velocity_gcc",
+    "senescence_velocity_gcc",
+    "d_oklab_a_dt",
+    "d_oklab_b_dt",
+    "d_greenness_dt"
+  ],
+  "output_sha256": "d981c33fe152d01bfeac3a4a43a9c5e99456a0e95880cdf6546fc6a3cced086c",
+  "honesty_note": "PhenoCam has almost no East-Asian forest stations; east_asia_temperate is 14 AG/GR ROIs at 8 sites and is retained only as an exploratory control, never as a forest sample."
+}

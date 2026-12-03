@@ -1,0 +1,201 @@
+dynasty,poem_id,author,title,couplet_raw,couplet_masked,geo_macro_region,time_bin_type,time_bin_index,color_hit_categories,n_color_hits,phenological_gate_pass
+Tang,f21f3856-bffc-42dc-94ae-f115ce424d82,陳子昂,感遇詩三十八首 二十五,玄蟬號白露，茲歲已蹉跎,玄蟬號[TIME_MASK]，茲歲已蹉跎,unlocated,solar_term_24,15,black_dark_ink,1,True
+Tang,35c4618c-3896-45f8-9b24-51764c90383f,劉憲,橫吹曲辭 折楊柳,沙塞三河道，金閨二月春,沙塞三河道，金閨二月春,unlocated,lunar_month_12,2,yellow_gold_ochre,1,True
+Tang,9579b49c-f49e-4433-8010-4ce223233acc,宋之問,相和歌辭 王子喬,七月七日上賓天，白虎搖瑟鳳吹笙,七月七日上賓天，白虎搖瑟鳳吹笙,unlocated,lunar_month_12,7,white_frost_snow,1,True
+Tang,caa5cc79-ac6f-4c2f-8579-0fd050c93ee8,李賀,相和歌辭 長歌續短歌,淒淒四月蘭，千里一時綠,淒淒四月蘭，千里一時綠,unlocated,lunar_month_12,4,vivid_green_emerald,1,True
+Tang,97aa4fd9-61d5-4a58-918b-e1f756547676,喬知之,相和歌辭 從軍行,南庭結白露，北風埽黃葉,南庭結[TIME_MASK]，北風埽黃葉,unlocated,solar_term_24,15,yellow_gold_ochre,1,True
+Tang,18174707-b8de-4a21-8b90-08b2a03a5ce8,張籍,舞曲歌辭 白紵歌,衣裳著時寒食下，還把玉鞭鞭白馬,衣裳著時[TIME_MASK]下，還把玉鞭鞭白馬,unlocated,lunar_month_12,3,white_frost_snow,1,False
+Tang,258c6029-d04c-435f-9bb6-b4dadc2d7aea,沈佺期,琴曲歌辭 霹靂引,歲七月，火伏而金生,歲七月，火伏而金生,jiangnan_south,lunar_month_12,7,yellow_gold_ochre,1,True
+Tang,9079e16c-a6d4-4106-aef4-c003da92c773,李白,琴曲歌辭 雉朝飛操,麥隴青青三月時，白雉朝飛挾兩雌,麥隴青青三月時，白雉朝飛挾兩雌,unlocated,lunar_month_12,3,vivid_green_emerald;vivid_green_emerald;white_frost_snow,3,True
+Tang,7e3ea889-0643-4291-90bb-41e29b0151c5,僧皎然,雜曲歌辭 苦熱行,六月金數伏，茲辰日在庚,六月金數伏，茲辰日在庚,jiangnan_south,lunar_month_12,6,yellow_gold_ochre,1,True
+Tang,aaae5882-9b74-4b45-9bb5-9f773a721119,杜甫,雜曲歌辭 麗人行,繡羅衣裳照暮春，蹙金孔雀銀麒麟,繡羅衣裳照暮春，蹙金孔雀銀麒麟,yellow_river_north,lunar_month_12,3,yellow_gold_ochre,1,False
+Tang,f0dc1b19-1846-4837-937f-8c2ff37fcd18,李白,雜曲歌辭 長相思三首 三,相思黃葉落，白露點青苔,相思黃葉落，[TIME_MASK]點青苔,unlocated,solar_term_24,15,yellow_gold_ochre;vivid_green_emerald,2,True
+Tang,02512a3b-3a1c-4a91-809a-7586791afb51,李白,雜曲歌辭 荆州樂,白帝城邊足風波，瞿塘五月誰敢過,白帝城邊足風波，瞿塘五月誰敢過,unlocated,lunar_month_12,5,white_frost_snow,1,True
+Tang,a2f6d5f6-85d3-4363-ae06-f7c437690049,包佶,同李吏部伏日口號呈元庶子路中丞,火炎逢六月，金伏過三庚,火炎逢六月，金伏過三庚,unlocated,lunar_month_12,6,yellow_gold_ochre,1,True
+Tang,84fccfc1-60e4-4e70-a963-bcd0224c80c9,皇甫曾,韋使君宅海榴詠,淮陽臥理有清風，臘月榴花帶雪紅,淮陽臥理有清風，臘月榴花帶雪紅,unlocated,lunar_month_12,12,red_vermilion_crimson,1,True
+Tang,c6491c82-16cc-417f-bc8d-4cf938aa4ed4,高適,別耿都尉,翩翩白馬來，二月青草深,翩翩白馬來，二月青草深,unlocated,lunar_month_12,2,white_frost_snow;vivid_green_emerald,2,True
+Tang,a0da6bc2-f1d1-468f-885f-4b515398106b,杜甫,歎庭前甘菊花,檐前甘菊移時晚，青蘂重陽不堪摘,檐前甘菊移時晚，青蘂[TIME_MASK]不堪摘,unlocated,lunar_month_12,9,cyan_blue_indigo,1,True
+Tang,370b53ae-949e-45cf-92b0-3aca072c1b86,杜甫,麗人行,繡羅衣裳照暮春，蹙金孔雀銀麒麟,繡羅衣裳照暮春，蹙金孔雀銀麒麟,yellow_river_north,lunar_month_12,3,yellow_gold_ochre,1,False
+Tang,3d43a429-0280-47db-a8cd-cbd9e6d3fa8b,杜甫,渼陂西南臺,高臺面蒼陂，六月風日冷,高臺面蒼陂，六月風日冷,yellow_river_north,lunar_month_12,6,cyan_blue_indigo,1,True
+Tang,41d7e65e-5a99-4597-a1cc-d716c5380584,杜甫,石櫃閣,季冬日已長，山晚半天赤,季冬日已長，山晚半天赤,unlocated,lunar_month_12,12,red_vermilion_crimson,1,True
+Tang,e4b624d5-60a5-42e4-8417-298431fb7625,杜甫,成都府,曾城填華屋，季冬樹木蒼,曾城填華屋，季冬樹木蒼,jiangnan_south,lunar_month_12,12,cyan_blue_indigo,1,True
+Tang,968777d5-0571-4d7b-a00d-8549f311ac3a,杜甫,入奏行贈西山檢察使竇侍御,置在迎風寒露之玉壺，蔗漿歸廚金盌凍,置在迎風[TIME_MASK]之玉壺，蔗漿歸廚金盌凍,unlocated,solar_term_24,17,yellow_gold_ochre,1,True
+Tang,c9f15368-7b2d-445a-95c8-835ddcbd03bf,杜甫,青絲,殿前兵馬破汝時，十月即爲齏粉期,殿前兵馬破汝時，十月即爲齏粉期,yellow_river_north,lunar_month_12,10,pink_peach_rouge,1,True
+Tang,4229906f-4467-4500-9cf5-149be471eb11,杜甫,毒熱寄簡崔評事十六弟,大暑運金氣，荆揚不知秋,[TIME_MASK]運金氣，荆揚不知秋,unlocated,solar_term_24,12,yellow_gold_ochre,1,False
+Tang,ed927451-c3fd-4566-97a2-c86f8c2fa756,杜甫,行官張望補稻畦水歸,六月青稻多，千畦碧泉亂,六月青稻多，千畦碧泉亂,unlocated,lunar_month_12,6,cyan_blue_indigo;vivid_green_emerald,2,True
+Tang,17c35064-6bb1-4b91-a555-c2ae3768ec7c,杜甫,雨二首 一,青山澹無姿，白露誰能數,青山澹無姿，[TIME_MASK]誰能數,unlocated,solar_term_24,15,cyan_blue_indigo,1,True
+Tang,46013ebf-55a5-421e-a8fb-c1d55a3c67b3,杜甫,壯遊,越女天下白，鑑湖五月涼,越女天下白，鑑湖五月涼,cross_regional_excluded,lunar_month_12,5,white_frost_snow,1,True
+Tang,c1499110-9316-46f9-bc91-4a57ec461761,杜甫,與任城許主簿遊南池,晨朝降白露，遙憶舊青氊,晨朝降[TIME_MASK]，遙憶舊青氊,unlocated,solar_term_24,15,cyan_blue_indigo,1,False
+Tang,cf8aa5b6-2baa-45ef-af3c-7a1f04138f8a,杜甫,故武衛將軍輓歌三首 二,赤羽千夫膳，黃河十月冰,赤羽千夫膳，黃河十月冰,unlocated,lunar_month_12,10,red_vermilion_crimson;yellow_gold_ochre,2,True
+Tang,e9e6425c-6c14-4f69-8694-87a8b96a43de,杜甫,春望,烽火連三月，家書抵萬金,烽火連三月，家書抵萬金,unlocated,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,9482c243-95f3-4929-a211-9081efcc386d,杜甫,一百五日夜對月,無家對寒食，有淚如金波,無家對[TIME_MASK]，有淚如金波,unlocated,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,24ca9d45-cb54-4cfe-bd3c-00c7ff303385,杜甫,佐還山後寄三首 二,白露黃粱熟，分張素有期,[TIME_MASK][NOUN_MASK]熟，分張素有期,unlocated,solar_term_24,15,white_frost_snow,1,False
+Tang,6261e535-3294-4e7f-b9ba-f014cb45fdf2,杜甫,野望,金華山北涪水西，仲冬風日始淒淒,金華山北涪水西，仲冬風日始淒淒,yellow_river_north,lunar_month_12,11,yellow_gold_ochre,1,True
+Tang,d45caed5-bc9a-4c16-836a-97e68e9b2f81,杜甫,解悶十二首 九,炎方每續朱[櫻]獻，玉座應悲白露[團],炎方每續朱[櫻]獻，玉座應悲[TIME_MASK][團],yellow_river_north,solar_term_24,15,red_vermilion_crimson,1,False
+Tang,ac97eedb-6cc1-4f92-99e2-96b5ea8d9f33,杜甫,解悶十二首 十一,翠瓜碧李沈玉甃，赤梨葡萄寒露成,翠瓜碧李沈玉甃，赤梨葡萄[TIME_MASK]成,unlocated,solar_term_24,17,vivid_green_emerald;vivid_green_emerald;red_vermilion_crimson,3,True
+Tang,10b328c2-e211-4351-b921-2cfd04d05e99,杜甫,洞房,萬里黃山北，園陵白露中,萬里黃山北，園陵[TIME_MASK]中,unlocated,solar_term_24,15,yellow_gold_ochre,1,True
+Tang,59e81bbb-8a37-4a43-882c-884d34a754e9,杜甫,見王監兵馬使說近山有白黑二鷹羅者久取竟未能得王以爲毛骨有異他鷹恐臘後春生鶱飛避暖勁翮思秋之甚眇不可見請余賦詩 二,正翮摶風超紫塞，立冬幾夜宿陽臺,正翮摶風超紫塞，[TIME_MASK]幾夜宿陽臺,unlocated,solar_term_24,19,purple_violet,1,True
+Tang,1bdc6196-a895-47f1-9ea1-23acfef229b4,賈至,閑居秋懷寄陽翟陸贊府封丘高少府,八月白露降，玄蟬號枯桑,八月[TIME_MASK]降，玄蟬號枯桑,unlocated,solar_term_24;lunar_month_12,15;8,black_dark_ink,1,True
+Tang,42f17f00-bbc1-4b5b-82c1-3e9e012725ba,錢起,贈闕下裴舍人,二月黃鶯飛上林，春城紫禁曉陰陰,二月黃鶯飛上林，春城[META_MASK]曉陰陰,unlocated,lunar_month_12,2,yellow_gold_ochre,1,True
+Tang,0247264f-83a0-4ecc-ba6a-52e0d9c6d80d,錢起,江行無題一百首 五,行背青山郭，吟當白露秋,行背青山郭，吟當[TIME_MASK]秋,unlocated,solar_term_24,15,cyan_blue_indigo,1,True
+Tang,b26ec135-4929-4076-a792-be57d748e820,韓翃,魯中送魯使君歸鄭州,九月寒露白，六關秋草黃,九月[TIME_MASK]白，六關秋草黃,yellow_river_north,solar_term_24;lunar_month_12,17;9,white_frost_snow;yellow_gold_ochre,2,True
+Tang,63eb44fd-c33b-462a-a22d-1dff34b55115,獨孤及,夏中詶于逖畢燿問病見贈,願君崇明德，歲暮如青松,願君崇明德，歲暮如青松,unlocated,lunar_month_12,12,cyan_blue_indigo,1,True
+Tang,df79e604-7c77-456d-97dc-9292f55c67c4,獨孤及,同徐侍郎五雲溪新庭重陽宴集作,白露天地肅，黃花門館幽,[TIME_MASK]天地肅，黃花門館幽,jiangnan_south,solar_term_24,15,yellow_gold_ochre,1,True
+Tang,36bb241a-a915-45e0-9b78-b35e3565f255,獨孤及,和虞部韋郎中尋楊駙馬不遇,金屋瓊臺蕭史家，暮春三月渭州花,金屋瓊臺蕭史家，暮春三月渭州花,unlocated,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,fbccad2c-0218-4e85-8b44-16128ba951de,郎士元,送郴縣裴明府之任兼充宣慰,白蘋楚水三湘遠，芳草秦城二月初,白蘋楚水三湘遠，芳草秦城二月初,unlocated,lunar_month_12,2,white_frost_snow,1,True
+Tang,a719764c-f6df-489f-ace4-b2ccb907bfb4,薛據,出青門往南山下別業,散漫餘雪晴，蒼茫季冬月,散漫餘雪晴，蒼茫季冬月,yellow_river_north,lunar_month_12,11,cyan_blue_indigo,1,True
+Tang,40445dd4-db09-43f4-aa1d-9dc31bf14f12,鄒象先,寄蕭頴士補正字,六月度開雲，三峯翫山翠,六月度開雲，三峯翫山翠,unlocated,lunar_month_12,6,vivid_green_emerald,1,True
+Tang,96977d5f-eb6e-4e4c-bcb9-0dc78604119c,嚴維,送崔峒使往睦州兼寄薛司戶,木奴花映桐廬縣，青雀舟隨白露濤,木奴花映桐廬縣，青雀舟隨[TIME_MASK]濤,unlocated,solar_term_24,15,cyan_blue_indigo,1,True
+Tang,1ec1004b-ebea-4636-9fb6-9bd05737c70e,嚴維,九日陪崔郎中北山讌,菊芳寒露洗，杯翠夕陽曛,菊芳[TIME_MASK]洗，杯翠夕陽曛,unlocated,solar_term_24,17,vivid_green_emerald,1,True
+Tang,1143c442-058a-462d-b5cc-63b9947e4823,嚴維,奉和獨孤中丞遊雲門寺,蒼翠新秋色，莓苔積雨痕,蒼翠新秋色，莓苔積雨痕,unlocated,lunar_month_12,7,vivid_green_emerald;cyan_blue_indigo,2,True
+Tang,15dcb3cf-f2c9-4448-9a65-24a31619a142,顧況,望簡寂觀,仙人住在最高處，向晚春泉流白花,仙人住在最高處，向晚春泉流白花,unlocated,lunar_month_12,3,white_frost_snow,1,True
+Tang,055ee674-3e13-4973-8a53-1bdc400abcf4,耿湋,晚登虔州即事寄李侍御,願保喬松質，青青過大寒,願保喬松質，青青過[TIME_MASK],unlocated,solar_term_24,24,cyan_blue_indigo;cyan_blue_indigo,2,True
+Tang,73e9c6a8-0703-4a8f-bc26-b75cba63baab,竇鞏,永寧小園寄接近校書,東臯黍熟君應醉，梨葉初紅白露多,東臯黍熟君應醉，梨葉初紅[TIME_MASK]多,unlocated,solar_term_24,15,red_vermilion_crimson,1,True
+Tang,c1250a5c-8655-4616-86bd-bae55f8ec692,戴叔倫,邊城曲,黃沙磧下八月時，霜風裂膚百草衰,黃沙磧下八月時，霜風裂膚百草衰,unlocated,lunar_month_12,8,yellow_gold_ochre,1,True
+Tang,2d569368-a596-40d9-bb8d-994f5c3cfe5c,戴叔倫,題稚川山水,松下茅亭五月涼，汀沙雲樹晚蒼蒼,松下茅亭五月涼，汀沙雲樹晚蒼蒼,unlocated,lunar_month_12,5,cyan_blue_indigo;cyan_blue_indigo,2,True
+Tang,a8c68b88-d4bb-4236-b648-f13c8d810344,戴叔倫,代書寄京洛舊遊,今年十月溫風起，湘水悠悠生白蘋,今年十月溫風起，湘水悠悠生白蘋,unlocated,lunar_month_12,10,white_frost_snow,1,True
+Tang,18734c96-6ba5-4e4d-9150-fa5d31b646d9,盧綸,晚次新豐北野老家書事呈贈韓質明府,數派清泉黃菊盛，一林寒露紫棃繁,數派清泉黃菊盛，一林[TIME_MASK]紫棃繁,yellow_river_north,solar_term_24,17,yellow_gold_ochre;purple_violet,2,True
+Tang,390ef3f6-deb4-4314-80b7-6603639ce19a,盧綸,九日奉陪侍郎登白樓,紅霞似綺河如帶，白露團珠菊散金,紅霞似綺河如帶，[TIME_MASK]團珠菊散金,unlocated,solar_term_24,15,red_vermilion_crimson;yellow_gold_ochre,2,True
+Tang,eb0f6c98-600f-490d-aab0-8e2eedcf33b4,李益,賦得垣衣,掩藹青春去，蒼茫白露稀,掩藹[TIME_MASK]去，蒼茫[TIME_MASK]稀,unlocated,solar_term_24,15,cyan_blue_indigo,1,False
+Tang,19a7e803-e3b8-4ebe-9dc1-2869c23122e9,李端,冬夜與故友聚送吉校書,九日泣黃花，三秋悲白露,九日泣黃花，三秋悲[TIME_MASK],yellow_river_north,solar_term_24,15,yellow_gold_ochre,1,True
+Tang,ee628ffc-983f-4689-b6be-839ae94a65bf,暢當,宿潭上二首 二,青蒲野陂水，白露明月天,青蒲野陂水，[TIME_MASK]明月天,unlocated,solar_term_24,15,cyan_blue_indigo,1,True
+Tang,70bd18cf-3075-4752-8817-e591ace351e9,司空曙,送鄂州張別駕襄陽覲省,蒼蒼峴亭路，臘月漢陽春,蒼蒼峴亭路，臘月漢陽春,unlocated,lunar_month_12,12,cyan_blue_indigo;cyan_blue_indigo,2,True
+Tang,3bbfafbe-cb90-4552-8ddf-b3789804f5d2,王建,溫泉宮行,十月一日天子來，青繩御路無塵埃,十月一日天子來，青繩御路無塵埃,unlocated,lunar_month_12,10,cyan_blue_indigo,1,True
+Tang,ddec6ff9-8dd4-4e9e-8789-009f896a7703,王建,傷韋令孔雀詞,熱眠雨水飢拾蟲，翠尾盤泥金彩落,熱眠[TIME_MASK]飢拾蟲，翠尾盤泥金彩落,unlocated,solar_term_24,2,vivid_green_emerald;yellow_gold_ochre,2,False
+Tang,9bf453d9-38b0-44e5-85b9-f556c7785271,王建,荆門行,南中三月蚊蚋生，黃昏不聞人語聲,南中三月蚊蚋生，黃昏不聞人語聲,unlocated,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,d14d7bdb-4332-431b-8b6f-0e279e4590d6,王建,宮詞一百首 二十三,新秋白兔大於拳，紅耳霜毛趁草眠,新秋白兔大於拳，紅耳霜毛趁草眠,unlocated,lunar_month_12,7,white_frost_snow;red_vermilion_crimson,2,True
+Tang,ce6206d9-ad39-49b3-adbe-6143e9b05f92,王建,宮詞一百首 四十三,房房下著珠簾睡，月過金堦白露多,房房下著珠簾睡，月過金堦[TIME_MASK]多,unlocated,solar_term_24,15,yellow_gold_ochre,1,True
+Tang,8a07cb67-6cbb-46aa-960d-917d7dadf304,王建,宮詞一百首 七十二,宮花不共外花同，正月長生一半紅,宮花不共外花同，正月長生一半紅,unlocated,lunar_month_12,1,red_vermilion_crimson,1,True
+Tang,bc532435-aea1-41b7-b74f-f30dc115f154,王建,宮詞一百首 八十一,寒食內人長白打，庫中先散與金錢,[TIME_MASK]內人長白打，庫中先散與金錢,unlocated,lunar_month_12,3,white_frost_snow;yellow_gold_ochre,2,False
+Tang,ae9eab98-ccff-4285-97a1-4d91ca67fd8a,劉商,題黃陂夫人祠,東風三月黃陂水，只見桃花不見人,東風三月黃陂水，只見桃花不見人,unlocated,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,f2ac2ab6-d983-4f81-a059-b6fdea86d9aa,劉商,畫樹後呈濬師,翔鳳邊風十月寒，蒼山古木更摧殘,翔鳳邊風十月寒，蒼山古木更摧殘,unlocated,lunar_month_12,10,cyan_blue_indigo,1,True
+Tang,a7d09cc0-8468-4c8a-b340-67c15159da19,冷朝陽,送唐六赴舉,碧霄知己在，香桂月中攀,碧霄知己在，香桂月中攀,unlocated,lunar_month_12,8,vivid_green_emerald,1,True
+Song,c33e2df5-b663-4dce-9e8c-bf70f21c267e,曾丰,九月  其一,九月庚庚，金風䬝䬝,九月庚庚，金風䬝䬝,unlocated,lunar_month_12,9,yellow_gold_ochre,1,True
+Tang,9c0f48ee-13f1-4e4a-a763-effe08e90998,鄭概,狀江南 孟秋,江南孟秋天，稻花白如氈,江南孟秋天，稻花白如氈,jiangnan_south,lunar_month_12,7,white_frost_snow,1,True
+Tang,0031a2e1-8915-43dc-9dfc-eb641d55443d,呂渭,狀江南 仲冬,江南仲冬天，紫蔗節如鞭,江南仲冬天，紫蔗節如鞭,jiangnan_south,lunar_month_12,11,purple_violet,1,True
+Tang,58ed2f11-d26c-47bf-8daa-02eb522da5f1,張志和,上巳日憶江南禊事,黃河西繞郡城流，上巳應無祓禊遊,黃河西繞郡城流，[TIME_MASK]應無祓禊遊,jiangnan_south,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,2040723e-bc4c-4083-bf86-35b25bc37c7f,張登,小雪日戲題絕句,甲子徒推小雪天，刺梧猶綠槿花然,甲子徒推[TIME_MASK]天，刺梧猶綠槿花然,unlocated,solar_term_24,20,vivid_green_emerald,1,True
+Tang,77e2e49f-c95f-4deb-84ba-4af7aab28da2,武元衡,晨興寄贈竇使君,白露傷紅葉，清風斷綠蘿,[TIME_MASK]傷紅葉，清風斷綠蘿,unlocated,solar_term_24,15,red_vermilion_crimson;vivid_green_emerald,2,True
+Tang,8fc09639-9e38-402f-9827-589c1cc161ff,武元衡,夏日對雨寄朱放拾遺,小暑金將伏，微涼麥正秋,[TIME_MASK]金將伏，微涼麥正秋,unlocated,solar_term_24,11,yellow_gold_ochre,1,True
+Tang,6686869d-f1aa-43f9-9159-7a55ba801eaf,武元衡,酬談校書長安秋夜對月寄諸故舊,故園千里渺遐情，黃葉蕭條白露生,故園千里渺遐情，黃葉蕭條[TIME_MASK]生,yellow_river_north,solar_term_24,15,yellow_gold_ochre,1,True
+Tang,1d65129a-ea27-4ec6-b8ed-8c12ee3d0d0a,武元衡,秋日書懷,倦鳥不知歸去日，青蕪白露滿郊園,倦鳥不知歸去日，青蕪[TIME_MASK]滿郊園,unlocated,solar_term_24,15,vivid_green_emerald,1,True
+Tang,d1647555-1944-4bdb-9515-7ab825db789b,徐放,奉和武相公中秋錦樓翫月得來字,玉露中秋夜，金波碧落開,玉露[TIME_MASK]夜，金波碧落開,unlocated,lunar_month_12,8,vivid_green_emerald;yellow_gold_ochre,2,True
+Tang,41eabf19-587b-48be-ab2d-d3eef3fa6b9c,權德輿,酬崔千牛四郎早秋見寄,碧雲滅奇彩，白露萎芳叢,碧雲滅奇彩，[TIME_MASK]萎芳叢,yellow_river_north,solar_term_24,15,vivid_green_emerald,1,True
+Tang,051fd41c-24cf-4995-b76b-4055580aeff6,羊士諤,郡中即事三首 二,紅衣落盡暗香殘，葉上秋光白露寒,紅衣落盡暗香殘，葉上秋光[TIME_MASK]寒,unlocated,solar_term_24,15,red_vermilion_crimson,1,True
+Tang,af8e1d25-fcfb-4d07-8536-ee00052216c1,羊士諤,郡中即事三首 三,登臨何事見瓊枝，白露黃花自繞籬,登臨何事見瓊枝，[TIME_MASK]黃花自繞籬,unlocated,solar_term_24,15,yellow_gold_ochre,1,True
+Tang,1a6b59be-f9f2-47cf-b9e3-3dcf04d7e651,羊士諤,永寧里小園與沈校書接近悵然題寄,東臯黍熟君應醉，梨葉初紅白露多,東臯黍熟君應醉，梨葉初紅[TIME_MASK]多,unlocated,solar_term_24,15,red_vermilion_crimson,1,True
+Tang,6682f8fc-ac0a-4ac0-89b9-09efe55db3c1,羊士諤,寄裴校書,登高何處見瓊枝，白露黃花自繞籬,登高何處見瓊枝，[TIME_MASK]黃花自繞籬,unlocated,solar_term_24,15,yellow_gold_ochre,1,True
+Tang,f273bbf4-e006-4910-96e3-9a4a039110ed,楊巨源,送絳州盧使君,朱欄迢遰因高勝，粉堞清明欲下遲,朱欄迢遰因高勝，粉堞[TIME_MASK]欲下遲,jiangnan_south,solar_term_24,5,red_vermilion_crimson;pink_peach_rouge,2,False
+Tang,67f144e3-8928-46c7-b95f-168c6a2657c7,令狐楚,九日言懷,二九即重陽，天清野菊黃,二九即[TIME_MASK]，天清野菊黃,unlocated,lunar_month_12,9,yellow_gold_ochre,1,True
+Tang,c38714c1-2218-4035-8026-d433f8b9d34f,令狐楚,奉和嚴司空重陽日同崔常侍崔郎及諸公登龍山落帽臺佳宴,萸房暗綻紅珠朵，茗碗寒供白露芽,萸房暗綻紅珠朵，茗碗寒供[TIME_MASK]芽,unlocated,solar_term_24,15,red_vermilion_crimson,1,True
+Tang,9ccdcda9-4793-4bc5-863b-00c69dc7d692,令狐楚,三月晦日會李員外座中頻以老大不醉見譏因有此贈,三月唯殘一日春，玉山傾倒白鷗馴,三月唯殘一日春，玉山傾倒白鷗馴,unlocated,lunar_month_12,3,white_frost_snow,1,True
+Tang,2ae550b6-e1b7-406d-9834-8ffeb33e8824,韓愈,寒食日出遊,今朝寒食行野外，綠楊帀岸蒲生迸,今朝[TIME_MASK]行野外，綠楊帀岸蒲生迸,unlocated,lunar_month_12,3,vivid_green_emerald,1,True
+Tang,31aafe00-bc07-4f3e-bcfe-bb2591ef1268,韓愈,豐陵行,是時新秋七月初，金神按節炎氣除,是時新秋七月初，金神按節炎氣除,unlocated,lunar_month_12,7,yellow_gold_ochre,1,True
+Tang,161aef05-ddfa-4aa0-a282-75018f245eaf,韓愈,送侯參謀赴河中幕,三月崧少步，躑躅紅千層,三月崧少步，躑躅紅千層,yellow_river_north,lunar_month_12,3,red_vermilion_crimson,1,True
+Tang,fb827220-205f-431b-8488-2aadba1434d2,韓愈,雪後寄崔二十六丞公,藍田十月雪塞關，我興南望愁羣山,藍田十月雪塞關，我興南望愁羣山,yellow_river_north,lunar_month_12,10,cyan_blue_indigo,1,True
+Tang,fddc2755-a080-41e0-a99d-7d9399dd98ff,韓愈,木芙蓉,新開寒露叢，遠比水間紅,新開[TIME_MASK]叢，遠比水間紅,unlocated,solar_term_24,17,red_vermilion_crimson,1,True
+Tang,17a154bf-36c4-49cf-8091-105f48c9ec09,韓愈,桃林夜賀晉公,西來騎火照山紅，夜宿桃林臘月中,西來騎火照山紅，夜宿桃林臘月中,unlocated,lunar_month_12,12,red_vermilion_crimson,1,True
+Tang,6ecbed64-2409-4f6d-ade3-ccfec85ff92c,柳宗元,梅雨,梅實迎時雨，蒼茫值晚春,梅實迎時雨，蒼茫值晚春,unlocated,lunar_month_12,3,cyan_blue_indigo,1,True
+Tang,c5c6019d-59f8-49fe-aaf0-6180c3eced96,劉禹錫,赠日本僧智藏,深夜降龍潭水黑，新秋放鶴野田青,深夜降龍潭水黑，新秋放鶴野田青,unlocated,lunar_month_12,7,black_dark_ink;cyan_blue_indigo,2,True
+Tang,d0617c77-dfcb-41e1-b2eb-ea4402c7d9b5,劉禹錫,酬竇員外使君寒食日途次松滋渡先寄示四韻,楚鄉寒食橘花時，野渡臨風駐綵旗,楚鄉[TIME_MASK]橘花時，野渡臨風駐綵旗,unlocated,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,5a439825-ff4c-49ee-866d-84586386b57d,劉禹錫,謝竇員外旬休早涼見示詩,新秋十日澣朱衣，鈴閣無聲公吏歸,新秋十日澣朱衣，鈴閣無聲公吏歸,unlocated,lunar_month_12,7,red_vermilion_crimson,1,True
+Tang,5805a4c4-b41a-4876-9fe5-7a2f3affa462,劉禹錫,早秋集賢院即事,金數已三伏，火星正西流,金數已三伏，火星正西流,unlocated,lunar_month_12,6,yellow_gold_ochre,1,False
+Tang,33faa2b4-fc76-48e2-b9f8-a59b39a2b17d,陳師穆,立春日曉望三素雲,晴曉初春日，高心望素雲,晴曉初春日，高心望素雲,unlocated,lunar_month_12,1,white_frost_snow,1,True
+Tang,41eb0dd0-d8bc-4925-9cfe-13743c64f145,孟郊,寒江吟,冬至日光白，始知陰氣凝,[TIME_MASK]日光白，始知陰氣凝,unlocated,solar_term_24,22,white_frost_snow,1,True
+Tang,a0880f82-c30e-41f1-906c-230706dfac96,孟郊,罪松,二月天下樹，綠於青松枝,二月天下樹，綠於青松枝,unlocated,lunar_month_12,2,vivid_green_emerald;cyan_blue_indigo,2,True
+Tang,fc0f941e-daa1-4ec4-ace0-205c08f267b5,不詳,雜曲歌辭 山鷓鴣 一,寒露溼青苔，別來蓬鬢秋,[TIME_MASK]溼青苔，別來蓬鬢秋,unlocated,solar_term_24,17,vivid_green_emerald,1,True
+Tang,396cd474-fdac-49f4-9594-f28d013760ac,李頎,雜歌謠辭 鄭櫻桃歌,鄴城蒼蒼白露微，世事飜覆黃雲飛,鄴城蒼蒼[TIME_MASK]微，世事飜覆黃雲飛,unlocated,solar_term_24,15,cyan_blue_indigo;cyan_blue_indigo;yellow_gold_ochre,3,True
+Tang,f19b2b91-a9b0-483a-97f8-020e1578bc7a,張籍,雜歌謠辭 白鼉鳴,南谿白鼉鳴窟中，六月人家井無水,南谿白鼉鳴窟中，六月人家井無水,unlocated,lunar_month_12,6,white_frost_snow,1,True
+Tang,10c85f05-ed25-4824-8c9e-e01e587d7466,閻立本,巫山高,綠樹春嬌明月峽，紅花朝覆白雲臺,綠樹春嬌明月峽，紅花朝覆白雲臺,unlocated,lunar_month_12,2,vivid_green_emerald;white_frost_snow;red_vermilion_crimson,3,True
+Tang,d37add31-d4aa-40c6-8195-f44d72a66b8e,崔日用,奉和聖製送張說巡邊,吉日四黃馬，宣王六月兵,吉日四黃馬，宣王六月兵,unlocated,lunar_month_12,6,yellow_gold_ochre,1,True
+Tang,926829c8-5343-499f-ae07-833e3b238f0a,張籍,白紵歌,衣裳著時寒食下，還把玉鞭鞭白馬,衣裳著時[TIME_MASK]下，還把玉鞭鞭白馬,unlocated,lunar_month_12,3,white_frost_snow,1,False
+Tang,eaf535f0-d599-4356-b69d-2ad5622e018f,張籍,白鼉鳴,南谿白鼉鳴窟中，六月人家井無水,南谿白鼉鳴窟中，六月人家井無水,unlocated,lunar_month_12,6,white_frost_snow,1,True
+Song,a9b0608b-d6b2-4d8e-893b-935d4f549a87,韋驤,又借前韻爲攀别之作,紫詔催還二月天，清臺頒歷涉三年,紫詔催還二月天，清臺頒歷涉三年,unlocated,lunar_month_12,2,purple_violet,1,True
+Tang,c0cbb0bd-9129-48c9-aef6-c116139328cc,張籍,答鄱陽客藥名詩,江臯歲暮相逢地，黃葉霜前半夏枝,江臯歲暮相逢地，黃葉霜前半夏枝,unlocated,lunar_month_12,12,yellow_gold_ochre,1,True
+Tang,edd3c229-3ebe-407a-bdb4-c68a740456b2,盧仝,苦雪寄退之,天王二月行時令，白銀作雪漫天涯,天王二月行時令，白銀作雪漫天涯,unlocated,lunar_month_12,2,white_frost_snow,1,True
+Tang,1d44c69a-e64a-44d4-9576-9ea3bf805533,李賀,南山田中行,冷紅泣露嬌啼色，荒畦九月稻叉牙,冷紅泣露嬌啼色，荒畦九月稻叉牙,yellow_river_north,lunar_month_12,9,red_vermilion_crimson,1,True
+Tang,acb07724-e918-43a3-aa7e-468a38763397,李賀,長歌續短歌,淒淒四月闌，千里一時綠,淒淒四月闌，千里一時綠,unlocated,lunar_month_12,4,vivid_green_emerald,1,True
+Tang,453b1561-a1c1-4667-995f-4445c2039b97,李賀,酬荅二首 二,雍州二月梅池春，御水鵁鶄暖白蘋,雍州二月梅池春，御水鵁鶄暖白蘋,unlocated,lunar_month_12,2,white_frost_snow,1,True
+Tang,f8c55c63-c2c0-4b1a-8368-93ea24fed046,李賀,昌谷詩,昌谷五月稻，細青滿平水,昌谷五月稻，細青滿平水,unlocated,lunar_month_12,5,cyan_blue_indigo,1,True
+Tang,285ac776-5a32-4366-af69-92136732c1b5,李賀,自昌谷到洛後門,九月大野白，蒼芩竦秋門,九月大野白，蒼芩竦秋門,unlocated,lunar_month_12,9,white_frost_snow;cyan_blue_indigo,2,True
+Tang,e0dbf3a4-19cd-4279-9613-4de2cc5d4734,李賀,瑤華樂,金風殿秋，清明發春,金風殿秋，[TIME_MASK]發春,unlocated,solar_term_24,5,yellow_gold_ochre,1,True
+Tang,048200b9-d1cb-4c99-bd0d-69066c944e24,元稹,分水嶺,五月金石鑠，既寒亦既清,五月金石鑠，既寒亦既清,unlocated,lunar_month_12,5,yellow_gold_ochre,1,True
+Tang,d383b134-10df-471c-9c0b-09230cb4d342,元稹,書異,孟冬初寒月，渚澤蒲尚青,孟冬初寒月，渚澤蒲尚青,unlocated,lunar_month_12,10,cyan_blue_indigo,1,True
+Tang,d4ccc5e8-7c44-4d38-8605-774e54b5f1eb,元稹,臺中鞫獄憶開元觀舊事呈損之兼贈周兄四十韻,歸來五六月，旱色天地殷,歸來五六月，旱色天地殷,unlocated,lunar_month_12,6,red_vermilion_crimson,1,True
+Tang,a8847586-067b-4b68-a2fc-740b860e11c1,元稹,飲致用神麴酒三十韻,七月調神麴，三春釀綠醽,七月調神麴，三春釀綠醽,unlocated,lunar_month_12,7,vivid_green_emerald,1,True
+Tang,04ecebb3-979f-4f9c-9a05-9478cc6f50c9,元稹,奉和嚴司空重陽日同崔常侍崔郎中及諸公登龍山落帽臺佳宴,萸房暗綻紅珠朵，茗椀寒供白露芽,萸房暗綻紅珠朵，茗椀寒供[TIME_MASK]芽,unlocated,solar_term_24,15,red_vermilion_crimson,1,True
+Tang,c3865968-bc9b-4a42-8191-ff3987321fe6,元稹,紅荆,庭中栽得紅荆樹，十月花開不待春,庭中栽得紅荆樹，十月花開不待春,unlocated,lunar_month_12,10,red_vermilion_crimson,1,True
+Tang,8f19c587-32cc-47b4-9671-d1129116d9c2,元稹,連昌宮詞,初過寒食一百六，店舍無煙宮樹綠,初過[TIME_MASK]一百六，店舍無煙宮樹綠,yellow_river_north,lunar_month_12,3,vivid_green_emerald,1,True
+Tang,84eaa5b6-6ea8-4904-acf8-7f7f8b100932,元稹,望雲騅馬歌,長安三月花垂草，果下翩翩紫騮好,長安三月花垂草，果下翩翩紫騮好,yellow_river_north,lunar_month_12,3,purple_violet,1,True
+Tang,7fe4f4b5-8251-41f7-b2c9-c8f6fe3f37c2,元稹,有鳥二十章 十五,五月炎光朱火盛，陽燄燒陰幽響絕,五月炎光朱火盛，陽燄燒陰幽響絕,unlocated,lunar_month_12,5,red_vermilion_crimson,1,True
+Tang,06276d06-ff4a-4f9b-b867-d83d17fbcb7e,元稹,有酒十章 六,四月清和豔殘卉，芍藥翻紅蒲映水,四月清和豔殘卉，芍藥翻紅蒲映水,unlocated,lunar_month_12,4,red_vermilion_crimson,1,True
+Tang,661ef3f3-58b7-46ec-b6d1-57aeec5fd95c,白居易,哭劉敦質,蒼蒼白露草，此地哭劉君,蒼蒼[TIME_MASK]草，此地哭劉君,unlocated,solar_term_24,15,cyan_blue_indigo;cyan_blue_indigo,2,True
+Tang,6509e378-c9e7-4afa-ba95-5bc4be21114c,白居易,杏園中棗樹,二月曲江頭，雜英紅旖旎,二月曲江頭，雜英紅旖旎,yellow_river_north,lunar_month_12,2,red_vermilion_crimson,1,True
+Tang,65140cb9-a979-4aa2-82a7-850f54c9b0a2,白居易,和荅詩十首 和松樹,八月白露降，槐葉次第黃,八月[TIME_MASK]降，槐葉次第黃,unlocated,solar_term_24;lunar_month_12,15;8,yellow_gold_ochre,1,True
+Tang,65140cb9-a979-4aa2-82a7-850f54c9b0a2,白居易,和荅詩十首 和松樹,歲暮滿山雪，松色鬱青蒼,歲暮滿山雪，松色鬱青蒼,unlocated,lunar_month_12,12,cyan_blue_indigo;cyan_blue_indigo,2,True
+Tang,fa557ad1-5a6f-420a-a22d-77f5bd85d565,白居易,新樂府 百鍊鏡	辨皇王鑒也,五月五日日午時，瓊粉金膏磨瑩已,五月五日日午時，瓊粉金膏磨瑩已,jiangnan_south,lunar_month_12,5,pink_peach_rouge;yellow_gold_ochre,2,True
+Tang,6447c346-b037-46bd-b16f-11b772c1e811,白居易,新樂府 杜陵叟	傷農夫之困也,麥苗不秀多黃死，九月降霜秋早寒,麥苗不秀多黃死，九月降霜秋早寒,unlocated,lunar_month_12,9,yellow_gold_ochre,1,True
+Song,6ef6f6c4-2d40-467b-a1b9-7a3d74a89c30,張耒,二月詞,芳草長時寒食天，紅牆低處見鞦韆,芳草長時[TIME_MASK]天，紅牆低處見鞦韆,unlocated,lunar_month_12,3,red_vermilion_crimson,1,True
+Tang,7fa9056a-e756-4b11-a51d-fddcbb46df15,白居易,庭松,歲暮大雪天，壓枝玉皚皚,歲暮[TIME_MASK]天，壓枝玉皚皚,unlocated,solar_term_24;lunar_month_12,21;12,white_frost_snow;white_frost_snow,2,True
+Tang,b1ea01a1-a614-455d-afc8-3ccf1150f620,白居易,寒食臥病,諠諠里巷蹋青歸，笑閉柴門度寒食,諠諠里巷蹋青歸，笑閉柴門度[TIME_MASK],unlocated,lunar_month_12,3,cyan_blue_indigo,1,False
+Tang,9df347d9-fda4-43fc-bd6d-285d8e325cba,白居易,題盧祕書夏日新栽竹二十韻,未夜青嵐入，先秋白露團,未夜青嵐入，先秋[TIME_MASK]團,unlocated,solar_term_24,15,cyan_blue_indigo,1,True
+Tang,2d96c1ac-e222-4afa-aefa-34b42da5895c,白居易,百花亭,朱檻在空虛，涼風八月初,朱檻在空虛，涼風八月初,unlocated,lunar_month_12,8,red_vermilion_crimson,1,True
+Tang,add5658a-0e8c-4ac2-b8b6-d86467bac247,白居易,西樓,青蕪卑濕地，白露泬寥天,青蕪卑濕地，[TIME_MASK]泬寥天,unlocated,solar_term_24,15,vivid_green_emerald,1,True
+Tang,f9616ecd-6e76-4055-a4d0-cf043c07240f,白居易,寒食江畔,忽見紫桐花悵望，下邽明日是清明,忽見紫桐花悵望，下邽明日是[TIME_MASK],unlocated,solar_term_24,5,purple_violet,1,True
+Tang,77e25ac8-1e34-4634-bc11-e5e9f75fb67d,白居易,酬元員外三月三十日慈恩寺相憶見寄,悵望慈恩三月盡，紫桐花落鳥關關,悵望慈恩三月盡，紫桐花落鳥關關,unlocated,lunar_month_12,3,purple_violet,1,True
+Tang,ab2ffc31-ab68-4178-88b1-bd317a490331,白居易,潯陽春三首 春去,四十六時三月盡，送春爭得不殷勤,四十六時三月盡，送春爭得不殷勤,unlocated,lunar_month_12,3,red_vermilion_crimson,1,True
+Tang,1d612240-accd-4b78-9240-1d8965c02dbf,白居易,龍昌寺荷池,冷碧新秋水，殘紅半破蓮,冷碧新秋水，殘紅半破蓮,unlocated,lunar_month_12,7,vivid_green_emerald;red_vermilion_crimson,2,True
+Tang,7e2c25d3-8609-4633-a580-75399192cb18,白居易,七言十二句贈駕部吳郎中七兄,四月天氣和且清，綠槐陰合沙堤平,四月天氣和且清，綠槐陰合沙堤平,unlocated,lunar_month_12,4,vivid_green_emerald,1,True
+Tang,4d170a23-8d7f-402e-bd3e-203d5d2b9e6b,白居易,九日宴集醉題郡樓兼呈周殷二判官,江南九月未搖落，柳青蒲綠稻穟香,江南九月未搖落，柳青蒲綠稻穟香,jiangnan_south,lunar_month_12,9,vivid_green_emerald;vivid_green_emerald,2,True
+Tang,35837658-9e8d-4dfc-bbb3-b3362ac22aac,白居易,題靈巖寺,二三月時何草綠，幾百年來空月明,二三月時何草綠，幾百年來空月明,unlocated,lunar_month_12,3,vivid_green_emerald,1,True
+Tang,cb87243a-ab3a-4081-a8bc-ad0bed60be31,白居易,和微之聽妻彈別鶴操因爲解釋其義依韻加四句,青田八九月，遼城一萬里,青田八九月，遼城一萬里,unlocated,lunar_month_12,9,cyan_blue_indigo,1,True
+Tang,67f9c69a-6585-4948-b9a9-310503ce835e,白居易,池上早秋,荷芰綠參差，新秋水滿池,荷芰綠參差，新秋水滿池,unlocated,lunar_month_12,7,vivid_green_emerald,1,True
+Tang,b4962e15-55b5-4797-8972-2d7aecca7f10,白居易,清明夜,好風朧月清明夜，碧砌紅軒刺史家,好風朧月[TIME_MASK]夜，碧砌紅軒刺史家,unlocated,solar_term_24,5,vivid_green_emerald;red_vermilion_crimson,2,True
+Tang,f33fa93c-572e-4d82-b6b0-f18e4632982c,白居易,哭微之二首 一,八月涼風吹白幕，寢門廊下哭微之,八月涼風吹白幕，寢門廊下哭微之,unlocated,lunar_month_12,8,white_frost_snow,1,True
+Tang,c206fa0c-f6f0-47b2-ae41-360791f5961d,白居易,題平泉薛家雪堆莊,赤日旱天長看雨，玄陰臘月亦聞雷,赤日旱天長看雨，玄陰臘月亦聞雷,unlocated,lunar_month_12,12,red_vermilion_crimson;black_dark_ink,2,True
+Tang,024f6894-58ab-4730-a57a-96a3c9afdbfa,白居易,酬牛相公宮城早秋寓言見示兼呈夢得,七月中氣後，金與火交爭,七月中氣後，金與火交爭,unlocated,lunar_month_12,7,yellow_gold_ochre,1,True
+Tang,cde1e7c5-aa1b-45a2-b5a3-7be04b7bd112,白居易,送常秀才下第東歸,百憂當二月，一醉直千金,百憂當二月，一醉直千金,unlocated,lunar_month_12,2,yellow_gold_ochre,1,True
+Tang,a3351351-5e4a-4297-8b8c-77ca44b43ef9,白居易,韋七自太子賓客再除祕書監以長句賀而餞之,落星石上蒼苔古，畫鶴廳前白露寒,落星石上蒼苔古，畫鶴廳前[TIME_MASK]寒,unlocated,solar_term_24,15,cyan_blue_indigo,1,True
+Tang,e818e044-b74e-449c-bae7-3027fc00d799,白居易,閑遊即事,寒食青青草，春風瑟瑟波,[TIME_MASK]青青草，春風瑟瑟波,unlocated,lunar_month_12,3,vivid_green_emerald;vivid_green_emerald,2,True
+Tang,618258f5-94bc-441f-abfb-858611aca56e,白居易,三月三日祓禊洛濱,三月草萋萋，黃鶯歇又啼,三月草萋萋，黃鶯歇又啼,unlocated,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,1b76a756-3d2f-457f-a63c-b2d3ffd09c55,白居易,酬夢得早秋夜對月見寄,庭蕪淒白露，池色澹金波,庭蕪淒[TIME_MASK]，池色澹金波,unlocated,solar_term_24,15,yellow_gold_ochre,1,True
+Tang,918ab730-fa0e-4685-b721-132962a8ceb6,白居易,春日閑居三首 一,是時三月半，花落庭蕪綠,是時三月半，花落庭蕪綠,unlocated,lunar_month_12,3,vivid_green_emerald,1,True
+Tang,82df3c38-2c9c-4f49-8b15-eadee48768b0,白居易,喜入新年自詠,白鬚如雪五朝臣，又值新正第七旬,白鬚如雪五朝臣，又值新正第七旬,unlocated,lunar_month_12,1,white_frost_snow,1,True
+Tang,ed4fb444-ae63-4764-8acd-dabf1e82fe23,林傑,乞巧,七夕今宵看碧霄，牽牛織女渡河橋,[TIME_MASK]今宵看碧霄，牽牛織女渡河橋,unlocated,lunar_month_12,7,vivid_green_emerald,1,True
+Tang,b795db08-a132-4d2c-9925-654193077602,李渤,喜弟淑再至爲長歌,前年別時秋九月，白露吹霜金吹烈,前年別時秋九月，[TIME_MASK]吹霜金吹烈,jiangnan_south,solar_term_24;lunar_month_12,15;9,yellow_gold_ochre,1,True
+Tang,d3c98876-3e6b-489a-b6f4-ec3a4fd386c5,徐凝,八月十五夜,皎皎秋空八月圓，常娥端正桂枝鮮,皎皎秋空八月圓，常娥端正桂枝鮮,unlocated,lunar_month_12,8,white_frost_snow;white_frost_snow,2,True
+Tang,4cd93e8a-ad8d-43d9-8d71-72e69c5ba79f,李德裕,憶金門舊遊奉寄江西沈大夫,思君遠寄西山藥，歲暮相期向赤松,思君遠寄西山藥，歲暮相期向赤松,unlocated,lunar_month_12,12,red_vermilion_crimson,1,True
+Tang,388be58f-85a2-452f-8b15-30d3a04ad2e9,李德裕,鴛鴦篇,洛陽女兒在青閣，二月羅衣輕更薄,洛陽女兒在青閣，二月羅衣輕更薄,yellow_river_north,lunar_month_12,2,cyan_blue_indigo,1,True
+Tang,3d23c60b-3b57-42b4-89b8-09d75abcf2d7,李德裕,上巳憶江南禊事,黃河西繞郡城流，上巳應無祓禊遊,黃河西繞郡城流，[TIME_MASK]應無祓禊遊,jiangnan_south,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,145c6cc3-53ec-43b1-8162-290f3fe73e95,李涉,六歎 一,綺羅香風翡翠車，清明獨傍芙蓉渠,綺羅香風翡翠車，[TIME_MASK]獨傍芙蓉渠,unlocated,solar_term_24,5,vivid_green_emerald,1,True
+Tang,71b52a42-55e2-4a93-87ab-c86f12b2b55f,陸暢,山出雲,望樹繁花白，看峰小雪新,望樹繁花白，看峰[TIME_MASK]新,unlocated,solar_term_24,20,white_frost_snow,1,True
+Tang,efb42b7c-c404-4b25-91b5-b1cbe6a87ceb,李紳,悲善才,三月曲江春草綠，九霄天樂下雲端,三月曲江春草綠，九霄天樂下雲端,yellow_river_north,lunar_month_12,3,vivid_green_emerald,1,True
+Tang,3db0baa7-cb74-422c-b606-17dadb3a97f4,鮑溶,暮秋與裴居晦宴因見採菊花之作,菊花低色過重陽，似憶王孫白玉觴,菊花低色過[TIME_MASK]，似憶王孫白玉觴,unlocated,lunar_month_12,9,white_frost_snow,1,True
+Tang,2cab1cb0-0c9e-414a-b890-849a045932a7,鮑溶,夏日懷杜悰駙馬,閑遣青琴飛小雪，自看碧玉破甘瓜,閑遣青琴飛[TIME_MASK]，自看碧玉破甘瓜,unlocated,solar_term_24,20,cyan_blue_indigo;vivid_green_emerald,2,False
+Tang,c9825c19-aa51-4fbf-93f0-3d940f13e2de,殷堯藩,宮詞,芙蓉帳冷愁長夜，翡翠簾垂隔小春,芙蓉帳冷愁長夜，翡翠簾垂隔小春,unlocated,lunar_month_12,10,vivid_green_emerald,1,False
+Tang,9443bc15-f9d4-44c7-908c-86bc2fe051d6,殷堯藩,九日病起,重陽開滿菊花金，病起榰牀惜賞心,[TIME_MASK]開滿菊花金，病起榰牀惜賞心,unlocated,lunar_month_12,9,yellow_gold_ochre,1,True
+Tang,f3c21860-e614-4699-9549-69b46e8acb1d,沈亞之,夢輓秦弄玉,梨花寒食夜，深閉翠微宮,梨花[TIME_MASK]夜，深閉翠微宮,unlocated,lunar_month_12,3,vivid_green_emerald,1,True
+Tang,c73738b8-20ae-4bde-8301-6382bbe03f6c,姚合,送王求,六月南風多，苦旱土色赤,六月南風多，苦旱土色赤,unlocated,lunar_month_12,6,red_vermilion_crimson,1,True
+Tang,aa1e8310-db3b-4856-aa11-8f252bd327c5,姚合,文宗皇帝挽詞三首 二,金莖難復見，寒露落空中,金莖難復見，[TIME_MASK]落空中,unlocated,solar_term_24,17,yellow_gold_ochre,1,False
+Tang,13f57522-5598-45e2-a2fb-9a5bab404e40,朱慶餘,和劉補闕秋園寓興之什十首 四,蝶散紅蘭外，螢飛白露間,蝶散紅蘭外，螢飛[TIME_MASK]間,unlocated,solar_term_24,15,red_vermilion_crimson,1,True
+Tang,4c4f47e6-7e0d-4787-ac88-7e6921b33667,杜牧,大雨行,三吳六月忽悽慘，晚後點滴來蒼茫,三吳六月忽悽慘，晚後點滴來蒼茫,unlocated,lunar_month_12,6,cyan_blue_indigo,1,True
+Tang,b86db95b-15ac-4d37-a2ec-682f9ea6fd06,杜牧,遊池州林泉寺金碧洞,攜茶臘月遊金碧，合有文章病茂陵,攜茶臘月遊金碧，合有文章病茂陵,unlocated,lunar_month_12,12,vivid_green_emerald;yellow_gold_ochre,2,True
+Tang,7733c279-f1f6-438c-87a8-f494fa8e82c7,杜牧,江上偶見絕句,楚江寒食橘花時，野渡臨風駐綵旗,楚江[TIME_MASK]橘花時，野渡臨風駐綵旗,unlocated,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,56da3304-439a-400b-b283-16de3add74ce,杜牧,山行,停車坐愛楓林晚，霜葉紅於二月花,停車坐愛楓林晚，霜葉紅於二月花,unlocated,lunar_month_12,2,red_vermilion_crimson,1,True
+Tang,52a599ad-0b63-410e-b38f-2109e636673f,杜牧,猿,月白煙青水暗流，孤猿銜恨叫中秋,月白煙青水暗流，孤猿銜恨叫[TIME_MASK],unlocated,lunar_month_12,8,white_frost_snow;cyan_blue_indigo,2,True
+Tang,c69eec8e-2a84-4950-9a73-dcd540447c55,杜牧,行經廬山東林寺,離魂斷續楚江壖，葉墜初紅十月天,離魂斷續楚江壖，葉墜初紅十月天,unlocated,lunar_month_12,10,red_vermilion_crimson,1,True
+Tang,1650ca54-664a-4e3b-b01a-1f343cc88e3a,許渾,寓崇聖寺懷李校書,寒露潤金井，高風飄玉箏,[TIME_MASK]潤金井，高風飄玉箏,unlocated,solar_term_24,17,yellow_gold_ochre,1,True
+Tang,53ed7d72-b353-485e-b746-07574de6a42e,許渾,秋晚雲陽驛西亭蓮池,煙開翠扇清風曉，水泥紅衣白露秋,煙開翠扇清風曉，水泥紅衣[TIME_MASK]秋,unlocated,solar_term_24,15,vivid_green_emerald;red_vermilion_crimson,2,True
+Tang,a8fd7fd1-7129-4704-9da4-39b0f585ff15,許渾,鶴林寺中秋夜翫月,中秋雲盡出滄海，半夜露寒當碧天,[TIME_MASK]雲盡出滄海，半夜露寒當碧天,unlocated,lunar_month_12,8,vivid_green_emerald,1,True
+Tang,6928b5f1-e683-406d-8c61-7ef93fce7090,許渾,經行廬山東林寺,離魂斷續楚江壖，葉墜初紅十月天,離魂斷續楚江壖，葉墜初紅十月天,unlocated,lunar_month_12,10,red_vermilion_crimson,1,True
+Tang,c98ffd7a-46a0-4bf3-8274-cbeed7ed2384,許渾,寄雲際寺敬上人,萬山秋雨水縈回，紅葉多從紫閣來,萬山秋[TIME_MASK]縈回，紅葉多從紫閣來,unlocated,solar_term_24,2,red_vermilion_crimson;purple_violet,2,True
+Tang,aeaf48a2-a37f-4ae2-8fe0-da74da693b95,李商隱,蜂,青陵粉碟休離恨，長定相逢二月中,青陵粉碟休離恨，長定相逢二月中,unlocated,lunar_month_12,2,pink_peach_rouge;cyan_blue_indigo,2,True
+Tang,b6b3b553-be08-42d5-bc7c-fcce3348cb0d,楊炯,和輔先入昊天觀星瞻,黃軒若有問，三月住崆峒,黃軒若有問，三月住崆峒,yellow_river_north,lunar_month_12,3,yellow_gold_ochre,1,True
+Tang,2b4100e1-f53e-43bb-8af8-8a5e04946306,宋之問,王子喬,七月七日上賓天，白虎搖瑟鳳吹笙,七月七日上賓天，白虎搖瑟鳳吹笙,unlocated,lunar_month_12,7,white_frost_snow,1,True
+Tang,557ff1f6-8ed9-4c9d-80ea-2d0ea82f54de,崔湜,大漠行,百花芳樹紅將歇，二月蘭皐綠未還,百花芳樹紅將歇，二月蘭皐綠未還,yellow_river_north,lunar_month_12,2,red_vermilion_crimson;vivid_green_emerald,2,True
+Tang,ffac2fd4-e154-4eeb-ada3-3cc1735bea48,李嶠,同賦山居七夕,明月青山夜，高天白露秋,明月青山夜，高天[TIME_MASK]秋,unlocated,solar_term_24,15,cyan_blue_indigo,1,True
+Tang,4378da93-d144-4fbf-beba-45173f7d1f86,杜審言,七夕,白露含明月，青霞斷絳河,[TIME_MASK]含明月，青霞斷絳河,unlocated,solar_term_24,15,red_vermilion_crimson;cyan_blue_indigo,2,True
+Tang,75a1bf2b-7eb6-44fe-af37-f7220ae97faa,杜審言,度石門山,未改朱明律，先含白露風,未改朱明律，先含[TIME_MASK]風,unlocated,solar_term_24,15,red_vermilion_crimson,1,True
+Tang,978693d7-b514-4066-91b5-b0cbcc7612af,韋元旦,奉和立春游苑迎春應制,灞涘長安恆近日，殷正臘月早迎新,灞涘長安恆近日，殷正臘月早迎新,yellow_river_north,lunar_month_12,12,red_vermilion_crimson,1,True
+Tang,2571834c-30da-4c33-831c-ad55226c30b4,劉憲,折楊柳,沙塞三河道，金閨二月春,沙塞三河道，金閨二月春,unlocated,lunar_month_12,2,yellow_gold_ochre,1,True
+Tang,93bfdbd2-59a7-4d8f-b00a-3d2e7a38bbe1,李宣古,賦寒食日亥時,此時寒食無煙火，花柳蒼蒼月欲來,此時[TIME_MASK]無煙火，花柳蒼蒼月欲來,unlocated,lunar_month_12,3,cyan_blue_indigo;cyan_blue_indigo,2,True

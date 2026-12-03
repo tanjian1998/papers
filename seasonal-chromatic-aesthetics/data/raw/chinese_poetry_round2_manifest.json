@@ -1,0 +1,50 @@
+{
+  "ticket": "WB-R2-T02",
+  "lexicon_version": "1.1.0",
+  "source_cache": "data\\raw\\chinese_poetry_master.tar.gz",
+  "cache_bytes": 94919439,
+  "cache_sha256": "94bb88eec209090661270649f25793b3ad79fc07135182099306c9a979d8e102",
+  "global_seed": 20261202,
+  "generated_utc": "2026-12-02T14:34:48.509189+00:00",
+  "fixes": [
+    "RULE 5 poem-title temporal anchoring",
+    "RULE 6 longest-token-first",
+    "v1.1.0 compound mask (180+ tokens)",
+    "5-D macro palette shares",
+    "bimodal_a_std",
+    "qing plant/sky sensitivity layer"
+  ],
+  "qa04_leakage_self_test": {
+    "leaked_count": 0,
+    "n_test_lines": 9,
+    "rule6_jidongyue_resolves_to": 12
+  },
+  "n_lexicon_color_categories": 9,
+  "n_compound_masks": 265,
+  "n_metaphor_masks": 347,
+  "n_time_masks": 63,
+  "precision_metrics": {
+    "audit_sample_rows": 200,
+    "blacklist_compound_leaks": 0,
+    "false_hit_proxy_rate": 0.0,
+    "note": "Mechanical proxy only: a masked compound surviving into colour extraction. A true semantic false-hit rate needs human review of the 200-row full-text audit sample; we do NOT claim one."
+  },
+  "pipeline_stats": {
+    "n_poems_Tang": 57607,
+    "n_couplets": 1375569,
+    "n_poems_with_title_anchor": 25985,
+    "n_couplets_temporally_anchored": 126125,
+    "n_anchor_title_seasonal_obs": 74436,
+    "n_couplets_with_color": 13863,
+    "n_hit_couplets_Tang": 2526,
+    "n_hit_couplets_geo_located": 1873,
+    "n_couplets_phenological_gate_pass": 10904,
+    "n_anchor_title_solar_term_or_festival": 31357,
+    "n_anchor_couplet_explicit": 20332,
+    "n_cross_regional_excluded": 1258,
+    "n_couplets_cross_season_excluded": 2327,
+    "n_poems_Song": 254248,
+    "n_hit_couplets_Song": 11337
+  },
+  "output_sha256": "bef80ecebb644d875ddab1c73388038895c69ad999f8a6819c2a3b603f46c071"
+}
