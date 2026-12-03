@@ -2,40 +2,39 @@
 
 > **Working Title**: *Cultural seasonal palettes encode chromatic surprise rather than environmental averages across civilizations*
 >
-> **中文工作副标题**：人类时令色彩美学编码自然物候的“色度惊奇”而非环境均值——基于卫星遥感、地面物候网与跨文明千年文献的定量检验
+> **中文工作副标题**：人类时令色彩美学编码自然物候的“色度惊奇”而非环境均值——基于卫星遥感、地面物候网与欧亚三大文明千年遗产的定量检验
 
 ---
 
-## 1. 核心科学问题与当前阶段战果
+## 1. 核心科学发现与当前里程碑（Phase 1 + Phase 2 全面通关 `GO`！）
 
-人类文明（中国二十四节气与唐宋诗词、日本平安朝《袭の色目》、欧洲古典季节风景画）在编码四季与节候色彩时，**并不是对自然地表平均色彩的被动镜像（Mean Mirror），而是对年度自然色度流形的一阶时间突变与正增量惊奇（Chromatic Surprise）的高通提取，并在冬季自然色度熵坍缩期切换为反相高对比/暖色心理补偿（Affective Compensation）；同时，唐→宋文化重心南迁的自然实验可定量分离“在地生态顺应”与“黄河历法祖源印记”。**
+人类文明（中国二十四节气与唐宋古典诗词、日本平安朝《袭の色目》、西欧古典季节风景画）在编码四季与节候色彩时，**绝非对自然地表平均色彩的被动镜像（Mean Mirror），而是受“媒介信道带宽—时间导数滤波定律（Bandwidth–Derivative Law）”与“隆冬色度熵坍缩补偿律”共同支配；同时，唐 $\to$ 宋文化重心南迁的历史自然实验可定量剥离“在地生态可塑性”与“黄河历法祖源印记”，并揭示当代节气设计色卡的千年诗词先验基因。**
 
-- **Phase 1 / Round 2 里程碑裁定：`GO`（全面通过！）**
-  - **MODIS 四大自然区 24/24 节气全满**（`384/384` 行，`5,332` 万有效自然植被像元，固定空间支撑集 0 读取失败）+ PhenoCam 地面平视物候网交叉验证；
-  - **唐宋实景物候诗 12 月轴 8/8 组同自由度（`k=2`）对决中，物候导数/惊奇模型 $M_2$ 100% 击败静态环境均值 $M_1$**，全部置换显著（$p_{\text{perm}} \in [0.0018, 0.0435]$）且留一交叉验证 `LOO-R² = +0.268 ~ +0.736`（如宋诗江南秋黄 $R^2$: `0.006` $\to$ **`0.801`**, $\Delta\text{AIC} = -19.29$, $p = 0.0024$；唐诗黄河秋黄 $R^2$: `0.012` $\to$ **`0.781`**, $\Delta\text{AIC} = -18.10$, $p = 0.0034$）；
-  - **平安朝《袭の色目》双律齐现**：生长季含绿层追踪京都绿度（**`r = +0.782`**, $p = 0.0379$），隆冬表里层间色差 $\Delta E_{\text{omote-ura}}$ 与京都空间色度熵 $H_t$ 呈极强反相补偿（**`r = -0.857`**, $p = 0.0019$）。
+- **全量多源实证底座（100% 开放真实数据、零伪造、零插值）**：
+  - **地球物理物候层**：四大核心自然区（黄河关中洛阳、江南太湖天目、日本京都关西、西欧海洋性温带）**`53,320,844` 个去云自然植被 MODIS `MCD43A4 v061` 像元**（`24/24` 节气全满）+ 北美/欧亚 **`50` 个 `PhenoCam v3.0` 站 `151,377` 条地面平视日观测**；
+  - **三大文明遗产与当代设计层**：《全唐诗》《全宋诗》**`311,855` 首诗**（含单月/单节气零展宽精锐层 `9,594` 联 / `86,422` 次色彩提及，200 行盲审误击率 `0.00%`）+ 日本平安朝《袭の色目》**`171` 组双层丝绸礼制** + 西欧 `1550–1920` 年公有领域季节风景画 **`416` 幅净独立真迹**（`12/12` 公历月、`4/4` 季、`24/24` 节气全覆盖）+ 当代二十四节气 **`384` 色**传统色卡。
+- **五大正刊主图核心战果（`results/phase2_global/figures/fig_main_01..05.{png,pdf}`）**：
+  1. **均值泥潭与惊奇锁相（`Fig. 1`）**：自然地表年均反射率全年困于低饱和灰褐绿“均值泥潭”（$\bar{C}^* \in [0.043, 0.056]$），而诗词春绿与清明正色度惊奇 $+S_t$（$r=+0.80$）、秋黄与寒露—霜降枯黄速率 $V^-$（$r=+0.82$）精准锁相；
+  2. **跨媒介带宽—导数滤波定律（`Fig. 2`）**：同自由度（$k=2$）10,000 次环状置换对决下，低带宽符号语言（唐宋诗 **10/10 全胜 $M_2$**，本土平均 Akaike 权重 **`0.945 ~ 0.995`**）提取一阶时间导数，而高带宽二维画布（西欧风景画，$w_{M_1} = \mathbf{0.835}$，冬雪 $R^2=0.555$）与多周穿戴丝绸（平安《袭の色目》生长季含绿层，$w_{M_1} = \mathbf{0.981}$，$R^2=0.606$）追踪零阶环境状态；跨大陆对照中东亚秋黄诗配西欧物候 $R^2$ 从 `0.58~0.82` 骤降至 **`0.004~0.061`**；
+  3. **隆冬熵坍缩三大文明补偿律（`Fig. 3`）**：冬季自然色度熵坍缩期，平安染织启动表里色差反相补偿（**$r = -0.857, p = 0.0019$**），唐宋诗相变为“白雪+红梅”高反差双极（占比 `> 0.52`），西欧油画在地表熵暴跌 `53%` 时将全画幅感知对比度稳态锁定在 **$\Delta E_{90-10} \approx 0.41$**；
+  4. **唐 $\to$ 宋南迁生态顺应 vs 历法活化石（`Fig. 4`）**：全年三通道卫星凸组合权重 $\hat{\alpha}$（`0=黄河, 1=江南`）将**宋代岁时节令命题诗（$\hat{\alpha}=0.000$，100% 固守黄河祖源历法）**、**唐代实景诗（$\hat{\alpha}=0.065$）**与**宋代江南实景诗（$\hat{\alpha}=0.605 \sim 0.710$，强烈顺应江南早春与常绿冬景）**干净剥离；
+  5. **当代节气 `384` 色千年溯源（`Fig. 5`）**：零阶自然均值 $M_1$ 对现代节气色卡饱和度与色相结构的净偏解释力 `< 5%~6%`，真正主导当代节气视觉美学的是**一阶物候惊奇 $M_2$（偏 $R^2$ 达 `0.385`）**与**千年唐宋诗词色彩先验（单独 $R^2 = 0.351, p_{\text{perm}} = 0.0099$）**。
 
 ---
 
-## 2. 仓库导航（Cursor × WorkBuddy 协同入口）
+## 2. 顶刊手稿与核心文档导航
 
-如果你是接入本目录执行编程、数据采样与统计分析的自动化 Agent（**WorkBuddy**），请按以下顺序读取文件：
+- **【最新核心】英文顶刊完整手稿初稿（`v1.0`）**：[`manuscript/MANUSCRIPT_DRAFT_v1.md`](./manuscript/MANUSCRIPT_DRAFT_v1.md) —— 面向 *Nature Human Behaviour* / *PNAS* / *Science Advances* 结构撰写，全部统计量与 `Fig. 1–5`、`Table 1–2` 逐字对齐。
+- **【最新核心】Phase 2 全球三文明法医复核裁定与总成报告**：[`docs/06_phase2_audit_verdict_and_manuscript_synthesis.md`](./docs/06_phase2_audit_verdict_and_manuscript_synthesis.md)。
+- **全局任务进度与质检状态看板**：[`tasks/STATUS_BOARD.md`](./tasks/STATUS_BOARD.md)。
+- **正刊五张主图（300 DPI PNG + 矢量 PDF）**：[`results/phase2_global/figures/`](./results/phase2_global/figures/)。
+- **标准机器可读配置（`v1.1.0`）**：[`configs/`](./configs/)（研究区与黄经定义、180+ 复合词防误击古汉语色词表、历史地名锚点、日本传统染织色值表）。
 
-1. **目录与文件命名铁律**：[`FILE_CONVENTIONS.md`](./FILE_CONVENTIONS.md) —— 写任何脚本或导出任何 CSV/图片前必读。
-2. **【当前活跃】Phase 2（三文明全球闭环与顶刊五张主图统合）执行任务书**：[`tasks/WORKBUDDY_PHASE2_TASKS.md`](./tasks/WORKBUDDY_PHASE2_TASKS.md) —— 按 `WB-P2-T01` → `WB-P2-T04` 采集西欧季节风景画、重跑 `v3` 精确旧历诗词层、完成唐宋南迁物理生态 $\alpha$ 及现代 `384色` 节气色卡溯源，并生成正刊五张主图（历史工单归档于 [`tasks/WORKBUDDY_PHASE1_TASKS.md`](./tasks/WORKBUDDY_PHASE1_TASKS.md) 与 [`tasks/WORKBUDDY_ROUND2_TASKS.md`](./tasks/WORKBUDDY_ROUND2_TASKS.md)）。
-3. **Round 2 审计裁定与 Phase 2 蓝图**：[`docs/05_round2_audit_verdict_and_phase2_plan.md`](./docs/05_round2_audit_verdict_and_phase2_plan.md) —— 详列 Round 2 实证战果、`R2.1` 历法/Z-空间修正细节与 Phase 2 顶刊架构。
-4. **机器可读标准配置（`v1.1.0`）**：
-   - [`configs/study_regions_and_solar_terms.json`](./configs/study_regions_and_solar_terms.json)：四大核心自然区（黄河关中洛阳、江南太湖天目、日本京都关西、西欧温带对照区）与 24 节气太阳黄经精确定义。
-   - [`configs/chinese_color_lexicon_seed.json`](./configs/chinese_color_lexicon_seed.json)：古汉语实景色彩词种子表、标准色度先验及 180+ 复合词防误击掩码。
-   - [`configs/chinese_historical_geo_anchors.json`](./configs/chinese_historical_geo_anchors.json)：唐宋诗词黄河核心区 vs 江南核心区古今历史地名锚点词典。
-   - [`configs/jp_traditional_dye_hex_map.json`](./configs/jp_traditional_dye_hex_map.json)：日本平安朝《袭の色目》传统染织色名标准 sRGB 色值表。
-   - [`configs/data_schemas.json`](./configs/data_schemas.json)：标准数据字段与类型约束。
-5. **任务进度与质检回填看板**：[`tasks/STATUS_BOARD.md`](./tasks/STATUS_BOARD.md) —— 追踪全部阶段工单、样本量与核心统计指标。
+### 历史研发与审计文档链（`docs/` & `tasks/`）
 
-### 科研设计文档（`docs/`）
-
-- [`docs/01_novelty_and_literature_audit.md`](./docs/01_novelty_and_literature_audit.md)：中英文文献深度查重报告、邻近高影响论文矩阵与审稿人攻防预案。
-- [`docs/02_theoretical_framework_and_models.md`](./docs/02_theoretical_framework_and_models.md)：色彩感知空间（OKLab/OKLCh & CIELAB）、竞争假说数学公式与唐宋南迁自然实验计量模型。
-- [`docs/03_phase1_roadmap_and_milestones.md`](./docs/03_phase1_roadmap_and_milestones.md)：第一阶段路线图、里程碑节点与生死验证判据。
-- [`docs/04_round1_forensic_audit_and_round2_redesign.md`](./docs/04_round1_forensic_audit_and_round2_redesign.md)：首轮法医级审计与 Round 2 重构规范。
-- [`docs/05_round2_audit_verdict_and_phase2_plan.md`](./docs/05_round2_audit_verdict_and_phase2_plan.md)：Round 2 正式通关裁定、`R2.1` 修正与 Phase 2 全球三文明闭环蓝图。
+- [`docs/01_novelty_and_literature_audit.md`](./docs/01_novelty_and_literature_audit.md)：中英文文献深度查重报告与审稿人攻防预案。
+- [`docs/02_theoretical_framework_and_models.md`](./docs/02_theoretical_framework_and_models.md)：感知色彩空间（OKLab/OKLCh）、竞争假说数学公式与南迁计量模型。
+- [`docs/03_phase1_roadmap_and_milestones.md`](./docs/03_phase1_roadmap_and_milestones.md)：第一阶段路线图与生死验证判据。
+- [`docs/04_round1_forensic_audit_and_round2_redesign.md`](./docs/04_round1_forensic_audit_and_round2_redesign.md)：Round 1 法医级审计与 Round 2 重构规范。
+- [`docs/05_round2_audit_verdict_and_phase2_plan.md`](./docs/05_round2_audit_verdict_and_phase2_plan.md)：Round 2 正式通关裁定、`R2.1` 修正与 Phase 2 蓝图。
+- [`FILE_CONVENTIONS.md`](./FILE_CONVENTIONS.md) / [`tasks/WORKBUDDY_PHASE2_TASKS.md`](./tasks/WORKBUDDY_PHASE2_TASKS.md)：目录规范与历史阶段工单归档。
