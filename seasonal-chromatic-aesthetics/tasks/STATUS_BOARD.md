@@ -37,7 +37,7 @@
 | **WB-R2-T01** | MODIS 固定子区并集 + 跨分幅拼接 + 多日去云合成 + 一阶导数/正增量惊奇列 | `ARCHIVED_V2` | `data/processed/env_modis_mcd43a4_24st_by_region_v2.csv`, `env_phenocam_24st_calibration_v2.csv` | 384 行，四大区 **24/24 全满**，53,320,844 有效像元，3,168 固定支撑网格，读取失败 0，WorldCover `reproject OK=3168` | `[x]` | WorkBuddy (2026-12-03) |
 | **WB-R2-T02** | 唐宋诗补入诗题时间锚点 + `v1.1.0` 词表除噪 + 五维色系分布输出 | `ARCHIVED_V2` | `data/processed/cul_tang_song_poetry_seasonal_colors_v2.csv`, `data/interim/poetry_color_audit_sample_200_v2.csv` | 2,592 行，诗题锚定 25,985 首（补齐 88% 时间命中），200 行抽样 `leaked_count = 0`（`0.00%`） | `[x]` | WorkBuddy (2026-12-02) |
 | **WB-R2-T03** | 日本《袭の色目》真实穿着区间展开与旧历四季对齐 | `ARCHIVED_V2_1` | `data/processed/cul_kasane_irome_24st_and_12m_agg_v2.csv` | 108 行；修正旧历四季 `[1..3]` 后含绿层 `r=+0.782`，表里对比度 $\Delta E$ vs 空间熵 **`r=-0.857` ($p=0.0019$)** | `[x]` | WorkBuddy + Cursor `R2.1` |
-| **WB-R2-T04** | 中心化同自由度竞争模型对决（$M_0..M_3$）+ 生物地理矩阵 + 唐宋南迁检验 | `ARCHIVED_V2_1` | `results/phase1_r2/tables/stat_p1_r2_*.csv` | 12 月轴 **8/8 组公平 `k=2` 主对决 $M_2$ 全胜且全部 $p<0.05$、`LOO-R² > 0`**（秋黄 $R^2=0.781 \sim 0.828$） | `[x]` | WorkBuddy + Cursor `R2.1` |
+| **WB-R2-T04** | 中心化同自由度竞争模型对决（$M_0..M_3$）+ 生物地理矩阵 + 唐宋南迁检验 | `ARCHIVED_V2_1` | `results/phase1_r2/tables/stat_p1_r2_*.csv`, `results/phase2_global/tables/stat_ext_00_round2_codex_recalibration.csv` | 12 月轴 **8/8 组公平 `k=2` 主对决 $M_2$ 在 $R^2_w$、AIC 与 `LOO-R² > 0` 上全胜**（秋黄 $R^2_w=0.781 \sim 0.828$；纯 12 月平移 6/8 排第 `1/12`，$p_{\text{shift}}=1/12\approx 0.083$；成对加权差 $P_{\text{HAC}}<0.05$ 达 6/8 组） | `[x]` | WorkBuddy + Cursor `R2.1/P2.2` |
 | **WB-R2-T05** | Round 2 四张主图与 `v1 -> v2` 消融审计报告 | `ARCHIVED_V2_1` | `results/phase1_r2/figures/fig_p1_r2_01..04.{png,pdf}`, `qa_p1_r2_audit_report.md` | 四组 PNG+PDF 重新生成；8/8 硬门禁 PASS | `[x]` | WorkBuddy + Cursor `R2.1` |
 
 ---
